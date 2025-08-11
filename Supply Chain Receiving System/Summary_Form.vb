@@ -1,0 +1,152 @@
+﻿Public Class Summary_Form
+    Private Sub Summary_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
+        btnWH_clicked()
+        For Each col As DataGridViewColumn In DataGridView1.Columns
+            col.SortMode = DataGridViewColumnSortMode.NotSortable
+        Next
+
+        dtpStartDate.Value = Date.Now
+        dtpEndDate.Value = Date.Now
+
+        Summary_Get_Receiver_Suggestion()
+    End Sub
+
+    Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
+        btnWH_clicked()
+    End Sub
+
+    Private Sub btnSP_Click(sender As Object, e As EventArgs) Handles btnSP.Click
+        btnSP_clicked()
+    End Sub
+
+    Private Sub btnLoadAll_Click(sender As Object, e As EventArgs) Handles btnLoadAll.Click
+        btnLA_clicked()
+    End Sub
+
+    Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+        Select Case RA_Summary_byCateg
+            Case 1
+                Show_Summary_byCategory("Warehouse")
+            Case 2
+                Show_Summary_byCategory("Spare Parts")
+        End Select
+    End Sub
+
+    Private Sub cboSupplier_MouseClick(sender As Object, e As MouseEventArgs) Handles cboSupplier.MouseClick
+        cboSupplier.Items.Clear()
+        Summary_Get_Supplier()
+    End Sub
+
+    Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
+        If dtpEndDate.Value < dtpStartDate.Value Then
+            MsgBox("End date must not be earlier than start date!", MessageBoxIcon.Error)
+        Else
+
+            ' Filter by Date
+            If String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Show_Summary_FilterbyDate()
+
+            End If
+
+            ' Documnet number Search only
+            If Not String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Select Case cboSearch.Text
+                    Case "P.O #"
+                        Summary_Search_byControls("P1_DocPO", txtSearch.Text)
+                    Case "Invoice #"
+                        Summary_Search_byControls("P1_InvoiceNum", txtSearch.Text)
+                    Case "DR #"
+                        Summary_Search_byControls("P1_DRnum", txtSearch.Text)
+                    Case "AWB/ BL"
+                        Summary_Search_byControls("P1_AWBBL", txtSearch.Text)
+                End Select
+            End If
+
+            ' Receiver Search only
+            If String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso Not String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Summary_Search_byControls("P1_ReceiverEmail", txtRecEmail.Text)
+
+            End If
+
+            ' Supplier Search only
+            If String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso Not String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Summary_Search_byControls("P1_Supplier", cboSupplier.Text)
+
+            End If
+
+            '=============================< Seacrh by Two Controls >=============================
+
+            ' Dcoument number and Receiver Search only
+            If Not String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso Not String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Select Case cboSearch.Text
+                    Case "P.O #"
+                        Summary_Search_byTWO_Controls("P1_DocPO", txtSearch.Text, "P1_ReceiverEmail", txtRecEmail.Text)
+                    Case "Invoice #"
+                        Summary_Search_byTWO_Controls("P1_InvoiceNum", txtSearch.Text, "P1_ReceiverEmail", txtRecEmail.Text)
+                    Case "DR #"
+                        Summary_Search_byTWO_Controls("P1_DRnum", txtSearch.Text, "P1_ReceiverEmail", txtRecEmail.Text)
+                    Case "AWB/ BL"
+                        Summary_Search_byTWO_Controls("P1_AWBBL", txtSearch.Text, "P1_ReceiverEmail", txtRecEmail.Text)
+                End Select
+
+            End If
+
+            ' Dcoument number and Supplier Search only
+            If Not String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso Not String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Select Case cboSearch.Text
+                    Case "P.O #"
+                        Summary_Search_byTWO_Controls("P1_DocPO", txtSearch.Text, "P1_Supplier", cboSupplier.Text)
+                    Case "Invoice #"
+                        Summary_Search_byTWO_Controls("P1_InvoiceNum", txtSearch.Text, "P1_Supplier", cboSupplier.Text)
+                    Case "DR #"
+                        Summary_Search_byTWO_Controls("P1_DRnum", txtSearch.Text, "P1_Supplier", cboSupplier.Text)
+                    Case "AWB/ BL"
+                        Summary_Search_byTWO_Controls("P1_AWBBL", txtSearch.Text, "P1_Supplier", cboSupplier.Text)
+                End Select
+
+            End If
+
+            ' Receiver number and Supplier Search only
+            If String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso Not String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso Not String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Summary_Search_byTWO_Controls("P1_ReceiverEmail", txtRecEmail.Text, "P1_Supplier", cboSupplier.Text)
+
+            End If
+
+            '=============================< Seacrh by Three Controls >=============================
+
+            ' Search all
+            If Not String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso Not String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso Not String.IsNullOrWhiteSpace(cboSupplier.Text) Then
+
+                Select Case cboSearch.Text
+                    Case "P.O #"
+                        Summary_Search("P1_DocPO", txtSearch.Text, txtRecEmail.Text, cboSupplier.Text)
+                    Case "Invoice #"
+                        Summary_Search("P1_InvoiceNum", txtSearch.Text, txtRecEmail.Text, cboSupplier.Text)
+                    Case "DR #"
+                        Summary_Search("P1_DRnum", txtSearch.Text, txtRecEmail.Text, cboSupplier.Text)
+                    Case "AWB/ BL"
+                        Summary_Search("P1_AWBBL", txtSearch.Text, txtRecEmail.Text, cboSupplier.Text)
+                End Select
+            End If
+        End If
+    End Sub
+
+    Private Sub cboSearch_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboSearch.SelectedValueChanged
+        txtSearch.Clear()
+    End Sub
+
+    Private Sub btnClear_Click(sender As Object, e As EventArgs) Handles btnClear.Click
+        cboSearch.Text = Nothing
+        txtSearch.Clear()
+        txtRecEmail.Clear()
+        cboSupplier.Text = Nothing
+    End Sub
+
+End Class

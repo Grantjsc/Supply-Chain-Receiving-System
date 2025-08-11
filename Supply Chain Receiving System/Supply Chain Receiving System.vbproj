@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A8B49B9B-3864-453F-8AE4-0B452360E424}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>Supply_Chain_Receiving_System.My.MyApplication</StartupObject>
+    <RootNamespace>Supply_Chain_Receiving_System</RootNamespace>
+    <AssemblyName>Supply Chain Receiving System</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>\\btwebdev01\Websites\WindowsAppUpdater\TSG_Shared\SUPPLY CHAIN Receiving System\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Unc</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ProductName>INBOUND DELIVERY RECEIVING ONLINE SYSTEM</ProductName>
+    <PublisherName>Littelfuse Philippines %28TSG%29 - GCatapang</PublisherName>
+    <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
+    <WebPage>installer.htm</WebPage>
+    <ApplicationRevision>9</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Supply Chain Receiving System.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Supply Chain Receiving System.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>recieved.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>DAFDB3C862A6ECA53666C4746B03F10FEEAE368F</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>Supply Chain Receiving System_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Guna.UI2, Version=2.0.4.7, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
+      <HintPath>..\packages\Guna.UI2.WinForms.2.0.4.7\lib\net472\Guna.UI2.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AddUser_Form.Designer.vb">
+      <DependentUpon>AddUser_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AddUser_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Code.vb" />
+    <Compile Include="DownloadFile_Form.Designer.vb">
+      <DependentUpon>DownloadFile_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DownloadFile_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Editor.vb" />
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LogIn_Form.Designer.vb">
+      <DependentUpon>LogIn_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="LogIn_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main_Form.Designer.vb">
+      <DependentUpon>Main_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Main_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="NoPO_Form.Designer.vb">
+      <DependentUpon>NoPO_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="NoPO_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NoPO_Insert_Form.Designer.vb">
+      <DependentUpon>NoPO_Insert_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="NoPO_Insert_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PhaseFourViewing_Form.Designer.vb">
+      <DependentUpon>PhaseFourViewing_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PhaseFourViewing_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PhaseFour_Form.Designer.vb">
+      <DependentUpon>PhaseFour_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PhaseFour_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PhaseOne_Form.Designer.vb">
+      <DependentUpon>PhaseOne_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PhaseOne_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PhaseThreeViewing_Form.Designer.vb">
+      <DependentUpon>PhaseThreeViewing_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PhaseThreeViewing_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PhaseThree_Form.Designer.vb">
+      <DependentUpon>PhaseThree_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PhaseThree_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PhaseTwoReceiving_Form.Designer.vb">
+      <DependentUpon>PhaseTwoReceiving_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PhaseTwoReceiving_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PhaseTwo_Form.Designer.vb">
+      <DependentUpon>PhaseTwo_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PhaseTwo_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Project2ReceivedDocs_Form.Designer.vb">
+      <DependentUpon>Project2ReceivedDocs_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Project2ReceivedDocs_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Project2Receiving_Form.Designer.vb">
+      <DependentUpon>Project2Receiving_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Project2Receiving_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Project2_Form.Designer.vb">
+      <DependentUpon>Project2_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Project2_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SQL_Query.vb" />
+    <Compile Include="Summary_Form.Designer.vb">
+      <DependentUpon>Summary_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Summary_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Windows.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AddUser_Form.resx">
+      <DependentUpon>AddUser_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DownloadFile_Form.resx">
+      <DependentUpon>DownloadFile_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LogIn_Form.resx">
+      <DependentUpon>LogIn_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main_Form.resx">
+      <DependentUpon>Main_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NoPO_Form.resx">
+      <DependentUpon>NoPO_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NoPO_Insert_Form.resx">
+      <DependentUpon>NoPO_Insert_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PhaseFourViewing_Form.resx">
+      <DependentUpon>PhaseFourViewing_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PhaseFour_Form.resx">
+      <DependentUpon>PhaseFour_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PhaseOne_Form.resx">
+      <DependentUpon>PhaseOne_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PhaseThreeViewing_Form.resx">
+      <DependentUpon>PhaseThreeViewing_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PhaseThree_Form.resx">
+      <DependentUpon>PhaseThree_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PhaseTwoReceiving_Form.resx">
+      <DependentUpon>PhaseTwoReceiving_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PhaseTwo_Form.resx">
+      <DependentUpon>PhaseTwo_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Project2ReceivedDocs_Form.resx">
+      <DependentUpon>Project2ReceivedDocs_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Project2Receiving_Form.resx">
+      <DependentUpon>Project2Receiving_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Project2_Form.resx">
+      <DependentUpon>Project2_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Summary_Form.resx">
+      <DependentUpon>Summary_Form.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+    <None Include="Supply Chain Receiving System_TemporaryKey.pfx" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="recieved.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>
