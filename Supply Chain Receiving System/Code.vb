@@ -277,7 +277,7 @@ Module Funtion_Module
         PhaseOne_Form.txtAttachment.Clear()
         PhaseOne_Form.txtDepartment.Clear()
         PhaseOne_Form.txtReceivedBy.Clear()
-        PhaseOne_Form.txtEnteredBy.Clear()
+        'PhaseOne_Form.txtEnteredBy.Clear()
         PhaseOne_Form.txtRemarks.Clear()
         PhaseOne_Form.txtAttachment.Clear()
 
@@ -677,9 +677,9 @@ Module SendEmail_Module
             Dim EmailAdd As String
 
             If String.IsNullOrWhiteSpace(PhaseOne_Form.txtEmailList.Text) Then
-                EmailAdd = PhaseOne_Form.txtRecEmail.Text
+                EmailAdd = PhaseOne_ReceiverEmailAdd
             Else
-                EmailAdd = PhaseOne_Form.txtRecEmail.Text & "; " & PhaseOne_Form.txtEmailList.Text
+                EmailAdd = PhaseOne_ReceiverEmailAdd & "; " & PhaseOne_Form.txtEmailList.Text
             End If
 
             Dim Recipients As String() = EmailAdd.Split(";"c)
@@ -712,7 +712,7 @@ Module SendEmail_Module
             Dim po As String = PhaseOne_Form.txtDocPO.Text
             Dim awbbl As String = PhaseOne_Form.txtAWB.Text
             Dim sup As String = PhaseOne_Form.cboSupplier.Text
-            Dim rec As String = PhaseOne_Form.txtRecEmail.Text
+            Dim rec As String = PhaseOne_ReceiverEmailAdd
             rec = rec.Replace("@littelfuse.com", "")
             rec = rec.Replace("@Littelfuse.com", "")
 
@@ -792,9 +792,9 @@ Module SendEmail_Module
             Dim EmailAdd As String
 
             If String.IsNullOrWhiteSpace(PhaseOne_Form.txtEmailList.Text) Then
-                EmailAdd = PhaseOne_Form.txtRecEmail.Text
+                EmailAdd = PhaseOne_ReceiverEmailAdd
             Else
-                EmailAdd = PhaseOne_Form.txtRecEmail.Text & "; " & PhaseOne_Form.txtEmailList.Text
+                EmailAdd = PhaseOne_ReceiverEmailAdd & "; " & PhaseOne_Form.txtEmailList.Text
             End If
 
             Dim Recipients As String() = EmailAdd.Split(";"c)
@@ -841,7 +841,7 @@ Module SendEmail_Module
             Dim DR As String = PhaseOne_Form.txtDRnumber.Text
             Dim PEZA As String = PhaseOne_Form.txtPEZA.Text
             Dim Awb As String = PhaseOne_Form.txtAWB.Text
-            Dim ReceiverEmail As String = PhaseOne_Form.txtRecEmail.Text
+            Dim ReceiverEmail As String = PhaseOne_ReceiverEmailAdd
             Dim RecBy As String = PhaseOne_Form.txtReceivedBy.Text
             Dim EnteredBy As String = PhaseOne_Form.txtEnteredBy.Text
             Dim Remarks As String = PhaseOne_Form.txtRemarks.Text
@@ -931,9 +931,9 @@ Module SendEmail_Module
             Dim EmailAdd As String
 
             If String.IsNullOrWhiteSpace(PhaseThree_Form.txtEmailList.Text) Then
-                EmailAdd = PhaseThree_Form.txtBuyersEmail.Text
+                EmailAdd = PhaseThree_ReceiverEmailAdd
             Else
-                EmailAdd = PhaseThree_Form.txtBuyersEmail.Text & "; " & PhaseThree_Form.txtEmailList.Text
+                EmailAdd = PhaseThree_ReceiverEmailAdd & "; " & PhaseThree_Form.txtEmailList.Text
             End If
 
             Dim Recipients As String() = EmailAdd.Split(";"c)

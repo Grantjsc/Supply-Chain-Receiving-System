@@ -8,6 +8,9 @@ Public Class PhaseOne_Form
         Get_PhaseOne_Email_Suggestion()
         Control.CheckForIllegalCrossThreadCalls = False
         Get_PhaseOne_Additional_Email_Suggestion()
+        Get_PhaseOne_PickUp_Suggestion()
+
+        txtEnteredBy.Text = User
     End Sub
 
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
@@ -24,11 +27,14 @@ Public Class PhaseOne_Form
                     MsgBox("Please enter the DR numver!", MsgBoxStyle.Critical)
                     txtDRnumber.Focus()
                 Else
-                    If cboDocStatus.Text = "Received" Then
+                    If cboDeliveryType.Text = "User/MRO" And cboDocStatus.Text = "Received" Then
 
                         If String.IsNullOrEmpty(txtEndorseBy.Text) Then
                             MsgBox("Please enter the name of the person who endorsed the document.", MsgBoxStyle.Critical)
                             txtEndorseBy.Focus()
+                        ElseIf String.IsNullOrEmpty(txtPickUp.Text) Then
+                            MsgBox("Please enter the name of the person who pick-up the document.", MsgBoxStyle.Critical)
+                            txtPickUp.Focus()
                         Else
                             PhaseOne_DocReceived_Save_Data()
                         End If
@@ -169,11 +175,15 @@ Public Class PhaseOne_Form
     End Sub
 
     Private Sub cboDocStatus_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboDocStatus.SelectedValueChanged
-        If cboDocStatus.Text = "Received" Then
+        If cboDeliveryType.Text = "User/MRO" And cboDocStatus.Text = "Received" Then
 
             lblEndorse.Visible = True
             lblEndorse_ReqID.Visible = True
             txtEndorseBy.Visible = True
+
+            lblPickUp.Visible = True
+            lblPickUp_ReqID.Visible = True
+            txtPickUp.Visible = True
 
         Else
 
@@ -181,6 +191,14 @@ Public Class PhaseOne_Form
             lblEndorse_ReqID.Visible = False
             txtEndorseBy.Visible = False
 
+            lblPickUp.Visible = False
+            lblPickUp_ReqID.Visible = False
+            txtPickUp.Visible = False
+
         End If
+    End Sub
+
+    Private Sub txtPickUp_Enter(sender As Object, e As EventArgs) Handles txtPickUp.Enter
+        Get_PhaseOne_PickUp_Suggestion()
     End Sub
 End Class

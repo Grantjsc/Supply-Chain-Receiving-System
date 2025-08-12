@@ -16,6 +16,8 @@
 
         Get_PhaseThree_Email_Suggestion()
         Control.CheckForIllegalCrossThreadCalls = False
+
+        btnOkay.Enabled = False
     End Sub
 
     Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
@@ -51,6 +53,7 @@
     Private Sub txtBuyersEmail_KeyUp(sender As Object, e As KeyEventArgs) Handles txtBuyersEmail.KeyUp
         If e.KeyCode = Keys.Enter Then
             PhaseThree_CheckEmail()
+            btnOkay.Enabled = True
         End If
     End Sub
 
@@ -116,5 +119,9 @@
                     Check_PhaseThree_Ind_CC()
             End Select
         End If
+    End Sub
+
+    Private Sub txtBuyersEmail_Enter(sender As Object, e As EventArgs) Handles txtBuyersEmail.Enter
+        Get_PhaseThree_Email_Suggestion()
     End Sub
 End Class

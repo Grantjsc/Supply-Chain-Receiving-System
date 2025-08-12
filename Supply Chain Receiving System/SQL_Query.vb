@@ -308,7 +308,7 @@ Module Query_Module
             Dim Data As New DataTable
             Dim adap As New SqlDataAdapter
 
-            MyData = "SELECT * From ReceivingSystem_User_tb WHERE Email = '" & PhaseOne_Form.txtRecEmail.Text & "'"
+            MyData = "SELECT * From ReceivingSystem_User_tb WHERE Email = '" & PhaseOne_ReceiverEmailAdd & "'"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
             adap.SelectCommand = cmd
@@ -476,6 +476,7 @@ Module Query_Module
         Dim P2_Stat As String = "Complete"
         Dim EndorserName As String = PhaseOne_Form.txtEndorseBy.Text
         Dim Ttl_Time As Integer = 0
+        Dim Pickby As String = PhaseOne_Form.txtPickUp.Text
 
 
         Try
@@ -523,7 +524,7 @@ Module Query_Module
 
                 command.Parameters.AddWithValue("@P2_dt", dt)
                 command.Parameters.AddWithValue("@P2_Total", Ttl_Time)
-                command.Parameters.AddWithValue("@P2_PickBy", Receiver_Fullname)
+                command.Parameters.AddWithValue("@P2_PickBy", Pickby)
                 command.Parameters.AddWithValue("@P2_End", EndorserName)
                 command.Parameters.AddWithValue("@P2_OrderStat", P2_Stat)
 
@@ -552,6 +553,8 @@ Module Query_Module
         End Try
     End Sub
 
+
+    Public PhaseOne_ReceiverEmailAdd As String
     Sub Get_PhaseOne_Email_Suggestion()
 
         Try
@@ -562,7 +565,7 @@ Module Query_Module
 
             ConOpen()
 
-            MyData = "SELECT Email FROM ReceivingSystem_User_tb ORDER BY Email ASC"
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
             adap.SelectCommand = cmd
@@ -572,12 +575,15 @@ Module Query_Module
             Dim column As New AutoCompleteStringCollection
 
             For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
-                column.Add(Data.Tables(0).Rows(i)("Email"))
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
+
             Next
 
             PhaseOne_Form.txtRecEmail.AutoCompleteSource = AutoCompleteSource.CustomSource
             PhaseOne_Form.txtRecEmail.AutoCompleteCustomSource = column
             PhaseOne_Form.txtRecEmail.AutoCompleteMode = AutoCompleteMode.Suggest
+
         Catch ex As Exception
             MsgBox(ex.Message, vbCritical)
         Finally
@@ -595,7 +601,7 @@ Module Query_Module
 
             ConOpen()
 
-            MyData = "SELECT Email FROM ReceivingSystem_User_tb ORDER BY Email ASC"
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
             adap.SelectCommand = cmd
@@ -605,7 +611,9 @@ Module Query_Module
             Dim column As New AutoCompleteStringCollection
 
             For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
-                column.Add(Data.Tables(0).Rows(i)("Email"))
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
+
             Next
 
             PhaseOne_Form.txtAddEmail.AutoCompleteSource = AutoCompleteSource.CustomSource
@@ -621,27 +629,32 @@ Module Query_Module
     Public DataEntry_Department As String
 
     Sub geDept()
-
         Try
             Dim MyData As String
             Dim cmd As New SqlCommand
             Dim Data As New DataTable
             Dim adap As New SqlDataAdapter
 
-            MyData = "SELECT * From ReceivingSystem_User_tb WHERE Email = '" & PhaseOne_Form.txtRecEmail.Text & "'"
+            ' Match where Firstname + ' ' + Lastname = textbox value
+            MyData = "SELECT * FROM ReceivingSystem_User_tb 
+                      WHERE (RTRIM(LTRIM(Firstname)) + ' ' + RTRIM(LTRIM(Lastname))) = @FullName"
+
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
+            cmd.Parameters.AddWithValue("@FullName", PhaseOne_Form.txtRecEmail.Text.Trim())
+
             adap.SelectCommand = cmd
             adap.Fill(Data)
 
             If Data.Rows.Count > 0 Then
+                PhaseOne_ReceiverEmailAdd = Data.Rows(0).Item("Email").ToString()
+                DataEntry_Department = Data.Rows(0).Item("Department").ToString()
 
-                DataEntry_Department = Data.Rows(0).Item("Department").ToString
-
+                Console.WriteLine("Email Add: " & PhaseOne_ReceiverEmailAdd)
                 PhaseOne_Form.txtReceivedBy.Focus()
             Else
-                MsgBox("Inbound Delivery Online System has no record of the receiver’s email address." & vbNewLine &
-                       "Please contact the system administrator to register the receiver's details.", MsgBoxStyle.Critical)
+                MsgBox("Inbound Delivery Online System has no record of the receiver’s name." & vbNewLine &
+                   "Please contact the system administrator to register the receiver's details.", MsgBoxStyle.Critical)
             End If
 
         Catch ex As Exception
@@ -650,6 +663,7 @@ Module Query_Module
             ConClose()
         End Try
     End Sub
+
 
     Sub Get_Supplier()
         Try
@@ -691,7 +705,7 @@ Module Query_Module
     End Sub
 
     Sub Check_PhaseOne_Add_Email()
-        Dim Email_Ind As String = PhaseOne_Form.txtAddEmail.Text
+        Dim Email_Ind As String
 
         Try
             Dim MyData As String
@@ -701,31 +715,78 @@ Module Query_Module
 
             ConOpen()
 
-            ' Define the SQL query with a parameter placeholder
-            MyData = "SELECT * From ReceivingSystem_User_tb WHERE Email LIKE '" & Email_Ind & "'"
+            ' Match where Firstname + ' ' + Lastname = textbox value
+            MyData = "SELECT * FROM ReceivingSystem_User_tb " &
+                 "WHERE (RTRIM(LTRIM(Firstname)) + ' ' + RTRIM(LTRIM(Lastname))) = @FullName"
+
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
+            cmd.Parameters.AddWithValue("@FullName", PhaseOne_Form.txtAddEmail.Text.Trim())
 
             adap.SelectCommand = cmd
             adap.Fill(Data)
 
             If Data.Rows.Count > 0 Then
-                If String.IsNullOrWhiteSpace(PhaseOne_Form.txtEmailList.Text) Then
-                    PhaseOne_Form.txtEmailList.Text = PhaseOne_Form.txtAddEmail.Text
-                    PhaseOne_Form.txtAddEmail.Clear()
+                Email_Ind = Data.Rows(0).Item("Email").ToString().Trim()
+
+                ' Prevent duplicate emails
+                Dim existingEmails As String = PhaseOne_Form.txtEmailList.Text
+                If String.IsNullOrWhiteSpace(existingEmails) Then
+                    PhaseOne_Form.txtEmailList.Text = Email_Ind
                 Else
-                    PhaseOne_Form.txtEmailList.Text = PhaseOne_Form.txtEmailList.Text.TrimEnd() & "; " & PhaseOne_Form.txtAddEmail.Text
-                    PhaseOne_Form.txtAddEmail.Clear()
+                    PhaseOne_Form.txtEmailList.Text = existingEmails.TrimEnd() & "; " & Email_Ind
                 End If
+
+                ' Clear the Add Email field
+                PhaseOne_Form.txtAddEmail.Clear()
+
             Else
                 MsgBox("Email does not exist!", MsgBoxStyle.Critical)
             End If
+
         Catch ex As Exception
             MsgBox(ex.Message, vbCritical)
         Finally
             ConClose()
         End Try
     End Sub
+
+    Sub Get_PhaseOne_PickUp_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
+
+            Next
+
+            PhaseOne_Form.txtPickUp.AutoCompleteSource = AutoCompleteSource.CustomSource
+            PhaseOne_Form.txtPickUp.AutoCompleteCustomSource = column
+            PhaseOne_Form.txtPickUp.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
 
     '=============================< PhaseTwo_Form Code >=========================
     Sub Show_MyOrder()
@@ -1324,6 +1385,8 @@ Module Query_Module
         End Try
     End Sub
 
+
+    Public PhaseThree_ReceiverEmailAdd As String
     Sub Get_PhaseThree_Email_Suggestion()
 
         Try
@@ -1336,7 +1399,7 @@ Module Query_Module
 
             '"SELECT Email FROM ReceivingSystem_User_tb WHERE Section = 'Purchasing' ORDER BY Email ASC"
 
-            MyData = "SELECT Email FROM ReceivingSystem_User_tb ORDER BY Email ASC"
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
             adap.SelectCommand = cmd
@@ -1346,7 +1409,8 @@ Module Query_Module
             Dim column As New AutoCompleteStringCollection
 
             For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
-                column.Add(Data.Tables(0).Rows(i)("Email"))
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
             Next
 
             PhaseThree_Form.txtBuyersEmail.AutoCompleteSource = AutoCompleteSource.CustomSource
@@ -1389,25 +1453,21 @@ Module Query_Module
             Dim Data As New DataTable
             Dim adap As New SqlDataAdapter
 
-            MyData = "SELECT * From ReceivingSystem_User_tb WHERE Email = '" & PhaseThree_Form.txtBuyersEmail.Text & "'"
+
+            ' Match where Firstname + ' ' + Lastname = textbox value
+            MyData = "SELECT * FROM ReceivingSystem_User_tb 
+           WHERE (RTRIM(LTRIM(Firstname)) + ' ' + RTRIM(LTRIM(Lastname))) = @FullName"
+
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
+            cmd.Parameters.AddWithValue("@FullName", PhaseThree_Form.txtBuyersEmail.Text.Trim())
+
             adap.SelectCommand = cmd
             adap.Fill(Data)
 
             If Data.Rows.Count > 0 Then
-
-                'Select Case SendToBuyer_ID
-
-                '    Case 1
-                '        PhaseThree_EnterSAPdata("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_DateTime_1", "P3_HoldCode_1", "P3_BuyersEmail_1", "P3_HC_Remarks_1", "P3_Status_1", "P3_SAP_Total_Hrs_1", "P4_ReceivedDate_1")
-
-                '    Case 2
-                '        PhaseThree_EnterSAPdata("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_DateTime_2", "P3_HoldCode_2", "P3_BuyersEmail_2", "P3_HC_Remarks_2", "P3_Status_2", "P3_SAP_Total_Hrs_2", "P4_ReceivedDate_2")
-
-                '    Case 3
-                '        PhaseThree_EnterSAPdata("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_DateTime_3", "P3_HoldCode_3", "P3_BuyersEmail_3", "P3_HC_Remarks_3", "P3_Status_3", "P3_SAP_Total_Hrs_3", "P4_ReceivedDate_3")
-                'End Select
+                PhaseThree_ReceiverEmailAdd = Data.Rows(0).Item("Email").ToString()
+                Console.WriteLine("Email Add: " & PhaseThree_ReceiverEmailAdd)
 
             Else
                 MsgBox("Inbound Delivery Online System has no record of the receiver’s email address." & vbNewLine &
@@ -1468,7 +1528,7 @@ Module Query_Module
 
             ConOpen()
 
-            MyData = "SELECT Email FROM ReceivingSystem_User_tb ORDER BY Email ASC"
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
             adap.SelectCommand = cmd
@@ -1478,7 +1538,8 @@ Module Query_Module
             Dim column As New AutoCompleteStringCollection
 
             For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
-                column.Add(Data.Tables(0).Rows(i)("Email"))
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
             Next
 
             PhaseThree_Form.txtAddEmail.AutoCompleteSource = AutoCompleteSource.CustomSource
@@ -1491,6 +1552,8 @@ Module Query_Module
         End Try
     End Sub
 
+    Public PhaseThree_IndividualEmailAdd As String
+
     Sub Check_PhaseThree_Ind_Email()
         Dim Email_Ind As String = PhaseThree_Form.txtAddEmail.Text
 
@@ -1502,20 +1565,26 @@ Module Query_Module
 
             ConOpen()
 
-            ' Define the SQL query with a parameter placeholder
-            MyData = "SELECT * From ReceivingSystem_User_tb WHERE Email LIKE '" & Email_Ind & "'"
+            ' Match where Firstname + ' ' + Lastname = textbox value
+            MyData = "SELECT * FROM ReceivingSystem_User_tb 
+                      WHERE (RTRIM(LTRIM(Firstname)) + ' ' + RTRIM(LTRIM(Lastname))) = @FullName"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
+            cmd.Parameters.AddWithValue("@FullName", PhaseThree_Form.txtAddEmail.Text.Trim())
 
             adap.SelectCommand = cmd
             adap.Fill(Data)
 
             If Data.Rows.Count > 0 Then
+
+                PhaseThree_IndividualEmailAdd = Data.Rows(0).Item("Email").ToString()
+                Console.WriteLine("Individual Email Add: " & PhaseThree_IndividualEmailAdd)
+
                 If String.IsNullOrWhiteSpace(PhaseThree_Form.txtEmailList.Text) Then
-                    PhaseThree_Form.txtEmailList.Text = PhaseThree_Form.txtAddEmail.Text
+                    PhaseThree_Form.txtEmailList.Text = PhaseThree_IndividualEmailAdd
                     PhaseThree_Form.txtAddEmail.Clear()
                 Else
-                    PhaseThree_Form.txtEmailList.Text = PhaseThree_Form.txtEmailList.Text.TrimEnd() & "; " & PhaseThree_Form.txtAddEmail.Text
+                    PhaseThree_Form.txtEmailList.Text = PhaseThree_Form.txtEmailList.Text.TrimEnd() & "; " & PhaseThree_IndividualEmailAdd
                     PhaseThree_Form.txtAddEmail.Clear()
                 End If
             Else
@@ -1608,9 +1677,10 @@ Module Query_Module
 
             ConOpen()
 
-            MyData = "SELECT Email FROM ReceivingSystem_User_tb ORDER BY Email ASC"
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
+
             adap.SelectCommand = cmd
 
             adap.Fill(Data)
@@ -1618,7 +1688,8 @@ Module Query_Module
             Dim column As New AutoCompleteStringCollection
 
             For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
-                column.Add(Data.Tables(0).Rows(i)("Email"))
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
             Next
 
             PhaseThree_Form.txtCC.AutoCompleteSource = AutoCompleteSource.CustomSource
@@ -1631,6 +1702,8 @@ Module Query_Module
         End Try
     End Sub
 
+    Public PhaseThree_Individual_CC_Add As String
+
     Sub Check_PhaseThree_Ind_CC()
         Dim Email_Ind As String = PhaseThree_Form.txtCC.Text
 
@@ -1642,20 +1715,25 @@ Module Query_Module
 
             ConOpen()
 
-            ' Define the SQL query with a parameter placeholder
-            MyData = "SELECT * From ReceivingSystem_User_tb WHERE Email LIKE '" & Email_Ind & "'"
+            ' Match where Firstname + ' ' + Lastname = textbox value
+            MyData = "SELECT * FROM ReceivingSystem_User_tb 
+                      WHERE (RTRIM(LTRIM(Firstname)) + ' ' + RTRIM(LTRIM(Lastname))) = @FullName"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
+            cmd.Parameters.AddWithValue("@FullName", PhaseThree_Form.txtCC.Text.Trim())
 
             adap.SelectCommand = cmd
             adap.Fill(Data)
 
             If Data.Rows.Count > 0 Then
+                PhaseThree_Individual_CC_Add = Data.Rows(0).Item("Email").ToString()
+                Console.WriteLine("Individual CC Add: " & PhaseThree_Individual_CC_Add)
+
                 If String.IsNullOrWhiteSpace(PhaseThree_Form.txtCCList.Text) Then
-                    PhaseThree_Form.txtCCList.Text = PhaseThree_Form.txtCC.Text
+                    PhaseThree_Form.txtCCList.Text = PhaseThree_Individual_CC_Add
                     PhaseThree_Form.txtCC.Clear()
                 Else
-                    PhaseThree_Form.txtCCList.Text = PhaseThree_Form.txtCCList.Text.TrimEnd() & "; " & PhaseThree_Form.txtCC.Text
+                    PhaseThree_Form.txtCCList.Text = PhaseThree_Form.txtCCList.Text.TrimEnd() & "; " & PhaseThree_Individual_CC_Add
                     PhaseThree_Form.txtCC.Clear()
                 End If
             Else
@@ -1971,9 +2049,27 @@ Module Query_Module
     Sub Get_BuyersEmail()
         Try
 
+            'ConOpen()
+
+            'Dim df As String = "SELECT Email FROM ReceivingSystem_User_tb WHERE AccessLevel LIKE 'Phase4' ORDER BY Email ASC"
+            'Dim cmd As New SqlCommand(df, Dbconnection)
+            'Dim dr As SqlDataReader = cmd.ExecuteReader()
+
+            'PhaseFourViewing_Form.cboBuyer.Items.Clear() ' Optional: clear existing items
+            'PhaseFourViewing_Form.cboBuyer.Items.Add("All")
+
+            'While dr.Read
+            '    Dim Buyersemail As String = dr("Email").ToString()
+
+            '    Dim displayText As String = Buyersemail
+            '    PhaseFourViewing_Form.cboBuyer.Items.Add(displayText)
+            'End While
+
+            'ConClose()
+
             ConOpen()
 
-            Dim df As String = "SELECT Email FROM ReceivingSystem_User_tb WHERE AccessLevel LIKE 'Phase4' ORDER BY Email ASC"
+            Dim df As String = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb WHERE AccessLevel LIKE 'Phase4' ORDER BY Email ASC"
             Dim cmd As New SqlCommand(df, Dbconnection)
             Dim dr As SqlDataReader = cmd.ExecuteReader()
 
@@ -1981,9 +2077,11 @@ Module Query_Module
             PhaseFourViewing_Form.cboBuyer.Items.Add("All")
 
             While dr.Read
-                Dim Buyersemail As String = dr("Email").ToString()
+                Dim FN As String = dr("Firstname").ToString()
+                Dim LN As String = dr("Lastname").ToString()
 
-                Dim displayText As String = Buyersemail
+                ' Concatenate the values with spacing or separator
+                Dim displayText As String = FN & " " & LN
                 PhaseFourViewing_Form.cboBuyer.Items.Add(displayText)
             End While
 
@@ -2579,7 +2677,6 @@ Module Query_Module
     End Sub
 
     Sub Summary_Get_Receiver_Suggestion()
-
         Try
             Dim MyData As String
             Dim cmd As New SqlCommand
@@ -2588,7 +2685,7 @@ Module Query_Module
 
             ConOpen()
 
-            MyData = "SELECT Email FROM ReceivingSystem_User_tb ORDER BY Email ASC"
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
             cmd.Connection = Dbconnection
             cmd.CommandText = MyData
             adap.SelectCommand = cmd
@@ -2598,18 +2695,23 @@ Module Query_Module
             Dim column As New AutoCompleteStringCollection
 
             For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
-                column.Add(Data.Tables(0).Rows(i)("Email"))
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
             Next
 
-            Summary_Form.txtRecEmail.AutoCompleteSource = AutoCompleteSource.CustomSource
-            Summary_Form.txtRecEmail.AutoCompleteCustomSource = column
-            Summary_Form.txtRecEmail.AutoCompleteMode = AutoCompleteMode.Suggest
+            With Summary_Form.txtRecEmail
+                .AutoCompleteSource = AutoCompleteSource.CustomSource
+                .AutoCompleteCustomSource = column
+                .AutoCompleteMode = AutoCompleteMode.Suggest
+            End With
+
         Catch ex As Exception
             MsgBox(ex.Message, vbCritical)
         Finally
             ConClose()
         End Try
     End Sub
+
 
     Sub Show_Summary_FilterbyDate()
         Try
@@ -2740,7 +2842,7 @@ Module Query_Module
             If Dbconnection.State = ConnectionState.Open Then
                 command.Connection = Dbconnection
 
-                command.CommandText = "SELECT TOP 150
+                command.CommandText = "SELECT TOP 100
                                             ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, 
                                             P1_DocPO, P1_InvoiceNum, P1_DRnum, P1_PEZA, P1_AWBBL,
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,

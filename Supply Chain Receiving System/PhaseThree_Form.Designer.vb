@@ -439,6 +439,7 @@ Partial Class PhaseThree_Form
         Me.btnOkay.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
         Me.btnOkay.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
         Me.btnOkay.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnOkay.Enabled = False
         Me.btnOkay.FillColor = System.Drawing.Color.FromArgb(CType(CType(41, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(185, Byte), Integer))
         Me.btnOkay.Font = New System.Drawing.Font("Segoe UI", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnOkay.ForeColor = System.Drawing.Color.White
@@ -554,7 +555,7 @@ Partial Class PhaseThree_Form
         Me.txtBuyersEmail.Margin = New System.Windows.Forms.Padding(6)
         Me.txtBuyersEmail.Name = "txtBuyersEmail"
         Me.txtBuyersEmail.PlaceholderForeColor = System.Drawing.Color.Black
-        Me.txtBuyersEmail.PlaceholderText = "Buyers email"
+        Me.txtBuyersEmail.PlaceholderText = "Buyers name"
         Me.txtBuyersEmail.SelectedText = ""
         Me.txtBuyersEmail.ShadowDecoration.BorderRadius = 0
         Me.txtBuyersEmail.ShadowDecoration.Depth = 15
@@ -687,7 +688,7 @@ Partial Class PhaseThree_Form
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(112, 21)
         Me.Label6.TabIndex = 87
-        Me.Label6.Text = "Buyers email:"
+        Me.Label6.Text = "Buyers name:"
         '
         'cboStatus
         '

@@ -22,9 +22,9 @@ Partial Class Summary_Form
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.lblTitle = New System.Windows.Forms.Label()
@@ -84,7 +84,7 @@ Partial Class Summary_Form
         Me.Panel2.BackColor = System.Drawing.SystemColors.ActiveCaption
         Me.Panel2.Location = New System.Drawing.Point(212, 87)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(866, 802)
+        Me.Panel2.Size = New System.Drawing.Size(849, 535)
         Me.Panel2.TabIndex = 121
         '
         'DataGridView1
@@ -97,32 +97,32 @@ Partial Class Summary_Form
         Me.DataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.DataGridView1.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells
         Me.DataGridView1.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableAlwaysIncludeHeaderText
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle7.BackColor = System.Drawing.Color.Transparent
-        DataGridViewCellStyle7.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle7.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.Transparent
-        DataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle7
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle1.BackColor = System.Drawing.Color.Transparent
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle1.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Transparent
+        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.DataGridView1.Location = New System.Drawing.Point(223, 99)
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.ReadOnly = True
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle8.BackColor = System.Drawing.Color.Transparent
-        DataGridViewCellStyle8.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView1.RowHeadersDefaultCellStyle = DataGridViewCellStyle8
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle2.BackColor = System.Drawing.Color.Transparent
+        DataGridViewCellStyle2.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView1.RowHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridView1.RowHeadersVisible = False
         Me.DataGridView1.RowHeadersWidth = 51
-        DataGridViewCellStyle9.ForeColor = System.Drawing.Color.Black
-        Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle9
+        DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
+        Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(844, 776)
+        Me.DataGridView1.Size = New System.Drawing.Size(827, 508)
         Me.DataGridView1.TabIndex = 0
         '
         'lblTitle
@@ -162,7 +162,7 @@ Partial Class Summary_Form
         Me.Panel1.Controls.Add(Me.btnWH)
         Me.Panel1.Location = New System.Drawing.Point(212, 59)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(861, 28)
+        Me.Panel1.Size = New System.Drawing.Size(844, 28)
         Me.Panel1.TabIndex = 120
         '
         'btnReload
@@ -171,7 +171,7 @@ Partial Class Summary_Form
         Me.btnReload.BackColor = System.Drawing.SystemColors.Control
         Me.btnReload.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReload.ForeColor = System.Drawing.Color.Black
-        Me.btnReload.Location = New System.Drawing.Point(371, 0)
+        Me.btnReload.Location = New System.Drawing.Point(354, 0)
         Me.btnReload.Name = "btnReload"
         Me.btnReload.Size = New System.Drawing.Size(104, 22)
         Me.btnReload.TabIndex = 117
@@ -260,7 +260,7 @@ Partial Class Summary_Form
         Me.Guna2GroupBox2.CustomBorderThickness = New System.Windows.Forms.Padding(0)
         Me.Guna2GroupBox2.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Guna2GroupBox2.ForeColor = System.Drawing.Color.Green
-        Me.Guna2GroupBox2.Location = New System.Drawing.Point(697, 12)
+        Me.Guna2GroupBox2.Location = New System.Drawing.Point(680, 12)
         Me.Guna2GroupBox2.Name = "Guna2GroupBox2"
         Me.Guna2GroupBox2.Size = New System.Drawing.Size(381, 69)
         Me.Guna2GroupBox2.TabIndex = 203
@@ -424,7 +424,7 @@ Partial Class Summary_Form
         Me.Guna2GroupBox1.Location = New System.Drawing.Point(0, 0)
         Me.Guna2GroupBox1.Name = "Guna2GroupBox1"
         Me.Guna2GroupBox1.ShadowDecoration.BorderRadius = 20
-        Me.Guna2GroupBox1.Size = New System.Drawing.Size(1084, 961)
+        Me.Guna2GroupBox1.Size = New System.Drawing.Size(1084, 636)
         Me.Guna2GroupBox1.TabIndex = 11
         Me.Guna2GroupBox1.Text = "ITEM FOR PICK-UP"
         Me.Guna2GroupBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
@@ -454,7 +454,7 @@ Partial Class Summary_Form
         Me.Guna2GroupBox3.ForeColor = System.Drawing.Color.Green
         Me.Guna2GroupBox3.Location = New System.Drawing.Point(3, 59)
         Me.Guna2GroupBox3.Name = "Guna2GroupBox3"
-        Me.Guna2GroupBox3.Size = New System.Drawing.Size(203, 676)
+        Me.Guna2GroupBox3.Size = New System.Drawing.Size(203, 563)
         Me.Guna2GroupBox3.TabIndex = 204
         '
         'btnClear
@@ -469,7 +469,7 @@ Partial Class Summary_Form
         Me.btnClear.FillColor = System.Drawing.Color.Red
         Me.btnClear.Font = New System.Drawing.Font("Segoe UI", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnClear.ForeColor = System.Drawing.Color.White
-        Me.btnClear.Location = New System.Drawing.Point(45, 560)
+        Me.btnClear.Location = New System.Drawing.Point(49, 464)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(110, 33)
         Me.btnClear.TabIndex = 217
@@ -490,7 +490,7 @@ Partial Class Summary_Form
         Me.cboSearch.IntegralHeight = False
         Me.cboSearch.ItemHeight = 30
         Me.cboSearch.Items.AddRange(New Object() {"P.O #", "Invoice #", "DR #", "AWB/BL"})
-        Me.cboSearch.Location = New System.Drawing.Point(16, 258)
+        Me.cboSearch.Location = New System.Drawing.Point(21, 205)
         Me.cboSearch.Name = "cboSearch"
         Me.cboSearch.ShadowDecoration.BorderRadius = 0
         Me.cboSearch.ShadowDecoration.Depth = 15
@@ -510,7 +510,7 @@ Partial Class Summary_Form
         Me.btnSearch.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
         Me.btnSearch.Font = New System.Drawing.Font("Segoe UI", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSearch.ForeColor = System.Drawing.Color.White
-        Me.btnSearch.Location = New System.Drawing.Point(45, 611)
+        Me.btnSearch.Location = New System.Drawing.Point(49, 503)
         Me.btnSearch.Name = "btnSearch"
         Me.btnSearch.Size = New System.Drawing.Size(110, 33)
         Me.btnSearch.TabIndex = 215
@@ -521,7 +521,7 @@ Partial Class Summary_Form
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
         Me.Label14.ForeColor = System.Drawing.Color.Black
-        Me.Label14.Location = New System.Drawing.Point(16, 459)
+        Me.Label14.Location = New System.Drawing.Point(21, 388)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(76, 21)
         Me.Label14.TabIndex = 214
@@ -542,7 +542,7 @@ Partial Class Summary_Form
         Me.cboSupplier.ForeColor = System.Drawing.Color.Black
         Me.cboSupplier.IntegralHeight = False
         Me.cboSupplier.ItemHeight = 30
-        Me.cboSupplier.Location = New System.Drawing.Point(16, 481)
+        Me.cboSupplier.Location = New System.Drawing.Point(21, 410)
         Me.cboSupplier.Name = "cboSupplier"
         Me.cboSupplier.ShadowDecoration.BorderRadius = 0
         Me.cboSupplier.ShadowDecoration.Depth = 15
@@ -556,11 +556,11 @@ Partial Class Summary_Form
         Me.Label13.AutoSize = True
         Me.Label13.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.Color.Black
-        Me.Label13.Location = New System.Drawing.Point(16, 375)
+        Me.Label13.Location = New System.Drawing.Point(21, 311)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(94, 21)
+        Me.Label13.Size = New System.Drawing.Size(97, 21)
         Me.Label13.TabIndex = 212
-        Me.Label13.Text = "Rcvr Email:"
+        Me.Label13.Text = "Rcvr Name:"
         '
         'txtRecEmail
         '
@@ -576,12 +576,12 @@ Partial Class Summary_Form
         Me.txtRecEmail.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.txtRecEmail.ForeColor = System.Drawing.Color.Black
         Me.txtRecEmail.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtRecEmail.Location = New System.Drawing.Point(17, 401)
+        Me.txtRecEmail.Location = New System.Drawing.Point(21, 337)
         Me.txtRecEmail.Margin = New System.Windows.Forms.Padding(5)
         Me.txtRecEmail.MaxLength = 50
         Me.txtRecEmail.Name = "txtRecEmail"
         Me.txtRecEmail.PlaceholderForeColor = System.Drawing.Color.Black
-        Me.txtRecEmail.PlaceholderText = "Receivers email"
+        Me.txtRecEmail.PlaceholderText = "Receivers name"
         Me.txtRecEmail.SelectedText = ""
         Me.txtRecEmail.ShadowDecoration.BorderRadius = 0
         Me.txtRecEmail.ShadowDecoration.Depth = 15
@@ -594,7 +594,7 @@ Partial Class Summary_Form
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Segoe UI", 11.0!, System.Drawing.FontStyle.Bold)
         Me.Label9.ForeColor = System.Drawing.Color.Black
-        Me.Label9.Location = New System.Drawing.Point(13, 234)
+        Me.Label9.Location = New System.Drawing.Point(16, 181)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(177, 20)
         Me.Label9.TabIndex = 149
@@ -614,7 +614,7 @@ Partial Class Summary_Form
         Me.txtSearch.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSearch.ForeColor = System.Drawing.Color.Black
         Me.txtSearch.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSearch.Location = New System.Drawing.Point(17, 314)
+        Me.txtSearch.Location = New System.Drawing.Point(21, 261)
         Me.txtSearch.Margin = New System.Windows.Forms.Padding(5)
         Me.txtSearch.MaxLength = 50
         Me.txtSearch.Name = "txtSearch"
@@ -634,7 +634,7 @@ Partial Class Summary_Form
         Me.Label8.BackColor = System.Drawing.Color.Transparent
         Me.Label8.Font = New System.Drawing.Font("Impact", 11.25!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.Black
-        Me.Label8.Location = New System.Drawing.Point(16, 131)
+        Me.Label8.Location = New System.Drawing.Point(21, 112)
         Me.Label8.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(66, 19)
@@ -651,7 +651,7 @@ Partial Class Summary_Form
         Me.dtpEndDate.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold)
         Me.dtpEndDate.ForeColor = System.Drawing.Color.White
         Me.dtpEndDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpEndDate.Location = New System.Drawing.Point(17, 153)
+        Me.dtpEndDate.Location = New System.Drawing.Point(21, 134)
         Me.dtpEndDate.MaxDate = New Date(9998, 12, 31, 0, 0, 0, 0)
         Me.dtpEndDate.MinDate = New Date(1753, 1, 1, 0, 0, 0, 0)
         Me.dtpEndDate.Name = "dtpEndDate"
@@ -666,7 +666,7 @@ Partial Class Summary_Form
         Me.Label7.BackColor = System.Drawing.Color.Transparent
         Me.Label7.Font = New System.Drawing.Font("Impact", 11.25!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.Black
-        Me.Label7.Location = New System.Drawing.Point(16, 59)
+        Me.Label7.Location = New System.Drawing.Point(21, 40)
         Me.Label7.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(75, 19)
@@ -683,7 +683,7 @@ Partial Class Summary_Form
         Me.dtpStartDate.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold)
         Me.dtpStartDate.ForeColor = System.Drawing.Color.White
         Me.dtpStartDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpStartDate.Location = New System.Drawing.Point(17, 81)
+        Me.dtpStartDate.Location = New System.Drawing.Point(21, 62)
         Me.dtpStartDate.MaxDate = New Date(9998, 12, 31, 0, 0, 0, 0)
         Me.dtpStartDate.MinDate = New Date(1753, 1, 1, 0, 0, 0, 0)
         Me.dtpStartDate.Name = "dtpStartDate"
@@ -706,7 +706,7 @@ Partial Class Summary_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1084, 961)
+        Me.ClientSize = New System.Drawing.Size(1084, 636)
         Me.Controls.Add(Me.Guna2GroupBox1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Name = "Summary_Form"

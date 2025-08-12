@@ -24,6 +24,16 @@ Partial Class PhaseOne_Form
     Private Sub InitializeComponent()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
         Me.GroupBoxTitle = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.Guna2HtmlLabel1 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.lblPickUp_ReqID = New System.Windows.Forms.Label()
+        Me.lblPickUp = New System.Windows.Forms.Label()
+        Me.txtPickUp = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.lblEndorse_ReqID = New System.Windows.Forms.Label()
+        Me.lblEndorse = New System.Windows.Forms.Label()
+        Me.txtEndorseBy = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.Label20 = New System.Windows.Forms.Label()
+        Me.Label24 = New System.Windows.Forms.Label()
+        Me.cboDocStatus = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.btnClear = New Guna.UI2.WinForms.Guna2Button()
         Me.Label27 = New System.Windows.Forms.Label()
         Me.Label26 = New System.Windows.Forms.Label()
@@ -72,12 +82,6 @@ Partial Class PhaseOne_Form
         Me.txtPEZA = New Guna.UI2.WinForms.Guna2TextBox()
         Me.txtDRnumber = New Guna.UI2.WinForms.Guna2TextBox()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.Label24 = New System.Windows.Forms.Label()
-        Me.cboDocStatus = New Guna.UI2.WinForms.Guna2ComboBox()
-        Me.lblEndorse_ReqID = New System.Windows.Forms.Label()
-        Me.lblEndorse = New System.Windows.Forms.Label()
-        Me.txtEndorseBy = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Guna2GroupBox1.SuspendLayout()
         Me.GroupBoxTitle.SuspendLayout()
         Me.SuspendLayout()
@@ -108,6 +112,10 @@ Partial Class PhaseOne_Form
         Me.GroupBoxTitle.BorderColor = System.Drawing.Color.Black
         Me.GroupBoxTitle.BorderRadius = 10
         Me.GroupBoxTitle.BorderThickness = 5
+        Me.GroupBoxTitle.Controls.Add(Me.Guna2HtmlLabel1)
+        Me.GroupBoxTitle.Controls.Add(Me.lblPickUp_ReqID)
+        Me.GroupBoxTitle.Controls.Add(Me.lblPickUp)
+        Me.GroupBoxTitle.Controls.Add(Me.txtPickUp)
         Me.GroupBoxTitle.Controls.Add(Me.lblEndorse_ReqID)
         Me.GroupBoxTitle.Controls.Add(Me.lblEndorse)
         Me.GroupBoxTitle.Controls.Add(Me.txtEndorseBy)
@@ -170,6 +178,170 @@ Partial Class PhaseOne_Form
         Me.GroupBoxTitle.Size = New System.Drawing.Size(990, 867)
         Me.GroupBoxTitle.TabIndex = 21
         Me.GroupBoxTitle.Text = "DELIVERY DATA ENTRY"
+        '
+        'Guna2HtmlLabel1
+        '
+        Me.Guna2HtmlLabel1.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel1.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Italic)
+        Me.Guna2HtmlLabel1.ForeColor = System.Drawing.Color.DimGray
+        Me.Guna2HtmlLabel1.Location = New System.Drawing.Point(138, 654)
+        Me.Guna2HtmlLabel1.Name = "Guna2HtmlLabel1"
+        Me.Guna2HtmlLabel1.Size = New System.Drawing.Size(314, 19)
+        Me.Guna2HtmlLabel1.TabIndex = 117
+        Me.Guna2HtmlLabel1.Text = "If delivery type is  <b>Stockable</b> please select <b>Not Received</b>"
+        Me.Guna2HtmlLabel1.Visible = False
+        '
+        'lblPickUp_ReqID
+        '
+        Me.lblPickUp_ReqID.AutoSize = True
+        Me.lblPickUp_ReqID.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.lblPickUp_ReqID.ForeColor = System.Drawing.Color.Red
+        Me.lblPickUp_ReqID.Location = New System.Drawing.Point(595, 742)
+        Me.lblPickUp_ReqID.Name = "lblPickUp_ReqID"
+        Me.lblPickUp_ReqID.Size = New System.Drawing.Size(17, 21)
+        Me.lblPickUp_ReqID.TabIndex = 115
+        Me.lblPickUp_ReqID.Text = "*"
+        Me.lblPickUp_ReqID.Visible = False
+        '
+        'lblPickUp
+        '
+        Me.lblPickUp.AutoSize = True
+        Me.lblPickUp.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPickUp.ForeColor = System.Drawing.Color.Black
+        Me.lblPickUp.Location = New System.Drawing.Point(498, 742)
+        Me.lblPickUp.Name = "lblPickUp"
+        Me.lblPickUp.Size = New System.Drawing.Size(96, 21)
+        Me.lblPickUp.TabIndex = 114
+        Me.lblPickUp.Text = "Pick-Up by:"
+        Me.lblPickUp.Visible = False
+        '
+        'txtPickUp
+        '
+        Me.txtPickUp.BackColor = System.Drawing.Color.Transparent
+        Me.txtPickUp.BorderColor = System.Drawing.Color.Black
+        Me.txtPickUp.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtPickUp.DefaultText = ""
+        Me.txtPickUp.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtPickUp.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtPickUp.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtPickUp.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtPickUp.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtPickUp.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPickUp.ForeColor = System.Drawing.Color.Black
+        Me.txtPickUp.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtPickUp.Location = New System.Drawing.Point(618, 734)
+        Me.txtPickUp.Margin = New System.Windows.Forms.Padding(6)
+        Me.txtPickUp.MaxLength = 50
+        Me.txtPickUp.Name = "txtPickUp"
+        Me.txtPickUp.PlaceholderForeColor = System.Drawing.Color.Black
+        Me.txtPickUp.PlaceholderText = "Pick-Up by"
+        Me.txtPickUp.SelectedText = ""
+        Me.txtPickUp.ShadowDecoration.BorderRadius = 0
+        Me.txtPickUp.ShadowDecoration.Depth = 15
+        Me.txtPickUp.ShadowDecoration.Enabled = True
+        Me.txtPickUp.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.txtPickUp.Size = New System.Drawing.Size(310, 36)
+        Me.txtPickUp.TabIndex = 113
+        Me.txtPickUp.Visible = False
+        '
+        'lblEndorse_ReqID
+        '
+        Me.lblEndorse_ReqID.AutoSize = True
+        Me.lblEndorse_ReqID.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.lblEndorse_ReqID.ForeColor = System.Drawing.Color.Red
+        Me.lblEndorse_ReqID.Location = New System.Drawing.Point(115, 745)
+        Me.lblEndorse_ReqID.Name = "lblEndorse_ReqID"
+        Me.lblEndorse_ReqID.Size = New System.Drawing.Size(17, 21)
+        Me.lblEndorse_ReqID.TabIndex = 112
+        Me.lblEndorse_ReqID.Text = "*"
+        Me.lblEndorse_ReqID.Visible = False
+        '
+        'lblEndorse
+        '
+        Me.lblEndorse.AutoSize = True
+        Me.lblEndorse.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblEndorse.ForeColor = System.Drawing.Color.Black
+        Me.lblEndorse.Location = New System.Drawing.Point(18, 745)
+        Me.lblEndorse.Name = "lblEndorse"
+        Me.lblEndorse.Size = New System.Drawing.Size(98, 21)
+        Me.lblEndorse.TabIndex = 111
+        Me.lblEndorse.Text = "Endorse By:"
+        Me.lblEndorse.Visible = False
+        '
+        'txtEndorseBy
+        '
+        Me.txtEndorseBy.BackColor = System.Drawing.Color.Transparent
+        Me.txtEndorseBy.BorderColor = System.Drawing.Color.Black
+        Me.txtEndorseBy.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtEndorseBy.DefaultText = ""
+        Me.txtEndorseBy.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtEndorseBy.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtEndorseBy.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtEndorseBy.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtEndorseBy.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtEndorseBy.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEndorseBy.ForeColor = System.Drawing.Color.Black
+        Me.txtEndorseBy.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtEndorseBy.Location = New System.Drawing.Point(138, 737)
+        Me.txtEndorseBy.Margin = New System.Windows.Forms.Padding(6)
+        Me.txtEndorseBy.MaxLength = 50
+        Me.txtEndorseBy.Name = "txtEndorseBy"
+        Me.txtEndorseBy.PlaceholderForeColor = System.Drawing.Color.Black
+        Me.txtEndorseBy.PlaceholderText = "Endorse By"
+        Me.txtEndorseBy.SelectedText = ""
+        Me.txtEndorseBy.ShadowDecoration.BorderRadius = 0
+        Me.txtEndorseBy.ShadowDecoration.Depth = 15
+        Me.txtEndorseBy.ShadowDecoration.Enabled = True
+        Me.txtEndorseBy.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.txtEndorseBy.Size = New System.Drawing.Size(310, 36)
+        Me.txtEndorseBy.TabIndex = 110
+        Me.txtEndorseBy.Visible = False
+        '
+        'Label20
+        '
+        Me.Label20.AutoSize = True
+        Me.Label20.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.Label20.ForeColor = System.Drawing.Color.Red
+        Me.Label20.Location = New System.Drawing.Point(115, 683)
+        Me.Label20.Name = "Label20"
+        Me.Label20.Size = New System.Drawing.Size(17, 21)
+        Me.Label20.TabIndex = 109
+        Me.Label20.Text = "*"
+        '
+        'Label24
+        '
+        Me.Label24.AutoSize = True
+        Me.Label24.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label24.ForeColor = System.Drawing.Color.Black
+        Me.Label24.Location = New System.Drawing.Point(22, 683)
+        Me.Label24.Name = "Label24"
+        Me.Label24.Size = New System.Drawing.Size(94, 21)
+        Me.Label24.TabIndex = 108
+        Me.Label24.Text = "Document:"
+        '
+        'cboDocStatus
+        '
+        Me.cboDocStatus.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cboDocStatus.BackColor = System.Drawing.Color.Transparent
+        Me.cboDocStatus.BorderColor = System.Drawing.Color.Black
+        Me.cboDocStatus.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.cboDocStatus.DropDownHeight = 200
+        Me.cboDocStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboDocStatus.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboDocStatus.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboDocStatus.Font = New System.Drawing.Font("Segoe UI", 12.0!)
+        Me.cboDocStatus.ForeColor = System.Drawing.Color.Black
+        Me.cboDocStatus.IntegralHeight = False
+        Me.cboDocStatus.ItemHeight = 30
+        Me.cboDocStatus.Items.AddRange(New Object() {"Received", "Not Received"})
+        Me.cboDocStatus.Location = New System.Drawing.Point(138, 675)
+        Me.cboDocStatus.Name = "cboDocStatus"
+        Me.cboDocStatus.ShadowDecoration.BorderRadius = 0
+        Me.cboDocStatus.ShadowDecoration.Depth = 15
+        Me.cboDocStatus.ShadowDecoration.Enabled = True
+        Me.cboDocStatus.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.cboDocStatus.Size = New System.Drawing.Size(311, 36)
+        Me.cboDocStatus.TabIndex = 107
         '
         'btnClear
         '
@@ -434,9 +606,9 @@ Partial Class PhaseOne_Form
         Me.Label13.ForeColor = System.Drawing.Color.Black
         Me.Label13.Location = New System.Drawing.Point(518, 44)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(94, 21)
+        Me.Label13.Size = New System.Drawing.Size(97, 21)
         Me.Label13.TabIndex = 87
-        Me.Label13.Text = "Rcvr Email:"
+        Me.Label13.Text = "Rcvr Name:"
         '
         'Label12
         '
@@ -845,7 +1017,7 @@ Partial Class PhaseOne_Form
         Me.txtRecEmail.MaxLength = 50
         Me.txtRecEmail.Name = "txtRecEmail"
         Me.txtRecEmail.PlaceholderForeColor = System.Drawing.Color.Black
-        Me.txtRecEmail.PlaceholderText = "Type receivers email here"
+        Me.txtRecEmail.PlaceholderText = "Type receivers full name here"
         Me.txtRecEmail.SelectedText = ""
         Me.txtRecEmail.ShadowDecoration.BorderRadius = 0
         Me.txtRecEmail.ShadowDecoration.Depth = 15
@@ -994,105 +1166,6 @@ Partial Class PhaseOne_Form
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
-        'Label20
-        '
-        Me.Label20.AutoSize = True
-        Me.Label20.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.Label20.ForeColor = System.Drawing.Color.Red
-        Me.Label20.Location = New System.Drawing.Point(115, 679)
-        Me.Label20.Name = "Label20"
-        Me.Label20.Size = New System.Drawing.Size(17, 21)
-        Me.Label20.TabIndex = 109
-        Me.Label20.Text = "*"
-        '
-        'Label24
-        '
-        Me.Label24.AutoSize = True
-        Me.Label24.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label24.ForeColor = System.Drawing.Color.Black
-        Me.Label24.Location = New System.Drawing.Point(22, 679)
-        Me.Label24.Name = "Label24"
-        Me.Label24.Size = New System.Drawing.Size(94, 21)
-        Me.Label24.TabIndex = 108
-        Me.Label24.Text = "Document:"
-        '
-        'cboDocStatus
-        '
-        Me.cboDocStatus.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cboDocStatus.BackColor = System.Drawing.Color.Transparent
-        Me.cboDocStatus.BorderColor = System.Drawing.Color.Black
-        Me.cboDocStatus.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cboDocStatus.DropDownHeight = 200
-        Me.cboDocStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboDocStatus.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cboDocStatus.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cboDocStatus.Font = New System.Drawing.Font("Segoe UI", 12.0!)
-        Me.cboDocStatus.ForeColor = System.Drawing.Color.Black
-        Me.cboDocStatus.IntegralHeight = False
-        Me.cboDocStatus.ItemHeight = 30
-        Me.cboDocStatus.Items.AddRange(New Object() {"Received", "Not Received"})
-        Me.cboDocStatus.Location = New System.Drawing.Point(138, 671)
-        Me.cboDocStatus.Name = "cboDocStatus"
-        Me.cboDocStatus.ShadowDecoration.BorderRadius = 0
-        Me.cboDocStatus.ShadowDecoration.Depth = 15
-        Me.cboDocStatus.ShadowDecoration.Enabled = True
-        Me.cboDocStatus.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
-        Me.cboDocStatus.Size = New System.Drawing.Size(311, 36)
-        Me.cboDocStatus.TabIndex = 107
-        '
-        'lblEndorse_ReqID
-        '
-        Me.lblEndorse_ReqID.AutoSize = True
-        Me.lblEndorse_ReqID.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.lblEndorse_ReqID.ForeColor = System.Drawing.Color.Red
-        Me.lblEndorse_ReqID.Location = New System.Drawing.Point(115, 742)
-        Me.lblEndorse_ReqID.Name = "lblEndorse_ReqID"
-        Me.lblEndorse_ReqID.Size = New System.Drawing.Size(17, 21)
-        Me.lblEndorse_ReqID.TabIndex = 112
-        Me.lblEndorse_ReqID.Text = "*"
-        Me.lblEndorse_ReqID.Visible = False
-        '
-        'lblEndorse
-        '
-        Me.lblEndorse.AutoSize = True
-        Me.lblEndorse.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblEndorse.ForeColor = System.Drawing.Color.Black
-        Me.lblEndorse.Location = New System.Drawing.Point(18, 742)
-        Me.lblEndorse.Name = "lblEndorse"
-        Me.lblEndorse.Size = New System.Drawing.Size(98, 21)
-        Me.lblEndorse.TabIndex = 111
-        Me.lblEndorse.Text = "Endorse By:"
-        Me.lblEndorse.Visible = False
-        '
-        'txtEndorseBy
-        '
-        Me.txtEndorseBy.BackColor = System.Drawing.Color.Transparent
-        Me.txtEndorseBy.BorderColor = System.Drawing.Color.Black
-        Me.txtEndorseBy.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.txtEndorseBy.DefaultText = ""
-        Me.txtEndorseBy.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.txtEndorseBy.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.txtEndorseBy.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtEndorseBy.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtEndorseBy.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtEndorseBy.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtEndorseBy.ForeColor = System.Drawing.Color.Black
-        Me.txtEndorseBy.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtEndorseBy.Location = New System.Drawing.Point(138, 734)
-        Me.txtEndorseBy.Margin = New System.Windows.Forms.Padding(6)
-        Me.txtEndorseBy.MaxLength = 50
-        Me.txtEndorseBy.Name = "txtEndorseBy"
-        Me.txtEndorseBy.PlaceholderForeColor = System.Drawing.Color.Black
-        Me.txtEndorseBy.PlaceholderText = "Endorse By"
-        Me.txtEndorseBy.SelectedText = ""
-        Me.txtEndorseBy.ShadowDecoration.BorderRadius = 0
-        Me.txtEndorseBy.ShadowDecoration.Depth = 15
-        Me.txtEndorseBy.ShadowDecoration.Enabled = True
-        Me.txtEndorseBy.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
-        Me.txtEndorseBy.Size = New System.Drawing.Size(310, 36)
-        Me.txtEndorseBy.TabIndex = 110
-        Me.txtEndorseBy.Visible = False
-        '
         'PhaseOne_Form
         '
         Me.AllowDrop = True
@@ -1167,4 +1240,8 @@ Partial Class PhaseOne_Form
     Friend WithEvents lblEndorse_ReqID As Label
     Friend WithEvents lblEndorse As Label
     Friend WithEvents txtEndorseBy As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents lblPickUp_ReqID As Label
+    Friend WithEvents lblPickUp As Label
+    Friend WithEvents txtPickUp As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents Guna2HtmlLabel1 As Guna.UI2.WinForms.Guna2HtmlLabel
 End Class
