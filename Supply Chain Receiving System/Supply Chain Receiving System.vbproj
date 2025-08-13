@@ -29,7 +29,7 @@
     <PublisherName>Littelfuse Philippines %28TSG%29 - GCatapang</PublisherName>
     <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
     <WebPage>installer.htm</WebPage>
-    <ApplicationRevision>18</ApplicationRevision>
+    <ApplicationRevision>21</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -116,6 +116,12 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AddSupplier_Form.Designer.vb">
+      <DependentUpon>AddSupplier_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AddSupplier_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="AddUser_Form.Designer.vb">
       <DependentUpon>AddUser_Form.vb</DependentUpon>
     </Compile>
@@ -246,6 +252,9 @@
     <Compile Include="Windows.vb" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="AddSupplier_Form.resx">
+      <DependentUpon>AddSupplier_Form.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AddUser_Form.resx">
       <DependentUpon>AddUser_Form.vb</DependentUpon>
     </EmbeddedResource>

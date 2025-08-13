@@ -48,4 +48,8 @@
     Private Sub AddUserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddUserToolStripMenuItem.Click
         Load_AddUserForm()
     End Sub
+
+    Private Sub AddSupplierToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddSupplierToolStripMenuItem.Click
+        Load_AddSupplierForm()
+    End Sub
 End Class

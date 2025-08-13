@@ -26,6 +26,10 @@ Partial Class Project2_Form
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.Guna2GroupBox2 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.cboSearch = New Guna.UI2.WinForms.Guna2ComboBox()
+        Me.txtSearch = New Guna.UI2.WinForms.Guna2TextBox()
         Me.btnViewRcvdDocs = New Guna.UI2.WinForms.Guna2Button()
         Me.btnReceive = New Guna.UI2.WinForms.Guna2Button()
         Me.CheckBox_RecAll = New Guna.UI2.WinForms.Guna2CheckBox()
@@ -34,6 +38,7 @@ Partial Class Project2_Form
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.Guna2GroupBox1.SuspendLayout()
+        Me.Guna2GroupBox2.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -44,6 +49,7 @@ Partial Class Project2_Form
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Orange
         Me.Guna2GroupBox1.BorderRadius = 10
         Me.Guna2GroupBox1.BorderThickness = 0
+        Me.Guna2GroupBox1.Controls.Add(Me.Guna2GroupBox2)
         Me.Guna2GroupBox1.Controls.Add(Me.btnViewRcvdDocs)
         Me.Guna2GroupBox1.Controls.Add(Me.btnReceive)
         Me.Guna2GroupBox1.Controls.Add(Me.CheckBox_RecAll)
@@ -64,6 +70,85 @@ Partial Class Project2_Form
         Me.Guna2GroupBox1.Text = "ITEM FOR PICK-UP"
         Me.Guna2GroupBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
+        'Guna2GroupBox2
+        '
+        Me.Guna2GroupBox2.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2GroupBox2.BorderColor = System.Drawing.Color.Black
+        Me.Guna2GroupBox2.BorderRadius = 5
+        Me.Guna2GroupBox2.BorderThickness = 5
+        Me.Guna2GroupBox2.Controls.Add(Me.Label9)
+        Me.Guna2GroupBox2.Controls.Add(Me.cboSearch)
+        Me.Guna2GroupBox2.Controls.Add(Me.txtSearch)
+        Me.Guna2GroupBox2.CustomBorderThickness = New System.Windows.Forms.Padding(0)
+        Me.Guna2GroupBox2.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GroupBox2.ForeColor = System.Drawing.Color.Green
+        Me.Guna2GroupBox2.Location = New System.Drawing.Point(190, 8)
+        Me.Guna2GroupBox2.Name = "Guna2GroupBox2"
+        Me.Guna2GroupBox2.Size = New System.Drawing.Size(534, 81)
+        Me.Guna2GroupBox2.TabIndex = 219
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.BackColor = System.Drawing.Color.Transparent
+        Me.Label9.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.Label9.ForeColor = System.Drawing.Color.Black
+        Me.Label9.Location = New System.Drawing.Point(10, 6)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(61, 21)
+        Me.Label9.TabIndex = 218
+        Me.Label9.Text = "Search"
+        '
+        'cboSearch
+        '
+        Me.cboSearch.BackColor = System.Drawing.Color.Transparent
+        Me.cboSearch.BorderColor = System.Drawing.Color.Black
+        Me.cboSearch.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.cboSearch.DropDownHeight = 250
+        Me.cboSearch.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboSearch.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSearch.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSearch.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.cboSearch.ForeColor = System.Drawing.Color.Black
+        Me.cboSearch.IntegralHeight = False
+        Me.cboSearch.ItemHeight = 30
+        Me.cboSearch.Items.AddRange(New Object() {"Invoice #", "DR #", "AWB/BL"})
+        Me.cboSearch.Location = New System.Drawing.Point(41, 31)
+        Me.cboSearch.Name = "cboSearch"
+        Me.cboSearch.ShadowDecoration.BorderRadius = 0
+        Me.cboSearch.ShadowDecoration.Depth = 15
+        Me.cboSearch.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.cboSearch.Size = New System.Drawing.Size(166, 36)
+        Me.cboSearch.TabIndex = 0
+        '
+        'txtSearch
+        '
+        Me.txtSearch.BackColor = System.Drawing.Color.Transparent
+        Me.txtSearch.BorderColor = System.Drawing.Color.Black
+        Me.txtSearch.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtSearch.DefaultText = ""
+        Me.txtSearch.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtSearch.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtSearch.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtSearch.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtSearch.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtSearch.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.txtSearch.ForeColor = System.Drawing.Color.Black
+        Me.txtSearch.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtSearch.Location = New System.Drawing.Point(215, 31)
+        Me.txtSearch.Margin = New System.Windows.Forms.Padding(5)
+        Me.txtSearch.MaxLength = 50
+        Me.txtSearch.Name = "txtSearch"
+        Me.txtSearch.PlaceholderForeColor = System.Drawing.Color.Black
+        Me.txtSearch.PlaceholderText = "Type here..."
+        Me.txtSearch.SelectedText = ""
+        Me.txtSearch.ShadowDecoration.BorderRadius = 0
+        Me.txtSearch.ShadowDecoration.Depth = 15
+        Me.txtSearch.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.txtSearch.Size = New System.Drawing.Size(294, 36)
+        Me.txtSearch.TabIndex = 217
+        Me.txtSearch.TabStop = False
+        '
         'btnViewRcvdDocs
         '
         Me.btnViewRcvdDocs.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -81,7 +166,7 @@ Partial Class Project2_Form
         Me.btnViewRcvdDocs.Location = New System.Drawing.Point(851, 82)
         Me.btnViewRcvdDocs.Name = "btnViewRcvdDocs"
         Me.btnViewRcvdDocs.Size = New System.Drawing.Size(216, 30)
-        Me.btnViewRcvdDocs.TabIndex = 206
+        Me.btnViewRcvdDocs.TabIndex = 2
         Me.btnViewRcvdDocs.Text = "View all recieved documents"
         '
         'btnReceive
@@ -99,7 +184,7 @@ Partial Class Project2_Form
         Me.btnReceive.Location = New System.Drawing.Point(937, 848)
         Me.btnReceive.Name = "btnReceive"
         Me.btnReceive.Size = New System.Drawing.Size(131, 45)
-        Me.btnReceive.TabIndex = 205
+        Me.btnReceive.TabIndex = 3
         Me.btnReceive.Text = "Received"
         '
         'CheckBox_RecAll
@@ -132,7 +217,7 @@ Partial Class Project2_Form
         Me.btnReload.Location = New System.Drawing.Point(752, 90)
         Me.btnReload.Name = "btnReload"
         Me.btnReload.Size = New System.Drawing.Size(84, 22)
-        Me.btnReload.TabIndex = 203
+        Me.btnReload.TabIndex = 1
         Me.btnReload.Text = "Reload"
         Me.btnReload.UseVisualStyleBackColor = False
         '
@@ -142,7 +227,7 @@ Partial Class Project2_Form
         Me.Label6.BackColor = System.Drawing.Color.Transparent
         Me.Label6.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Italic)
         Me.Label6.ForeColor = System.Drawing.Color.DimGray
-        Me.Label6.Location = New System.Drawing.Point(191, 43)
+        Me.Label6.Location = New System.Drawing.Point(830, 9)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(251, 19)
         Me.Label6.TabIndex = 115
@@ -155,7 +240,7 @@ Partial Class Project2_Form
         Me.lblTitle.BackColor = System.Drawing.Color.Transparent
         Me.lblTitle.Font = New System.Drawing.Font("Impact", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTitle.ForeColor = System.Drawing.Color.SeaGreen
-        Me.lblTitle.Location = New System.Drawing.Point(11, 27)
+        Me.lblTitle.Location = New System.Drawing.Point(10, 27)
         Me.lblTitle.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblTitle.Name = "lblTitle"
         Me.lblTitle.Size = New System.Drawing.Size(175, 36)
@@ -210,6 +295,8 @@ Partial Class Project2_Form
         Me.Text = "Pro2Finance_Form"
         Me.Guna2GroupBox1.ResumeLayout(False)
         Me.Guna2GroupBox1.PerformLayout()
+        Me.Guna2GroupBox2.ResumeLayout(False)
+        Me.Guna2GroupBox2.PerformLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
@@ -223,4 +310,8 @@ Partial Class Project2_Form
     Friend WithEvents CheckBox_RecAll As Guna.UI2.WinForms.Guna2CheckBox
     Friend WithEvents btnReceive As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnViewRcvdDocs As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents cboSearch As Guna.UI2.WinForms.Guna2ComboBox
+    Friend WithEvents Label9 As Label
+    Friend WithEvents txtSearch As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents Guna2GroupBox2 As Guna.UI2.WinForms.Guna2GroupBox
 End Class

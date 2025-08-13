@@ -37,6 +37,7 @@ Partial Class AddUser_Form
         Me.txtFirstName = New Guna.UI2.WinForms.Guna2TextBox()
         Me.btnAdd = New Guna.UI2.WinForms.Guna2Button()
         Me.btnClose = New Guna.UI2.WinForms.Guna2Button()
+        Me.Guna2HtmlLabel1 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.GroupBoxTitle.SuspendLayout()
         Me.Guna2GroupBox1.SuspendLayout()
         Me.SuspendLayout()
@@ -48,6 +49,7 @@ Partial Class AddUser_Form
         Me.GroupBoxTitle.BorderColor = System.Drawing.Color.Black
         Me.GroupBoxTitle.BorderRadius = 10
         Me.GroupBoxTitle.BorderThickness = 5
+        Me.GroupBoxTitle.Controls.Add(Me.Guna2HtmlLabel1)
         Me.GroupBoxTitle.Controls.Add(Me.Guna2GroupBox1)
         Me.GroupBoxTitle.CustomBorderColor = System.Drawing.Color.Transparent
         Me.GroupBoxTitle.FillColor = System.Drawing.Color.WhiteSmoke
@@ -319,6 +321,18 @@ Partial Class AddUser_Form
         Me.btnClose.Size = New System.Drawing.Size(35, 35)
         Me.btnClose.TabIndex = 78
         '
+        'Guna2HtmlLabel1
+        '
+        Me.Guna2HtmlLabel1.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel1.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel1.ForeColor = System.Drawing.Color.DimGray
+        Me.Guna2HtmlLabel1.Location = New System.Drawing.Point(73, 40)
+        Me.Guna2HtmlLabel1.Name = "Guna2HtmlLabel1"
+        Me.Guna2HtmlLabel1.Size = New System.Drawing.Size(661, 23)
+        Me.Guna2HtmlLabel1.TabIndex = 119
+        Me.Guna2HtmlLabel1.Text = "<b>Note:</b> Delivery pick-up is filtered by department, so please make sure the " &
+    "department is correct."
+        '
         'AddUser_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -333,6 +347,7 @@ Partial Class AddUser_Form
         Me.Name = "AddUser_Form"
         Me.Text = "AddUser_Form"
         Me.GroupBoxTitle.ResumeLayout(False)
+        Me.GroupBoxTitle.PerformLayout()
         Me.Guna2GroupBox1.ResumeLayout(False)
         Me.Guna2GroupBox1.PerformLayout()
         Me.ResumeLayout(False)
@@ -353,4 +368,5 @@ Partial Class AddUser_Form
     Friend WithEvents Label3 As Label
     Friend WithEvents txtManagersEmail As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents btnClose As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents Guna2HtmlLabel1 As Guna.UI2.WinForms.Guna2HtmlLabel
 End Class

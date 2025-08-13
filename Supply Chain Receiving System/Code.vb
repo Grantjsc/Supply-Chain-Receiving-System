@@ -256,6 +256,28 @@ Module Funtion_Module
 
     End Sub
 
+    Sub Load_AddSupplierForm()
+
+        With AddSupplier_Form
+            .TopLevel = False
+            Main_Form.Panel.Controls.Add(AddSupplier_Form)
+            .WindowState = FormWindowState.Maximized
+            .BringToFront()
+            .Show()
+        End With
+
+        Main_Form.btnDelivery.Enabled = False
+        Main_Form.btnPickUp.Enabled = False
+        Main_Form.btnSAP.Enabled = False
+        Main_Form.btnBuyesRes.Enabled = False
+        Main_Form.btnSummary.Enabled = False
+        Main_Form.btnDownload.Enabled = False
+        Main_Form.btnFinance.Enabled = False
+        Main_Form.btnLogistics.Enabled = False
+        Main_Form.btnNoPO.Enabled = False
+
+    End Sub
+
 
     '=============================< PhaseOne_Form Code >=========================
 

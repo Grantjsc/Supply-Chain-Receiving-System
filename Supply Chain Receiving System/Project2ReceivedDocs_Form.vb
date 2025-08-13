@@ -27,13 +27,63 @@
     End Sub
 
     Private Sub btnLoad_Click(sender As Object, e As EventArgs) Handles btnLoad.Click
-        Select Case Project2_Trig
-            Case 1 ' 1 = Finance
-                Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate")
+        If dtpEndDate.Value < dtpStartDate.Value Then
+            MsgBox("End date must not be earlier than start date!", MessageBoxIcon.Error)
+        Else
+            Select Case Project2_Trig
+                Case 1 ' 1 = Finance
+                    Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate")
 
-            Case 2 ' 2 = Logistics
-                Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
-        End Select
+                Case 2 ' 2 = Logistics
+                    Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
+            End Select
+        End If
     End Sub
 
+    Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
+        If Not String.IsNullOrEmpty(txtSearch.Text) And Search_go = False Then
+            MsgBox("Please select a search category", MsgBoxStyle.Critical)
+            cboSearch.Focus()
+            txtSearch.Clear()
+        Else
+            Select Case Project2_Trig
+                Case 1 ' 1 = Finance
+
+                    Select Case cboSearch.Text
+
+                        Case "Invoice #"
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_InvoiceNum")
+
+                        Case "DR #"
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_DRnum")
+
+                        Case "AWB/BL"
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_AWBBL")
+
+                    End Select
+
+                Case 2 ' 2 = Logistics
+
+                    Select Case cboSearch.Text
+
+                        Case "Invoice #"
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_InvoiceNum")
+
+                        Case "DR #"
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_DRnum")
+
+                        Case "AWB/BL"
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_AWBBL")
+
+                    End Select
+
+            End Select
+        End If
+
+    End Sub
+    Public Search_go As Boolean = False
+    Private Sub cboSearch_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboSearch.SelectedValueChanged
+        Search_go = True
+        txtSearch.Clear()
+    End Sub
 End Class

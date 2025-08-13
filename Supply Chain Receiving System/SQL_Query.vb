@@ -209,9 +209,17 @@ Module Query_Module
 
                 End Select
 
-                If AddUser_AccLevel = "Admin" Then
-                    Main_Form.AddUserToolStripMenuItem.Visible = True
-                End If
+
+                Select Case AddUser_AccLevel
+                    Case "Admin"
+                        Main_Form.AddUserToolStripMenuItem.Visible = True
+                        Main_Form.AddSupplierToolStripMenuItem.Visible = True
+
+                    Case "Co-Admin"
+                        Main_Form.AddUserToolStripMenuItem.Visible = False
+                        Main_Form.AddSupplierToolStripMenuItem.Visible = True
+
+                End Select
 
                 LogIn_Form.Close()
 
@@ -3632,7 +3640,122 @@ Module Query_Module
         End Try
     End Sub
 
+    Sub Show_Project2_TextSearch(StatusColumn As String, FilterColumn As String)
 
+
+        Try
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+            Dim query As String
+
+            If Project2_Form.txtSearch.Text = "" Or Project2_Form.txtSearch.Text = "Type here..." Then
+                '    query = "SELECT NMR, ProductionLotNumber, EQPDescription, TrackOutTime, ReedType, FORMAT(Qty, 'N0') as Qty, Description, LotCode 
+                '                     FROM WIPM_Data_tb WHERE EQPDescription Like '%ANNEAL%' Order by TrackOutTime ASC"
+                'Else
+                '    query = "SELECT NMR, ProductionLotNumber, EQPDescription, TrackOutTime, ReedType, FORMAT(Qty, 'N0') as Qty, Description, LotCode 
+                '           FROM WIPM_Data_tb 
+                '           WHERE EQPDescription LIKE '%ANNEAL%' AND ProductionLotNumber LIKE @Search Order by TrackOutTime ASC"
+
+                query = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
+                                    "FROM ReceivingSystem_MasterList_tb " &
+                                    "WHERE " & StatusColumn & " = 0 AND " &
+                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                    "ORDER BY P1_DateTime DESC"
+            Else
+
+                query = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
+                                    "FROM ReceivingSystem_MasterList_tb " &
+                                    "WHERE " & StatusColumn & " = 0 AND " & FilterColumn & " LIKE @Search AND " &
+                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                    "ORDER BY P1_DateTime DESC"
+            End If
+
+            adap = New SqlDataAdapter(query, Dbconnection)
+
+            If Project2_Form.txtSearch.Text <> "" Then
+                adap.SelectCommand.Parameters.AddWithValue("@Search", "%" & Project2_Form.txtSearch.Text & "%")
+            End If
+
+            ConOpen()
+            adap.Fill(Data)
+            ConClose()
+
+            Project2_Form.DataGridView1.DataSource = Data
+
+            ' Bold the header cells
+            For Each column As DataGridViewColumn In Project2_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 9, FontStyle.Bold)
+                column.HeaderCell.Style.ForeColor = Color.White
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 8)
+            Next
+
+            With Project2_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                .DataGridView1.Columns("P1_DateTime").Visible = False
+                .DataGridView1.Columns(StatusColumn).HeaderText = "Receive"
+                .DataGridView1.Columns(StatusColumn).AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+                '.DataGridView1.Columns("P1_DelType").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+                .DataGridView1.Columns("P1_DelType").ReadOnly = True
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
+
+                .DataGridView1.Columns("P1_Supplier").ReadOnly = True
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+
+                .DataGridView1.Columns("P1_Category").ReadOnly = True
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+
+                .DataGridView1.Columns("P1_Origin").ReadOnly = True
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+
+                .DataGridView1.Columns("P1_DocPO").ReadOnly = True
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+
+                .DataGridView1.Columns("P1_InvoiceNum").ReadOnly = True
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice #"
+
+                .DataGridView1.Columns("P1_DRnum").ReadOnly = True
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR #"
+
+                .DataGridView1.Columns("P1_PEZA").ReadOnly = True
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+
+                .DataGridView1.Columns("P1_AWBBL").ReadOnly = True
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+
+                .DataGridView1.Columns("P1_ReceiverEmail").ReadOnly = True
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
+
+                .DataGridView1.Columns("P1_Remarks").ReadOnly = True
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+
+                .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+
+        Catch ex As Exception
+            'MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
 
     '=============================< Project2Receiving_Form Code >=========================
     Public Project2_ID As Integer
@@ -3755,7 +3878,7 @@ Module Query_Module
         If Dbconnection.State = ConnectionState.Open Then
             command.Connection = Dbconnection
 
-            command.CommandText = "SELECT TOP 500 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_Origin,  P1_DocPO, P1_InvoiceNum, 
+            command.CommandText = "SELECT TOP 100 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
                                P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
                                "" & DocsStatus & ", " & RcvdDate & " " &
                               "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 1 
@@ -3893,6 +4016,96 @@ Module Query_Module
 
         ' Close connection
         ConClose()
+    End Sub
+
+    Sub Show_Project2_RcvdDocs_TextSearch(StatusColumn As String, DocsStatus As String, RcvdDate As String, FilterColumn As String)
+
+
+        Try
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+            Dim query As String
+
+            If Project2ReceivedDocs_Form.txtSearch.Text = "" Or Project2ReceivedDocs_Form.txtSearch.Text = "Type here..." Then
+
+                query = "SELECT TOP 100 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                               "" & DocsStatus & ", " & RcvdDate & " " &
+                               "FROM ReceivingSystem_MasterList_tb " &
+                               "WHERE " & StatusColumn & " = 1 ORDER BY " & RcvdDate & "  DESC"
+            Else
+
+                query = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                               "" & DocsStatus & ", " & RcvdDate & " " &
+                              "FROM ReceivingSystem_MasterList_tb 
+                              WHERE " & StatusColumn & " = 1 AND " & FilterColumn & " LIKE @Search 
+                              ORDER BY " & RcvdDate & " DESC"
+            End If
+
+            adap = New SqlDataAdapter(query, Dbconnection)
+
+            If Project2ReceivedDocs_Form.txtSearch.Text <> "" Then
+                adap.SelectCommand.Parameters.AddWithValue("@Search", "%" & Project2ReceivedDocs_Form.txtSearch.Text & "%")
+            End If
+
+            ConOpen()
+            adap.Fill(Data)
+            ConClose()
+
+            Project2ReceivedDocs_Form.DataGridView1.DataSource = Data
+
+            ' Bold the header cells
+            For Each column As DataGridViewColumn In Project2ReceivedDocs_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 9, FontStyle.Bold)
+                column.HeaderCell.Style.ForeColor = Color.White
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 8)
+            Next
+
+            With Project2ReceivedDocs_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                .DataGridView1.Columns("P1_DateTime").Visible = False
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice #"
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR #"
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+
+                .DataGridView1.Columns(DocsStatus).HeaderText = "Document Status"
+                .DataGridView1.Columns(RcvdDate).HeaderText = "Received Date"
+
+
+
+                .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+
+        Catch ex As Exception
+            'MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
     End Sub
 
     '=============================< NoPO_Form Code >=========================
@@ -4119,16 +4332,16 @@ Module Query_Module
         Dim mycommand As String
 
         Dim Fname As String = AddUser_Form.txtFirstName.Text
-        Fname = Fname.Replace(" ", "")
+        Fname = Fname.Trim()
 
         Dim Lname As String = AddUser_Form.txtLastName.Text
-        Lname = Lname.Replace(" ", "")
+        Lname = Lname.Trim
 
         Dim LFEmail As String = AddUser_Form.txtLFEmail.Text
-        LFEmail = LFEmail.Replace(" ", "")
+        LFEmail = LFEmail.Trim
 
         Dim Managers_Email As String = AddUser_Form.txtManagersEmail.Text
-        Managers_Email = Managers_Email.Replace(" ", "")
+        Managers_Email = Managers_Email.Trim
 
         Dim Dept As String = AddUser_Form.cboDepartments.Text
 
@@ -4196,4 +4409,43 @@ Module Query_Module
         End Try
     End Sub
 
+    '=============================< AddSupplier_Form Code >=========================
+    Sub Save_NewSupplier()
+        Dim mycommand As String
+
+        Dim Vendor As Integer
+        If String.IsNullOrEmpty(AddSupplier_Form.txtVcode.Text) Then
+            Vendor = 0
+        Else
+            Vendor = CInt(AddSupplier_Form.txtVcode.Text)
+        End If
+
+        Dim Supplier As String = AddSupplier_Form.txtSupplierName.Text
+
+        Supplier = Supplier.Trim
+
+        Try
+
+            ConOpen()
+            mycommand = "INSERT INTO [ReceivingSystem_Supplier_tb] ([Vendor],[SupplierName]) 
+                         VALUES (@Vcode, @Sname)"
+            Using command As New SqlCommand(mycommand, Dbconnection)
+                command.Parameters.AddWithValue("@Vcode", Vendor)
+                command.Parameters.AddWithValue("@Sname", Supplier)
+
+                command.ExecuteNonQuery()
+            End Using
+
+            ConClose()
+
+            MsgBox("Supplier added successfully.")
+
+            AddSupplier_Form.txtVcode.Clear()
+            AddSupplier_Form.txtSupplierName.Clear()
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        End Try
+
+    End Sub
 End Module
