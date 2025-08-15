@@ -10,6 +10,8 @@ Public Class PhaseOne_Form
         Get_PhaseOne_Additional_Email_Suggestion()
         Get_PhaseOne_PickUp_Suggestion()
 
+        Get_PhaseOne_Supplier_Suggestion()
+
         txtEnteredBy.Text = User
     End Sub
 
@@ -23,25 +25,40 @@ Public Class PhaseOne_Form
                 If cboOrigin.Text = "Imported" And String.IsNullOrEmpty(txtAWB.Text) Then
                     MsgBox("Please enter the AWB/BL!", MsgBoxStyle.Critical)
                     txtAWB.Focus()
+
+                    'ElseIf cboOrigin.Text = "Local" And String.IsNullOrEmpty(txtDRnumber.Text) Then
+                    '    MsgBox("Please enter the DR numver!", MsgBoxStyle.Critical)
+                    '    txtDRnumber.Focus()
+
+                ElseIf cboOrigin.Text = "Local" And String.IsNullOrEmpty(txtDRnumber.Text) And String.IsNullOrEmpty(txtInvoiceNum.Text) Then
+                    MsgBox("Invoice or DR fields cannot be empty.", MsgBoxStyle.Critical)
+
+                ElseIf cboOrigin.Text = "Local" And String.IsNullOrEmpty(txtInvoiceNum.Text) Then
+
+                    PhaseOne_Check_DR()
+
                 ElseIf cboOrigin.Text = "Local" And String.IsNullOrEmpty(txtDRnumber.Text) Then
-                    MsgBox("Please enter the DR numver!", MsgBoxStyle.Critical)
-                    txtDRnumber.Focus()
+                    PhaseOne_Check_Invoice()
+
                 Else
-                    If cboDeliveryType.Text = "User/MRO" And cboDocStatus.Text = "Received" Then
+                    'If cboDeliveryType.Text = "User/MRO" And cboDocStatus.Text = "Received" Then
 
-                        If String.IsNullOrEmpty(txtEndorseBy.Text) Then
-                            MsgBox("Please enter the name of the person who endorsed the document.", MsgBoxStyle.Critical)
-                            txtEndorseBy.Focus()
-                        ElseIf String.IsNullOrEmpty(txtPickUp.Text) Then
-                            MsgBox("Please enter the name of the person who pick-up the document.", MsgBoxStyle.Critical)
-                            txtPickUp.Focus()
-                        Else
-                            PhaseOne_DocReceived_Save_Data()
-                        End If
+                    '    If String.IsNullOrEmpty(txtEndorseBy.Text) Then
+                    '        MsgBox("Please enter the name of the person who endorsed the document.", MsgBoxStyle.Critical)
+                    '        txtEndorseBy.Focus()
+                    '    ElseIf String.IsNullOrEmpty(txtPickUp.Text) Then
+                    '        MsgBox("Please enter the name of the person who pick-up the document.", MsgBoxStyle.Critical)
+                    '        txtPickUp.Focus()
+                    '    Else
+                    '        PhaseOne_DocReceived_Save_Data()
+                    '    End If
 
-                    Else
-                        PhaseOne_SendSave_Data()
-                    End If
+                    'Else
+                    '    PhaseOne_SendSave_Data()
+                    'End If
+
+                    PhaseOne_Check_AWB()
+
                 End If
                 End If
             End If
@@ -73,10 +90,10 @@ Public Class PhaseOne_Form
         End If
     End Sub
 
-    Private Sub cboSupplier_MouseClick(sender As Object, e As MouseEventArgs) Handles cboSupplier.MouseClick
-        cboSupplier.Items.Clear()
-        Get_Supplier()
-    End Sub
+    'Private Sub cboSupplier_MouseClick(sender As Object, e As MouseEventArgs)
+    '    cboSupplier.Items.Clear()
+    '    Get_Supplier()
+    'End Sub
 
     Private Sub txtAttachment_DragDrop(sender As Object, e As DragEventArgs) Handles txtAttachment.DragDrop
         Dim files() As String = CType(e.Data.GetData(DataFormats.FileDrop), String())
@@ -137,17 +154,27 @@ Public Class PhaseOne_Form
 
 
     Private Sub cboOrigin_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboOrigin.SelectedValueChanged
+        'If cboOrigin.Text = "Imported" Then
+        '    lblAWB_ReqID.Visible = True
+        '    lblDR_ReqID.Visible = False
+
+        'ElseIf cboOrigin.Text = "Local" Then
+        '    lblAWB_ReqID.Visible = False
+        '    lblDR_ReqID.Visible = True
+
+        'ElseIf String.IsNullOrEmpty(cboOrigin.Text) Then
+        '    lblAWB_ReqID.Visible = False
+        '    lblDR_ReqID.Visible = False
+        'End If
+
         If cboOrigin.Text = "Imported" Then
             lblAWB_ReqID.Visible = True
             lblDR_ReqID.Visible = False
 
-        ElseIf cboOrigin.Text = "Local" Then
-            lblAWB_ReqID.Visible = False
-            lblDR_ReqID.Visible = True
-
-        ElseIf String.IsNullOrEmpty(cboOrigin.Text) Then
+        Else String.IsNullOrEmpty(cboOrigin.Text)
             lblAWB_ReqID.Visible = False
             lblDR_ReqID.Visible = False
+
         End If
     End Sub
 
@@ -200,5 +227,15 @@ Public Class PhaseOne_Form
 
     Private Sub txtPickUp_Enter(sender As Object, e As EventArgs) Handles txtPickUp.Enter
         Get_PhaseOne_PickUp_Suggestion()
+    End Sub
+
+    Private Sub cboSupplier_Enter(sender As Object, e As EventArgs) Handles cboSupplier.Enter
+        Get_PhaseOne_Supplier_Suggestion()
+    End Sub
+
+    Private Sub cboSupplier_KeyUp(sender As Object, e As KeyEventArgs) Handles cboSupplier.KeyUp
+        If e.KeyCode = Keys.Enter Then
+            cboSupplier.ReadOnly = True
+        End If
     End Sub
 End Class

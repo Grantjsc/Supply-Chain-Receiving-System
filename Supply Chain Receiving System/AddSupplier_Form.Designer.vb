@@ -33,6 +33,7 @@ Partial Class AddSupplier_Form
         Me.txtVcode = New Guna.UI2.WinForms.Guna2TextBox()
         Me.btnAdd = New Guna.UI2.WinForms.Guna2Button()
         Me.btnClose = New Guna.UI2.WinForms.Guna2Button()
+        Me.cboSupplier = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.GroupBoxTitle.SuspendLayout()
         Me.Guna2GroupBox1.SuspendLayout()
         Me.SuspendLayout()
@@ -44,6 +45,7 @@ Partial Class AddSupplier_Form
         Me.GroupBoxTitle.BorderColor = System.Drawing.Color.Black
         Me.GroupBoxTitle.BorderRadius = 10
         Me.GroupBoxTitle.BorderThickness = 5
+        Me.GroupBoxTitle.Controls.Add(Me.cboSupplier)
         Me.GroupBoxTitle.Controls.Add(Me.Guna2GroupBox1)
         Me.GroupBoxTitle.CustomBorderColor = System.Drawing.Color.Transparent
         Me.GroupBoxTitle.FillColor = System.Drawing.Color.WhiteSmoke
@@ -218,6 +220,30 @@ Partial Class AddSupplier_Form
         Me.btnClose.Size = New System.Drawing.Size(35, 35)
         Me.btnClose.TabIndex = 80
         '
+        'cboSupplier
+        '
+        Me.cboSupplier.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cboSupplier.BackColor = System.Drawing.Color.Transparent
+        Me.cboSupplier.BorderColor = System.Drawing.Color.Black
+        Me.cboSupplier.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.cboSupplier.DropDownHeight = 250
+        Me.cboSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboSupplier.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSupplier.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSupplier.Font = New System.Drawing.Font("Segoe UI", 11.0!)
+        Me.cboSupplier.ForeColor = System.Drawing.Color.Black
+        Me.cboSupplier.IntegralHeight = False
+        Me.cboSupplier.ItemHeight = 30
+        Me.cboSupplier.Location = New System.Drawing.Point(254, 43)
+        Me.cboSupplier.Name = "cboSupplier"
+        Me.cboSupplier.ShadowDecoration.BorderRadius = 0
+        Me.cboSupplier.ShadowDecoration.Depth = 15
+        Me.cboSupplier.ShadowDecoration.Enabled = True
+        Me.cboSupplier.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.cboSupplier.Size = New System.Drawing.Size(393, 36)
+        Me.cboSupplier.TabIndex = 84
+        Me.cboSupplier.Visible = False
+        '
         'AddSupplier_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -248,4 +274,5 @@ Partial Class AddSupplier_Form
     Friend WithEvents btnClose As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2HtmlLabel1 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Label21 As Label
+    Friend WithEvents cboSupplier As Guna.UI2.WinForms.Guna2ComboBox
 End Class

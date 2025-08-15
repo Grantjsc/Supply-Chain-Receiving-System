@@ -44,4 +44,25 @@
         cboDepartments.Items.Clear()
         Get_Deparment_AddUser()
     End Sub
+
+    Private Sub txtSearch_KeyUp(sender As Object, e As KeyEventArgs) Handles txtSearch.KeyUp
+        If e.KeyCode = Keys.Enter Then
+            Get_Department_AddUser()
+        End If
+    End Sub
+
+    Private Sub txtSearch_Enter(sender As Object, e As EventArgs) Handles txtSearch.Enter
+        Get_Name_Suggestion_AddUser()
+    End Sub
+
+    Private Sub AddUser_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Get_Name_Suggestion_AddUser()
+    End Sub
+
+    Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
+        If String.IsNullOrEmpty(txtSearch.Text) Then
+            DataGridView1.DataSource = Nothing
+            DataGridView1.Rows.Clear()
+        End If
+    End Sub
 End Class

@@ -1,4 +1,6 @@
-﻿Public Class Summary_Form
+﻿Imports System.Threading
+
+Public Class Summary_Form
     Private Sub Summary_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
         btnWH_clicked()
         For Each col As DataGridViewColumn In DataGridView1.Columns
@@ -9,6 +11,8 @@
         dtpEndDate.Value = Date.Now
 
         Summary_Get_Receiver_Suggestion()
+
+        Get_Summary_Supplier_Suggestion()
     End Sub
 
     Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
@@ -32,10 +36,10 @@
         End Select
     End Sub
 
-    Private Sub cboSupplier_MouseClick(sender As Object, e As MouseEventArgs) Handles cboSupplier.MouseClick
-        cboSupplier.Items.Clear()
-        Summary_Get_Supplier()
-    End Sub
+    'Private Sub cboSupplier_MouseClick(sender As Object, e As MouseEventArgs)
+    '    cboSupplier.Items.Clear()
+    '    Summary_Get_Supplier()
+    'End Sub
 
     Private Sub btnSearch_Click(sender As Object, e As EventArgs) Handles btnSearch.Click
         If dtpEndDate.Value < dtpStartDate.Value Then
@@ -149,4 +153,39 @@
         cboSupplier.Text = Nothing
     End Sub
 
+    Private Sub cboSupplier_Enter(sender As Object, e As EventArgs) Handles cboSupplier.Enter
+        Get_Summary_Supplier_Suggestion()
+    End Sub
+
+    Private Sub cboSupplier_KeyUp(sender As Object, e As KeyEventArgs) Handles cboSupplier.KeyUp
+        If e.KeyCode = Keys.Enter Then
+
+        End If
+    End Sub
+    Public ExportLocation As String
+    Private Sub btmExport_Click(sender As Object, e As EventArgs) Handles btmExport.Click
+
+        Dim year As String = Date.Now.ToString("MMM dd yyyy HH-mm")
+
+        FolderBrowserDialog1.Description = "Select download location"
+        If FolderBrowserDialog1.ShowDialog() = DialogResult.OK Then
+            ExportLocation = FolderBrowserDialog1.SelectedPath.ToString
+
+            Select Case RA_Summary_byCateg
+                Case 1
+                    ExportLocation &= "\" & year & " Warehouse Inbound DOS Summary.xlsx"
+                Case 2
+                    ExportLocation &= "\" & year & " Spare parts Inbound DOS Summary.xlsx"
+                Case 3
+                    ExportLocation &= "\" & year & " Inbound DOS Summary.xlsx"
+            End Select
+
+            Thread.Sleep(500)
+
+            ExportSummary(DataGridView1, ExportLocation)
+            MessageBox.Show("Export complete! File saved at: " & ExportLocation)
+        Else
+            MessageBox.Show("Export canceled. No folder selected.")
+        End If
+    End Sub
 End Class

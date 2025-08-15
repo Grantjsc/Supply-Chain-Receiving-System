@@ -1,11 +1,21 @@
-﻿Public Class Project2ReceivedDocs_Form
+﻿Imports System.Threading
+
+Public Class Project2ReceivedDocs_Form
     Private Sub Project2ReceivedDocs_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        'Select Case Project2_Trig
+        '    Case 1 ' 1 = Finance
+        '        Show_Project2_RcvdDocs("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate")
+
+        '    Case 2 ' 2 = Logistics
+        '        Show_Project2_RcvdDocs("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
+        'End Select
+
         Select Case Project2_Trig
             Case 1 ' 1 = Finance
-                Show_Project2_RcvdDocs("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate")
+                Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate")
 
             Case 2 ' 2 = Logistics
-                Show_Project2_RcvdDocs("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
+                Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
         End Select
 
         dtpStartDate.Value = Date.Now
@@ -85,5 +95,30 @@
     Private Sub cboSearch_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboSearch.SelectedValueChanged
         Search_go = True
         txtSearch.Clear()
+    End Sub
+
+    Public ExportLocation As String
+    Private Sub btmExport_Click(sender As Object, e As EventArgs) Handles btmExport.Click
+
+        Dim year As String = Date.Now.ToString("MMM dd yyyy HH-mm")
+
+        FolderBrowserDialog1.Description = "Select download location"
+        If FolderBrowserDialog1.ShowDialog() = DialogResult.OK Then
+            ExportLocation = FolderBrowserDialog1.SelectedPath.ToString
+
+            Select Case Project2_Trig
+                Case 1 ' Finance
+                    ExportLocation &= "\" & year & " Finance Received Docs.xlsx"
+                Case 2 ' Logistics
+                    ExportLocation &= "\" & year & " Logistic Received Docs.xlsx"
+            End Select
+
+            Thread.Sleep(500)
+
+            ExportReceivedDocs(DataGridView1, ExportLocation)
+            MessageBox.Show("Export complete! File saved at: " & ExportLocation)
+        Else
+            MessageBox.Show("Export canceled. No folder selected.")
+        End If
     End Sub
 End Class

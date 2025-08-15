@@ -22,9 +22,10 @@ Partial Class PhaseFourViewing_Form
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(PhaseFourViewing_Form))
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
         Me.Label15 = New System.Windows.Forms.Label()
         Me.cboBuyer = New Guna.UI2.WinForms.Guna2ComboBox()
@@ -44,6 +45,8 @@ Partial Class PhaseFourViewing_Form
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.btmExport = New Guna.UI2.WinForms.Guna2Button()
+        Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
         Me.Guna2GroupBox1.SuspendLayout()
         Me.Guna2GroupBox2.SuspendLayout()
         CType(Me.Guna2CirclePictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -58,6 +61,7 @@ Partial Class PhaseFourViewing_Form
         Me.Guna2GroupBox1.AutoScroll = True
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Orange
         Me.Guna2GroupBox1.BorderThickness = 0
+        Me.Guna2GroupBox1.Controls.Add(Me.btmExport)
         Me.Guna2GroupBox1.Controls.Add(Me.Label15)
         Me.Guna2GroupBox1.Controls.Add(Me.cboBuyer)
         Me.Guna2GroupBox1.Controls.Add(Me.Guna2GroupBox2)
@@ -216,7 +220,7 @@ Partial Class PhaseFourViewing_Form
         Me.Panel1.Controls.Add(Me.btnDocThree)
         Me.Panel1.Controls.Add(Me.btnDocTwo)
         Me.Panel1.Controls.Add(Me.btnDocOne)
-        Me.Panel1.Location = New System.Drawing.Point(10, 59)
+        Me.Panel1.Location = New System.Drawing.Point(10, 117)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(1062, 28)
         Me.Panel1.TabIndex = 117
@@ -227,7 +231,7 @@ Partial Class PhaseFourViewing_Form
         Me.btnReload.BackColor = System.Drawing.SystemColors.Control
         Me.btnReload.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReload.ForeColor = System.Drawing.Color.Black
-        Me.btnReload.Location = New System.Drawing.Point(696, 1)
+        Me.btnReload.Location = New System.Drawing.Point(821, 3)
         Me.btnReload.Name = "btnReload"
         Me.btnReload.Size = New System.Drawing.Size(84, 22)
         Me.btnReload.TabIndex = 117
@@ -329,32 +333,32 @@ Partial Class PhaseFourViewing_Form
         Me.DataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.DataGridView1.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells
         Me.DataGridView1.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableAlwaysIncludeHeaderText
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle4.BackColor = System.Drawing.Color.DarkGreen
-        DataGridViewCellStyle4.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle4.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.Transparent
-        DataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle4
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle1.BackColor = System.Drawing.Color.DarkGreen
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle1.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Transparent
+        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView1.Location = New System.Drawing.Point(23, 99)
+        Me.DataGridView1.Location = New System.Drawing.Point(23, 159)
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.ReadOnly = True
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle5.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle5.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView1.RowHeadersDefaultCellStyle = DataGridViewCellStyle5
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle2.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView1.RowHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridView1.RowHeadersVisible = False
         Me.DataGridView1.RowHeadersWidth = 51
-        DataGridViewCellStyle6.ForeColor = System.Drawing.Color.Black
-        Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle6
+        DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
+        Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(1035, 822)
+        Me.DataGridView1.Size = New System.Drawing.Size(1035, 762)
         Me.DataGridView1.TabIndex = 0
         '
         'Panel2
@@ -363,10 +367,35 @@ Partial Class PhaseFourViewing_Form
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.BackColor = System.Drawing.SystemColors.ActiveCaption
-        Me.Panel2.Location = New System.Drawing.Point(10, 87)
+        Me.Panel2.Location = New System.Drawing.Point(10, 144)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(1062, 847)
+        Me.Panel2.Size = New System.Drawing.Size(1062, 790)
         Me.Panel2.TabIndex = 118
+        '
+        'btmExport
+        '
+        Me.btmExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btmExport.BackColor = System.Drawing.Color.Transparent
+        Me.btmExport.BorderRadius = 5
+        Me.btmExport.BorderThickness = 2
+        Me.btmExport.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btmExport.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btmExport.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btmExport.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btmExport.FillColor = System.Drawing.SystemColors.Control
+        Me.btmExport.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btmExport.ForeColor = System.Drawing.Color.Black
+        Me.btmExport.HoverState.ForeColor = System.Drawing.Color.Green
+        Me.btmExport.HoverState.Image = CType(resources.GetObject("resource.Image"), System.Drawing.Image)
+        Me.btmExport.Image = CType(resources.GetObject("btmExport.Image"), System.Drawing.Image)
+        Me.btmExport.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btmExport.ImageSize = New System.Drawing.Size(25, 25)
+        Me.btmExport.Location = New System.Drawing.Point(931, 109)
+        Me.btmExport.Name = "btmExport"
+        Me.btmExport.Size = New System.Drawing.Size(141, 33)
+        Me.btmExport.TabIndex = 223
+        Me.btmExport.Text = "Export"
+        Me.btmExport.TextOffset = New System.Drawing.Point(5, 0)
         '
         'PhaseFourViewing_Form
         '
@@ -409,4 +438,6 @@ Partial Class PhaseFourViewing_Form
     Friend WithEvents btnReload As Button
     Friend WithEvents Label15 As Label
     Friend WithEvents cboBuyer As Guna.UI2.WinForms.Guna2ComboBox
+    Friend WithEvents btmExport As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents FolderBrowserDialog1 As FolderBrowserDialog
 End Class

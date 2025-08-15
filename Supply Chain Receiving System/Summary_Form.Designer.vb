@@ -25,6 +25,7 @@ Partial Class Summary_Form
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Summary_Form))
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.lblTitle = New System.Windows.Forms.Label()
@@ -48,12 +49,13 @@ Partial Class Summary_Form
         Me.Label23 = New System.Windows.Forms.Label()
         Me.Guna2CirclePictureBox2 = New Guna.UI2.WinForms.Guna2CirclePictureBox()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.btmExport = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2GroupBox3 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.cboSupplier = New Guna.UI2.WinForms.Guna2TextBox()
         Me.btnClear = New Guna.UI2.WinForms.Guna2Button()
         Me.cboSearch = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.btnSearch = New Guna.UI2.WinForms.Guna2Button()
         Me.Label14 = New System.Windows.Forms.Label()
-        Me.cboSupplier = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.Label13 = New System.Windows.Forms.Label()
         Me.txtRecEmail = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Label9 = New System.Windows.Forms.Label()
@@ -63,6 +65,7 @@ Partial Class Summary_Form
         Me.Label7 = New System.Windows.Forms.Label()
         Me.dtpStartDate = New Guna.UI2.WinForms.Guna2DateTimePicker()
         Me.Label5 = New System.Windows.Forms.Label()
+        Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Guna2GroupBox2.SuspendLayout()
@@ -122,7 +125,7 @@ Partial Class Summary_Form
         DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
         Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(827, 508)
+        Me.DataGridView1.Size = New System.Drawing.Size(827, 510)
         Me.DataGridView1.TabIndex = 0
         '
         'lblTitle
@@ -131,7 +134,7 @@ Partial Class Summary_Form
         Me.lblTitle.BackColor = System.Drawing.Color.Transparent
         Me.lblTitle.Font = New System.Drawing.Font("Impact", 21.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTitle.ForeColor = System.Drawing.Color.SeaGreen
-        Me.lblTitle.Location = New System.Drawing.Point(11, 24)
+        Me.lblTitle.Location = New System.Drawing.Point(11, 12)
         Me.lblTitle.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblTitle.Name = "lblTitle"
         Me.lblTitle.Size = New System.Drawing.Size(128, 36)
@@ -144,7 +147,7 @@ Partial Class Summary_Form
         Me.Label6.BackColor = System.Drawing.Color.Transparent
         Me.Label6.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Italic)
         Me.Label6.ForeColor = System.Drawing.Color.DimGray
-        Me.Label6.Location = New System.Drawing.Point(144, 36)
+        Me.Label6.Location = New System.Drawing.Point(144, 24)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(288, 19)
         Me.Label6.TabIndex = 115
@@ -156,7 +159,6 @@ Partial Class Summary_Form
         Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.BackColor = System.Drawing.Color.Transparent
-        Me.Panel1.Controls.Add(Me.btnReload)
         Me.Panel1.Controls.Add(Me.btnLoadAll)
         Me.Panel1.Controls.Add(Me.btnSP)
         Me.Panel1.Controls.Add(Me.btnWH)
@@ -171,7 +173,7 @@ Partial Class Summary_Form
         Me.btnReload.BackColor = System.Drawing.SystemColors.Control
         Me.btnReload.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReload.ForeColor = System.Drawing.Color.Black
-        Me.btnReload.Location = New System.Drawing.Point(354, 0)
+        Me.btnReload.Location = New System.Drawing.Point(570, 18)
         Me.btnReload.Name = "btnReload"
         Me.btnReload.Size = New System.Drawing.Size(104, 22)
         Me.btnReload.TabIndex = 117
@@ -409,6 +411,8 @@ Partial Class Summary_Form
         Me.Guna2GroupBox1.AutoScrollMargin = New System.Drawing.Size(0, 50)
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Orange
         Me.Guna2GroupBox1.BorderThickness = 0
+        Me.Guna2GroupBox1.Controls.Add(Me.btnReload)
+        Me.Guna2GroupBox1.Controls.Add(Me.btmExport)
         Me.Guna2GroupBox1.Controls.Add(Me.Guna2GroupBox3)
         Me.Guna2GroupBox1.Controls.Add(Me.Guna2GroupBox2)
         Me.Guna2GroupBox1.Controls.Add(Me.Panel1)
@@ -429,17 +433,42 @@ Partial Class Summary_Form
         Me.Guna2GroupBox1.Text = "ITEM FOR PICK-UP"
         Me.Guna2GroupBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
+        'btmExport
+        '
+        Me.btmExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btmExport.BackColor = System.Drawing.Color.Transparent
+        Me.btmExport.BorderRadius = 5
+        Me.btmExport.BorderThickness = 2
+        Me.btmExport.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btmExport.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btmExport.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btmExport.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btmExport.FillColor = System.Drawing.SystemColors.Control
+        Me.btmExport.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btmExport.ForeColor = System.Drawing.Color.Black
+        Me.btmExport.HoverState.ForeColor = System.Drawing.Color.Green
+        Me.btmExport.HoverState.Image = CType(resources.GetObject("resource.Image"), System.Drawing.Image)
+        Me.btmExport.Image = CType(resources.GetObject("btmExport.Image"), System.Drawing.Image)
+        Me.btmExport.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btmExport.ImageSize = New System.Drawing.Size(25, 25)
+        Me.btmExport.Location = New System.Drawing.Point(533, 48)
+        Me.btmExport.Name = "btmExport"
+        Me.btmExport.Size = New System.Drawing.Size(141, 33)
+        Me.btmExport.TabIndex = 223
+        Me.btmExport.Text = "Export"
+        Me.btmExport.TextOffset = New System.Drawing.Point(5, 0)
+        '
         'Guna2GroupBox3
         '
         Me.Guna2GroupBox3.BackColor = System.Drawing.Color.Transparent
         Me.Guna2GroupBox3.BorderColor = System.Drawing.Color.Black
         Me.Guna2GroupBox3.BorderRadius = 5
         Me.Guna2GroupBox3.BorderThickness = 5
+        Me.Guna2GroupBox3.Controls.Add(Me.cboSupplier)
         Me.Guna2GroupBox3.Controls.Add(Me.btnClear)
         Me.Guna2GroupBox3.Controls.Add(Me.cboSearch)
         Me.Guna2GroupBox3.Controls.Add(Me.btnSearch)
         Me.Guna2GroupBox3.Controls.Add(Me.Label14)
-        Me.Guna2GroupBox3.Controls.Add(Me.cboSupplier)
         Me.Guna2GroupBox3.Controls.Add(Me.Label13)
         Me.Guna2GroupBox3.Controls.Add(Me.txtRecEmail)
         Me.Guna2GroupBox3.Controls.Add(Me.Label9)
@@ -456,6 +485,34 @@ Partial Class Summary_Form
         Me.Guna2GroupBox3.Name = "Guna2GroupBox3"
         Me.Guna2GroupBox3.Size = New System.Drawing.Size(203, 563)
         Me.Guna2GroupBox3.TabIndex = 204
+        '
+        'cboSupplier
+        '
+        Me.cboSupplier.BackColor = System.Drawing.Color.Transparent
+        Me.cboSupplier.BorderColor = System.Drawing.Color.Black
+        Me.cboSupplier.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.cboSupplier.DefaultText = ""
+        Me.cboSupplier.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.cboSupplier.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.cboSupplier.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.cboSupplier.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.cboSupplier.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSupplier.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.cboSupplier.ForeColor = System.Drawing.Color.Black
+        Me.cboSupplier.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSupplier.Location = New System.Drawing.Point(20, 414)
+        Me.cboSupplier.Margin = New System.Windows.Forms.Padding(5)
+        Me.cboSupplier.MaxLength = 50
+        Me.cboSupplier.Name = "cboSupplier"
+        Me.cboSupplier.PlaceholderForeColor = System.Drawing.Color.Black
+        Me.cboSupplier.PlaceholderText = "Supplier name"
+        Me.cboSupplier.SelectedText = ""
+        Me.cboSupplier.ShadowDecoration.BorderRadius = 0
+        Me.cboSupplier.ShadowDecoration.Depth = 15
+        Me.cboSupplier.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.cboSupplier.Size = New System.Drawing.Size(166, 29)
+        Me.cboSupplier.TabIndex = 223
+        Me.cboSupplier.TabStop = False
         '
         'btnClear
         '
@@ -526,30 +583,6 @@ Partial Class Summary_Form
         Me.Label14.Size = New System.Drawing.Size(76, 21)
         Me.Label14.TabIndex = 214
         Me.Label14.Text = "Supplier:"
-        '
-        'cboSupplier
-        '
-        Me.cboSupplier.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cboSupplier.BackColor = System.Drawing.Color.Transparent
-        Me.cboSupplier.BorderColor = System.Drawing.Color.Black
-        Me.cboSupplier.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cboSupplier.DropDownHeight = 200
-        Me.cboSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSupplier.DropDownWidth = 350
-        Me.cboSupplier.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cboSupplier.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cboSupplier.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.cboSupplier.ForeColor = System.Drawing.Color.Black
-        Me.cboSupplier.IntegralHeight = False
-        Me.cboSupplier.ItemHeight = 30
-        Me.cboSupplier.Location = New System.Drawing.Point(21, 410)
-        Me.cboSupplier.Name = "cboSupplier"
-        Me.cboSupplier.ShadowDecoration.BorderRadius = 0
-        Me.cboSupplier.ShadowDecoration.Depth = 15
-        Me.cboSupplier.ShadowDecoration.Enabled = True
-        Me.cboSupplier.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
-        Me.cboSupplier.Size = New System.Drawing.Size(166, 36)
-        Me.cboSupplier.TabIndex = 213
         '
         'Label13
         '
@@ -763,8 +796,10 @@ Partial Class Summary_Form
     Friend WithEvents Label13 As Label
     Friend WithEvents txtRecEmail As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Label14 As Label
-    Friend WithEvents cboSupplier As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents btnSearch As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents cboSearch As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents btnClear As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents cboSupplier As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents FolderBrowserDialog1 As FolderBrowserDialog
+    Friend WithEvents btmExport As Guna.UI2.WinForms.Guna2Button
 End Class

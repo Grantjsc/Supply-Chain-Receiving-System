@@ -1,7 +1,9 @@
-﻿Imports System.Net.Mail
-Imports System.Security.Cryptography
+﻿Imports System.ComponentModel
 Imports System.IO
-Imports Guna.UI2.Native.WinApi
+Imports System.Net.Mail
+Imports System.Security.Cryptography
+Imports OfficeOpenXml
+Imports OfficeOpenXml.Style
 
 Module Funtion_Module
     Sub Load_LogInForm()
@@ -284,6 +286,7 @@ Module Funtion_Module
     Sub PhaseOne_ClearDetails()
         PhaseOne_Form.cboDeliveryType.Text = Nothing
         PhaseOne_Form.cboSupplier.Text = Nothing
+        PhaseOne_Form.cboSupplier.ReadOnly = False
         PhaseOne_Form.cboCategory.Text = Nothing
         PhaseOne_Form.txtDocPO.Clear()
         PhaseOne_Form.txtInvoiceNum.Clear()
@@ -303,6 +306,67 @@ Module Funtion_Module
         PhaseOne_Form.txtRemarks.Clear()
         PhaseOne_Form.txtAttachment.Clear()
 
+    End Sub
+
+    '=============================< PhaseTwo_Form Code >=========================
+
+    Public Sub ExportMyOrder(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("For Pick-up")
+
+            ' --- Step 1: Define the columns you want to export ---
+
+            Dim selectedCols_FinanceLog As String() = {
+            "P1_DelType",
+            "P1_Supplier",
+            "P1_Category",
+            "P1_Origin",
+            "P1_DocPO",
+            "P1_InvoiceNum",
+            "P1_DRnum",
+            "P1_PEZA",
+            "P1_AWBBL",
+            "P1_ReceiverEmail",
+            "P1_Remarks",
+            "P2_Status"
+        }
+            ' --- Step 2: Write column headers using DataGridView HeaderText ---
+            Dim colIndex As Integer = 1
+            For Each colName In selectedCols_FinanceLog
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(1, colIndex).Style.Font.Bold = True
+                    ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            ' --- Step 3: Write data rows ---
+            Dim rowIndex As Integer = 2
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In selectedCols_FinanceLog
+                        If dgv.Columns.Contains(colName) Then
+                            ws.Cells(rowIndex, colIndex).Value = row.Cells(colName).Value
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ' --- Step 4: Auto-fit columns ---
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            ' --- Step 5: Save file ---
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
     End Sub
 
     '=============================< PhaseThree_Form Code >=========================
@@ -330,9 +394,14 @@ Module Funtion_Module
     Public SAP_DocumentNum_ID As Integer
     Sub PhaseThree_DocOne_clicked()
 
+        PhaseThreeViewing_Form.cboSearch.Text = Nothing
+        PhaseThreeViewing_Form.txtSearch.Clear()
+        PhaseThreeViewing_Form.Search_go = True
+        PhaseThreeViewing_Form.cboSupplier.Clear()
+
         SAP_DocumentNum_ID = 1
 
-        Show_dataFor_SAP("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1")
+        Show_dataFor_SAP("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P3_BuyersEmail_1")
 
         PhaseThreeViewing_Form.btnDocOne.ForeColor = Color.White
         PhaseThreeViewing_Form.btnDocOne.FillColor = SystemColors.ActiveCaption
@@ -347,9 +416,14 @@ Module Funtion_Module
 
     Sub PhaseThree_DocTwo_clicked()
 
+        PhaseThreeViewing_Form.cboSearch.Text = Nothing
+        PhaseThreeViewing_Form.txtSearch.Clear()
+        PhaseThreeViewing_Form.Search_go = True
+        PhaseThreeViewing_Form.cboSupplier.Clear()
+
         SAP_DocumentNum_ID = 2
 
-        Show_dataFor_SAP("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2")
+        Show_dataFor_SAP("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P3_BuyersEmail_2")
 
         PhaseThreeViewing_Form.btnDocOne.ForeColor = Color.Black
         PhaseThreeViewing_Form.btnDocOne.FillColor = Color.Transparent
@@ -364,9 +438,14 @@ Module Funtion_Module
 
     Sub PhaseThree_DocThree_clicked()
 
+        PhaseThreeViewing_Form.cboSearch.Text = Nothing
+        PhaseThreeViewing_Form.txtSearch.Clear()
+        PhaseThreeViewing_Form.Search_go = True
+        PhaseThreeViewing_Form.cboSupplier.Clear()
+
         SAP_DocumentNum_ID = 3
 
-        Show_dataFor_SAP("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3")
+        Show_dataFor_SAP("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P3_BuyersEmail_3")
 
         PhaseThreeViewing_Form.btnDocOne.ForeColor = Color.Black
         PhaseThreeViewing_Form.btnDocOne.FillColor = Color.Transparent
@@ -377,6 +456,163 @@ Module Funtion_Module
         PhaseThreeViewing_Form.btnDocThree.ForeColor = Color.White
         PhaseThreeViewing_Form.btnDocThree.FillColor = SystemColors.ActiveCaption
 
+    End Sub
+
+    Public selectedCols_PhaseThree As String()
+
+    Public Sub ExportPhase3_SAP_Data(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("SAP Data")
+
+            ' --- Step 1: Define the columns you want to export ---
+            Select Case SAP_DocumentNum_ID
+                Case 1
+                    selectedCols_PhaseThree = {
+                        "P1_DateTime",
+                        "P1_DelType",
+                        "P1_Supplier",
+                        "P1_Category",
+                        "P1_Origin",
+                        "P1_DocPO",
+                        "P1_InvoiceNum",
+                        "P1_DRnum",
+                        "P1_PEZA",
+                        "P1_AWBBL",
+                        "P1_ReceiverEmail",
+                        "P1_ReceivedBy",
+                        "P1_EnteredBy",
+                        "P1_Remarks",
+                        "P2_Status",
+                        "P3_SAPDocNum_1",
+                        "P3_POnum_1",
+                        "P3_Remarks_1",
+                        "P3_HoldCode_1",
+                        "P3_HC_Remarks_1",
+                        "P3_Status_1",
+                        "P4_DateTime_1",
+                        "P4_ReceivedDate_1",
+                        "P4_POnum_1",
+                        "P4_Response_1"
+                    }
+
+                Case 2
+                    selectedCols_PhaseThree = {
+                        "P1_DateTime",
+                        "P1_DelType",
+                        "P1_Supplier",
+                        "P1_Category",
+                        "P1_Origin",
+                        "P1_DocPO",
+                        "P1_InvoiceNum",
+                        "P1_DRnum",
+                        "P1_PEZA",
+                        "P1_AWBBL",
+                        "P1_ReceiverEmail",
+                        "P1_ReceivedBy",
+                        "P1_EnteredBy",
+                        "P1_Remarks",
+                        "P2_Status",
+                        "P3_SAPDocNum_2",
+                        "P3_POnum_2",
+                        "P3_Remarks_2",
+                        "P3_HoldCode_2",
+                        "P3_HC_Remarks_2",
+                        "P3_Status_2",
+                        "P4_DateTime_2",
+                        "P4_ReceivedDate_2",
+                        "P4_POnum_2",
+                        "P4_Response_2"
+                    }
+
+                Case 3
+
+                    selectedCols_PhaseThree = {
+                       "P1_DateTime",
+                       "P1_DelType",
+                       "P1_Supplier",
+                       "P1_Category",
+                       "P1_Origin",
+                       "P1_DocPO",
+                       "P1_InvoiceNum",
+                       "P1_DRnum",
+                       "P1_PEZA",
+                       "P1_AWBBL",
+                       "P1_ReceiverEmail",
+                       "P1_ReceivedBy",
+                        "P1_EnteredBy",
+                       "P1_Remarks",
+                       "P2_Status",
+                       "P3_SAPDocNum_3",
+                       "P3_POnum_3",
+                       "P3_Remarks_3",
+                       "P3_HoldCode_3",
+                       "P3_HC_Remarks_3",
+                       "P3_Status_3",
+                       "P4_DateTime_3",
+                       "P4_ReceivedDate_3",
+                       "P4_POnum_3",
+                       "P4_Response_3"
+                   }
+            End Select
+
+            ' --- Step 2: Write column headers ---
+            Dim colIndex As Integer = 1
+            For Each colName In selectedCols_PhaseThree
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(1, colIndex).Style.Font.Bold = True
+                    ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            ' --- Step 3: Write data rows ---
+            Dim rowIndex As Integer = 2
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In selectedCols_PhaseThree
+                        If dgv.Columns.Contains(colName) Then
+                            Dim cellValue = row.Cells(colName).Value
+
+                            ' Check if this is a date column
+                            If colName.ToLower().Contains("date") AndAlso cellValue IsNot Nothing AndAlso Not IsDBNull(cellValue) Then
+                                Dim dt As DateTime
+                                If TypeOf cellValue Is DateTime Then
+                                    dt = CType(cellValue, DateTime)
+                                ElseIf IsNumeric(cellValue) Then
+                                    ' Convert from Excel serial if numeric
+                                    dt = DateTime.FromOADate(Convert.ToDouble(cellValue))
+                                Else
+                                    ' Try parse string
+                                    DateTime.TryParse(cellValue.ToString(), dt)
+                                End If
+
+                                ws.Cells(rowIndex, colIndex).Value = dt
+                                ws.Cells(rowIndex, colIndex).Style.Numberformat.Format = "MM/dd/yyyy hh:mm AM/PM"
+                            Else
+                                ' Non-date values
+                                ws.Cells(rowIndex, colIndex).Value = cellValue
+                            End If
+
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ' --- Step 4: Auto-fit columns ---
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            ' --- Step 5: Save file ---
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
     End Sub
 
 
@@ -440,6 +676,166 @@ Module Funtion_Module
         PhaseFourViewing_Form.btnDocThree.ForeColor = Color.White
         PhaseFourViewing_Form.btnDocThree.FillColor = SystemColors.ActiveCaption
 
+    End Sub
+
+    Public selectedCols_PhaseFour As String()
+
+    Public Sub ExportPhaseFour_SAP_Data(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("Buyers Response Data")
+
+            ' --- Step 1: Define the columns you want to export ---
+            Select Case DocumentNum_ID
+                Case 1
+                    selectedCols_PhaseFour = {
+                        "P1_DateTime",
+                        "P1_DelType",
+                        "P1_Supplier",
+                        "P1_Category",
+                        "P1_Origin",
+                        "P1_DocPO",
+                        "P1_InvoiceNum",
+                        "P1_DRnum",
+                        "P1_PEZA",
+                        "P1_AWBBL",
+                        "P1_ReceiverEmail",
+                        "P1_ReceivedBy",
+                        "P1_EnteredBy",
+                        "P1_Remarks",
+                        "P2_Status",
+                        "P3_SAPDocNum_1",
+                        "P3_POnum_1",
+                        "P3_Remarks_1",
+                        "P3_HoldCode_1",
+                        "P3_HC_Remarks_1",
+                        "P3_Status_1",
+                        "P4_DateTime_1",
+                        "P4_ReceivedDate_1",
+                        "P3_BuyersEmail_1",
+                        "P4_POnum_1",
+                        "P4_Response_1"
+                    }
+
+                Case 2
+                    selectedCols_PhaseFour = {
+                        "P1_DateTime",
+                        "P1_DelType",
+                        "P1_Supplier",
+                        "P1_Category",
+                        "P1_Origin",
+                        "P1_DocPO",
+                        "P1_InvoiceNum",
+                        "P1_DRnum",
+                        "P1_PEZA",
+                        "P1_AWBBL",
+                        "P1_ReceiverEmail",
+                        "P1_ReceivedBy",
+                        "P1_EnteredBy",
+                        "P1_Remarks",
+                        "P2_Status",
+                        "P3_SAPDocNum_2",
+                        "P3_POnum_2",
+                        "P3_Remarks_2",
+                        "P3_HoldCode_2",
+                        "P3_HC_Remarks_2",
+                        "P3_Status_2",
+                        "P4_DateTime_2",
+                        "P4_ReceivedDate_2",
+                        "P3_BuyersEmail_2",
+                        "P4_POnum_2",
+                        "P4_Response_2"
+                    }
+
+                Case 3
+
+                    selectedCols_PhaseFour = {
+                       "P1_DateTime",
+                       "P1_DelType",
+                       "P1_Supplier",
+                       "P1_Category",
+                       "P1_Origin",
+                       "P1_DocPO",
+                       "P1_InvoiceNum",
+                       "P1_DRnum",
+                       "P1_PEZA",
+                       "P1_AWBBL",
+                       "P1_ReceiverEmail",
+                       "P1_ReceivedBy",
+                        "P1_EnteredBy",
+                       "P1_Remarks",
+                       "P2_Status",
+                       "P3_SAPDocNum_3",
+                       "P3_POnum_3",
+                       "P3_Remarks_3",
+                       "P3_HoldCode_3",
+                       "P3_HC_Remarks_3",
+                       "P3_Status_3",
+                       "P4_DateTime_3",
+                       "P4_ReceivedDate_3",
+                       "P3_BuyersEmail_3",
+                       "P4_POnum_3",
+                       "P4_Response_3"
+                   }
+            End Select
+
+            ' --- Step 2: Write column headers ---
+            Dim colIndex As Integer = 1
+            For Each colName In selectedCols_PhaseFour
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(1, colIndex).Style.Font.Bold = True
+                    ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            ' --- Step 3: Write data rows ---
+            Dim rowIndex As Integer = 2
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In selectedCols_PhaseFour
+                        If dgv.Columns.Contains(colName) Then
+                            Dim cellValue = row.Cells(colName).Value
+
+                            ' Check if this is a date column
+                            If colName.ToLower().Contains("date") AndAlso cellValue IsNot Nothing AndAlso Not IsDBNull(cellValue) Then
+                                Dim dt As DateTime
+                                If TypeOf cellValue Is DateTime Then
+                                    dt = CType(cellValue, DateTime)
+                                ElseIf IsNumeric(cellValue) Then
+                                    ' Convert from Excel serial if numeric
+                                    dt = DateTime.FromOADate(Convert.ToDouble(cellValue))
+                                Else
+                                    ' Try parse string
+                                    DateTime.TryParse(cellValue.ToString(), dt)
+                                End If
+
+                                ws.Cells(rowIndex, colIndex).Value = dt
+                                ws.Cells(rowIndex, colIndex).Style.Numberformat.Format = "MM/dd/yyyy hh:mm AM/PM"
+                            Else
+                                ' Non-date values
+                                ws.Cells(rowIndex, colIndex).Value = cellValue
+                            End If
+
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ' --- Step 4: Auto-fit columns ---
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            ' --- Step 5: Save file ---
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
     End Sub
 
     '=============================< Summary_Form Code >=========================
@@ -686,6 +1082,334 @@ Module Funtion_Module
         Summary_Form.btnLoadAll.FillColor = SystemColors.ActiveCaption
 
     End Sub
+
+    Public selectedCols_Summary As String()
+
+    Public Sub ExportSummary(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("Summary")
+
+            selectedCols_Summary = {
+                        "P1_DateTime",
+                        "P1_DelType",
+                        "P1_Supplier",
+                        "P1_Category",
+                        "P1_Origin",
+                        "P1_DocPO",
+                        "P1_InvoiceNum",
+                        "P1_DRnum",
+                        "P1_PEZA",
+                        "P1_AWBBL",
+                        "P1_ReceiverEmail",
+                        "P1_ReceivedBy",
+                        "P1_EnteredBy",
+                        "P1_Remarks",
+                        "P2_DateTime",
+                        "P2_TotalTime",
+                        "P2_PickupBy",
+                        "P2_EndorseBy",
+                        "P2_Status",
+                        "P2_Remarks",
+                        "P3_SAPDocNum_1",
+                        "P3_POnum_1",
+                        "P3_Remarks_1",
+                        "P3_DateTime_1",
+                        "P3_HoldCode_1",
+                        "P3_BuyersEmail_1",
+                        "P3_HC_Remarks_1",
+                        "P3_Status_1",
+                        "P3_SAP_Total_Hrs_1",
+                        "P4_DateTime_1",
+                        "P4_ReceivedDate_1",
+                        "P4_POnum_1",
+                        "P4_Response_1",
+                        "P4_Response_Total_Hrs_1",
+                        "P3_SAPDocNum_2",
+                        "P3_POnum_2",
+                        "P3_Remarks_2",
+                        "P3_DateTime_2",
+                        "P3_HoldCode_2",
+                        "P3_BuyersEmail_2",
+                        "P3_HC_Remarks_2",
+                        "P3_Status_2",
+                        "P3_SAP_Total_Hrs_2",
+                        "P4_DateTime_2",
+                        "P4_ReceivedDate_2",
+                        "P4_POnum_2",
+                        "P4_Response_2",
+                        "P4_Response_Total_Hrs_2",
+                        "P3_SAPDocNum_3",
+                        "P3_POnum_3",
+                        "P3_Remarks_3",
+                        "P3_DateTime_3",
+                        "P3_HoldCode_3",
+                        "P3_BuyersEmail_3",
+                        "P3_HC_Remarks_3",
+                        "P3_Status_3",
+                        "P3_SAP_Total_Hrs_3",
+                        "P4_DateTime_3",
+                        "P4_ReceivedDate_3",
+                        "P4_POnum_3",
+                        "P4_Response_3",
+                        "P4_Response_Total_Hrs_3",
+                        "Pro2_Finance_RecDate",
+                        "Pro2_Finance_Total_Hrs",
+                        "Pro2_Finance_Status",
+                        "Pro2_Logistics_RecDate",
+                        "Pro2_Logistics_Total_Hrs",
+                        "Pro2_Logistics_Status"
+                    }
+
+            ' --- Step 2: Write column headers ---
+            Dim colIndex As Integer = 1
+            For Each colName In selectedCols_Summary
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(1, colIndex).Style.Font.Bold = True
+                    ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            ' --- Step 3: Write data rows ---
+            Dim rowIndex As Integer = 2
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In selectedCols_Summary
+                        If dgv.Columns.Contains(colName) Then
+                            Dim cellValue = row.Cells(colName).Value
+
+                            ' Check if this is a date column
+                            If colName.ToLower().Contains("date") AndAlso cellValue IsNot Nothing AndAlso Not IsDBNull(cellValue) Then
+                                Dim dt As DateTime
+                                If TypeOf cellValue Is DateTime Then
+                                    dt = CType(cellValue, DateTime)
+                                ElseIf IsNumeric(cellValue) Then
+                                    ' Convert from Excel serial if numeric
+                                    dt = DateTime.FromOADate(Convert.ToDouble(cellValue))
+                                Else
+                                    ' Try parse string
+                                    DateTime.TryParse(cellValue.ToString(), dt)
+                                End If
+
+                                ws.Cells(rowIndex, colIndex).Value = dt
+                                ws.Cells(rowIndex, colIndex).Style.Numberformat.Format = "MM/dd/yyyy hh:mm AM/PM"
+                            Else
+                                ' Non-date values
+                                ws.Cells(rowIndex, colIndex).Value = cellValue
+                            End If
+
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ' --- Step 4: Auto-fit columns ---
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            ' --- Step 5: Save file ---
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
+    End Sub
+
+    '=============================< Project2ReceivedDocs_Form Code >=========================
+    Public selectedCols_FinanceLog As String()
+
+    'Public Sub ExportReceivedDocs(dgv As DataGridView, filePath As String)
+
+    '    OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+    '    Using package As New ExcelPackage()
+    '        Dim ws = package.Workbook.Worksheets.Add("ReceivedDocument")
+
+    '        ' --- Step 1: Define the columns you want to export ---
+
+
+    '        Select Case Project2_Trig
+    '            Case 1 ' 1 = Finance
+
+    '                selectedCols_FinanceLog = {
+    '        "P1_DelType",
+    '        "P1_Supplier",
+    '        "P1_Category",
+    '        "P1_Origin",
+    '        "P1_DocPO",
+    '        "P1_InvoiceNum",
+    '        "P1_DRnum",
+    '        "P1_PEZA",
+    '        "P1_AWBBL",
+    '        "P1_ReceiverEmail",
+    '        "P1_Remarks",
+    '        "Pro2_Finance_Status",
+    '        "Pro2_Finance_RecDate"
+    '    }
+
+    '            Case 2 ' 2 = Logistics
+
+    '                selectedCols_FinanceLog = {
+    '        "P1_DelType",
+    '        "P1_Supplier",
+    '        "P1_Category",
+    '        "P1_Origin",
+    '        "P1_DocPO",
+    '        "P1_InvoiceNum",
+    '        "P1_DRnum",
+    '        "P1_PEZA",
+    '        "P1_AWBBL",
+    '        "P1_ReceiverEmail",
+    '        "P1_Remarks",
+    '        "Pro2_Logistics_Status",
+    '        "Pro2_Logistics_RecDate"
+    '    }
+
+    '        End Select
+
+
+    '        ' --- Step 2: Write column headers using DataGridView HeaderText ---
+    '        Dim colIndex As Integer = 1
+    '        For Each colName In selectedCols_FinanceLog
+    '            If dgv.Columns.Contains(colName) Then
+    '                ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+    '                ws.Cells(1, colIndex).Style.Font.Bold = True
+    '                ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+    '                ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+    '                colIndex += 1
+    '            End If
+    '        Next
+
+    '        ' --- Step 3: Write data rows ---
+    '        Dim rowIndex As Integer = 2
+    '        For Each row As DataGridViewRow In dgv.Rows
+    '            If Not row.IsNewRow Then
+    '                colIndex = 1
+    '                For Each colName In selectedCols_FinanceLog
+    '                    If dgv.Columns.Contains(colName) Then
+    '                        ws.Cells(rowIndex, colIndex).Value = row.Cells(colName).Value
+    '                        colIndex += 1
+    '                    End If
+    '                Next
+    '                rowIndex += 1
+    '            End If
+    '        Next
+
+    '        ' --- Step 4: Auto-fit columns ---
+    '        ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+    '        ' --- Step 5: Save file ---
+    '        Dim fileInfo As New FileInfo(filePath)
+    '        package.SaveAs(fileInfo)
+    '    End Using
+    'End Sub
+
+    Public Sub ExportReceivedDocs(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("ReceivedDocument")
+
+            ' --- Step 1: Define the columns you want to export ---
+            Select Case Project2_Trig
+                Case 1 ' Finance
+                    selectedCols_FinanceLog = {
+                        "P1_DelType",
+                        "P1_Supplier",
+                        "P1_Category",
+                        "P1_Origin",
+                        "P1_DocPO",
+                        "P1_InvoiceNum",
+                        "P1_DRnum",
+                        "P1_PEZA",
+                        "P1_AWBBL",
+                        "P1_ReceiverEmail",
+                        "P1_Remarks",
+                        "Pro2_Finance_Status",
+                        "Pro2_Finance_RecDate"
+                    }
+
+                Case 2 ' Logistics
+                    selectedCols_FinanceLog = {
+                        "P1_DelType",
+                        "P1_Supplier",
+                        "P1_Category",
+                        "P1_Origin",
+                        "P1_DocPO",
+                        "P1_InvoiceNum",
+                        "P1_DRnum",
+                        "P1_PEZA",
+                        "P1_AWBBL",
+                        "P1_ReceiverEmail",
+                        "P1_Remarks",
+                        "Pro2_Logistics_Status",
+                        "Pro2_Logistics_RecDate"
+                    }
+            End Select
+
+            ' --- Step 2: Write column headers ---
+            Dim colIndex As Integer = 1
+            For Each colName In selectedCols_FinanceLog
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(1, colIndex).Style.Font.Bold = True
+                    ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            ' --- Step 3: Write data rows ---
+            Dim rowIndex As Integer = 2
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In selectedCols_FinanceLog
+                        If dgv.Columns.Contains(colName) Then
+                            Dim cellValue = row.Cells(colName).Value
+
+                            ' Check if this is a date column
+                            If colName.ToLower().Contains("recdate") AndAlso cellValue IsNot Nothing AndAlso Not IsDBNull(cellValue) Then
+                                Dim dt As DateTime
+                                If TypeOf cellValue Is DateTime Then
+                                    dt = CType(cellValue, DateTime)
+                                ElseIf IsNumeric(cellValue) Then
+                                    ' Convert from Excel serial if numeric
+                                    dt = DateTime.FromOADate(Convert.ToDouble(cellValue))
+                                Else
+                                    ' Try parse string
+                                    DateTime.TryParse(cellValue.ToString(), dt)
+                                End If
+
+                                ws.Cells(rowIndex, colIndex).Value = dt
+                                ws.Cells(rowIndex, colIndex).Style.Numberformat.Format = "MM/dd/yyyy hh:mm AM/PM"
+                            Else
+                                ' Non-date values
+                                ws.Cells(rowIndex, colIndex).Value = cellValue
+                            End If
+
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ' --- Step 4: Auto-fit columns ---
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            ' --- Step 5: Save file ---
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
+    End Sub
+
 End Module
 
 Module SendEmail_Module
@@ -698,11 +1422,13 @@ Module SendEmail_Module
         Try
             Dim EmailAdd As String
 
-            If String.IsNullOrWhiteSpace(PhaseOne_Form.txtEmailList.Text) Then
-                EmailAdd = PhaseOne_ReceiverEmailAdd
-            Else
-                EmailAdd = PhaseOne_ReceiverEmailAdd & "; " & PhaseOne_Form.txtEmailList.Text
-            End If
+            'If String.IsNullOrWhiteSpace(PhaseOne_Form.txtEmailList.Text) Then
+            '    EmailAdd = PhaseOne_ReceiverEmailAdd
+            'Else
+            '    EmailAdd = PhaseOne_ReceiverEmailAdd & "; " & PhaseOne_Form.txtEmailList.Text
+            'End If
+
+            EmailAdd = PhaseOne_ReceiverEmailAdd
 
             Dim Recipients As String() = EmailAdd.Split(";"c)
 
@@ -711,7 +1437,14 @@ Module SendEmail_Module
             'Email_List
             'LFEmail
 
-            Dim CCEmailAdd As String = Email_List
+            Dim CCEmailAdd As String
+
+            If String.IsNullOrWhiteSpace(PhaseOne_Form.txtEmailList.Text) Then
+                CCEmailAdd = Email_List
+            Else
+                CCEmailAdd = Email_List & "; " & PhaseOne_Form.txtEmailList.Text
+            End If
+
             Dim CCRecipients As String() = CCEmailAdd.Split(";"c)
 
             Dim SMTP As New SmtpClient

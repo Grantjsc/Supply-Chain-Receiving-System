@@ -24,6 +24,7 @@ Partial Class PhaseOne_Form
     Private Sub InitializeComponent()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
         Me.GroupBoxTitle = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.cboSupplier = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Guna2HtmlLabel1 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.lblPickUp_ReqID = New System.Windows.Forms.Label()
         Me.lblPickUp = New System.Windows.Forms.Label()
@@ -72,7 +73,6 @@ Partial Class PhaseOne_Form
         Me.txtRemarks = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.txtEnteredBy = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.cboSupplier = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.txtReceivedBy = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.txtRecEmail = New Guna.UI2.WinForms.Guna2TextBox()
@@ -112,6 +112,7 @@ Partial Class PhaseOne_Form
         Me.GroupBoxTitle.BorderColor = System.Drawing.Color.Black
         Me.GroupBoxTitle.BorderRadius = 10
         Me.GroupBoxTitle.BorderThickness = 5
+        Me.GroupBoxTitle.Controls.Add(Me.cboSupplier)
         Me.GroupBoxTitle.Controls.Add(Me.Guna2HtmlLabel1)
         Me.GroupBoxTitle.Controls.Add(Me.lblPickUp_ReqID)
         Me.GroupBoxTitle.Controls.Add(Me.lblPickUp)
@@ -160,7 +161,6 @@ Partial Class PhaseOne_Form
         Me.GroupBoxTitle.Controls.Add(Me.txtRemarks)
         Me.GroupBoxTitle.Controls.Add(Me.Label2)
         Me.GroupBoxTitle.Controls.Add(Me.txtEnteredBy)
-        Me.GroupBoxTitle.Controls.Add(Me.cboSupplier)
         Me.GroupBoxTitle.Controls.Add(Me.txtReceivedBy)
         Me.GroupBoxTitle.Controls.Add(Me.Label3)
         Me.GroupBoxTitle.Controls.Add(Me.txtRecEmail)
@@ -178,6 +178,35 @@ Partial Class PhaseOne_Form
         Me.GroupBoxTitle.Size = New System.Drawing.Size(990, 867)
         Me.GroupBoxTitle.TabIndex = 21
         Me.GroupBoxTitle.Text = "DELIVERY DATA ENTRY"
+        '
+        'cboSupplier
+        '
+        Me.cboSupplier.BackColor = System.Drawing.Color.Transparent
+        Me.cboSupplier.BorderColor = System.Drawing.Color.Black
+        Me.cboSupplier.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.cboSupplier.DefaultText = ""
+        Me.cboSupplier.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.cboSupplier.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.cboSupplier.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.cboSupplier.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.cboSupplier.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSupplier.Font = New System.Drawing.Font("Segoe UI", 12.0!)
+        Me.cboSupplier.ForeColor = System.Drawing.Color.Black
+        Me.cboSupplier.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSupplier.Location = New System.Drawing.Point(55, 142)
+        Me.cboSupplier.Margin = New System.Windows.Forms.Padding(6)
+        Me.cboSupplier.MaxLength = 50
+        Me.cboSupplier.Name = "cboSupplier"
+        Me.cboSupplier.PlaceholderForeColor = System.Drawing.Color.Black
+        Me.cboSupplier.PlaceholderText = "Type here supplier name"
+        Me.cboSupplier.SelectedText = ""
+        Me.cboSupplier.ShadowDecoration.BorderRadius = 0
+        Me.cboSupplier.ShadowDecoration.Depth = 15
+        Me.cboSupplier.ShadowDecoration.Enabled = True
+        Me.cboSupplier.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.cboSupplier.Size = New System.Drawing.Size(393, 36)
+        Me.cboSupplier.TabIndex = 222
+        Me.cboSupplier.TabStop = False
         '
         'Guna2HtmlLabel1
         '
@@ -936,29 +965,6 @@ Partial Class PhaseOne_Form
         Me.txtEnteredBy.Size = New System.Drawing.Size(299, 36)
         Me.txtEnteredBy.TabIndex = 11
         '
-        'cboSupplier
-        '
-        Me.cboSupplier.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cboSupplier.BackColor = System.Drawing.Color.Transparent
-        Me.cboSupplier.BorderColor = System.Drawing.Color.Black
-        Me.cboSupplier.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cboSupplier.DropDownHeight = 250
-        Me.cboSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSupplier.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cboSupplier.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cboSupplier.Font = New System.Drawing.Font("Segoe UI", 11.0!)
-        Me.cboSupplier.ForeColor = System.Drawing.Color.Black
-        Me.cboSupplier.IntegralHeight = False
-        Me.cboSupplier.ItemHeight = 30
-        Me.cboSupplier.Location = New System.Drawing.Point(55, 137)
-        Me.cboSupplier.Name = "cboSupplier"
-        Me.cboSupplier.ShadowDecoration.BorderRadius = 0
-        Me.cboSupplier.ShadowDecoration.Depth = 15
-        Me.cboSupplier.ShadowDecoration.Enabled = True
-        Me.cboSupplier.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
-        Me.cboSupplier.Size = New System.Drawing.Size(393, 36)
-        Me.cboSupplier.TabIndex = 1
-        '
         'txtReceivedBy
         '
         Me.txtReceivedBy.BackColor = System.Drawing.Color.Transparent
@@ -1153,7 +1159,7 @@ Partial Class PhaseOne_Form
         Me.txtDRnumber.MaxLength = 50
         Me.txtDRnumber.Name = "txtDRnumber"
         Me.txtDRnumber.PlaceholderForeColor = System.Drawing.Color.Black
-        Me.txtDRnumber.PlaceholderText = "DR number"
+        Me.txtDRnumber.PlaceholderText = "DR number (if any)"
         Me.txtDRnumber.SelectedText = ""
         Me.txtDRnumber.ShadowDecoration.BorderRadius = 0
         Me.txtDRnumber.ShadowDecoration.Depth = 15
@@ -1191,7 +1197,6 @@ Partial Class PhaseOne_Form
     Friend WithEvents txtDocPO As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents cboCategory As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents Label3 As Label
-    Friend WithEvents cboSupplier As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents Label2 As Label
     Friend WithEvents txtRecEmail As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents txtAWB As Guna.UI2.WinForms.Guna2TextBox
@@ -1244,4 +1249,5 @@ Partial Class PhaseOne_Form
     Friend WithEvents lblPickUp As Label
     Friend WithEvents txtPickUp As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Guna2HtmlLabel1 As Guna.UI2.WinForms.Guna2HtmlLabel
+    Friend WithEvents cboSupplier As Guna.UI2.WinForms.Guna2TextBox
 End Class
