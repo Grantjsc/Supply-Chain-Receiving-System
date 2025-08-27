@@ -198,7 +198,7 @@ Partial Class PhaseOne_Form
         Me.cboSupplier.MaxLength = 50
         Me.cboSupplier.Name = "cboSupplier"
         Me.cboSupplier.PlaceholderForeColor = System.Drawing.Color.Black
-        Me.cboSupplier.PlaceholderText = "Type here supplier name"
+        Me.cboSupplier.PlaceholderText = "Type here the supplier name"
         Me.cboSupplier.SelectedText = ""
         Me.cboSupplier.ShadowDecoration.BorderRadius = 0
         Me.cboSupplier.ShadowDecoration.Depth = 15

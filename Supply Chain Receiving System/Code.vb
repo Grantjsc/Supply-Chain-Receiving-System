@@ -280,6 +280,26 @@ Module Funtion_Module
 
     End Sub
 
+    Sub Load_EditPhaseOneViewFOrm()
+        With EditPhaseOneView_Form
+            .TopLevel = False
+            Form1.MasterPanel.Controls.Add(EditPhaseOneView_Form)
+            .WindowState = FormWindowState.Maximized
+            .BringToFront()
+            .Show()
+        End With
+    End Sub
+
+    Sub Load_EditPhaseOneFOrm()
+        With EditPhaseOne_Form
+            .TopLevel = False
+            Form1.MasterPanel.Controls.Add(EditPhaseOne_Form)
+            .WindowState = FormWindowState.Maximized
+            .BringToFront()
+            .Show()
+        End With
+    End Sub
+
 
     '=============================< PhaseOne_Form Code >=========================
 
@@ -1394,6 +1414,66 @@ Module Funtion_Module
                                 ws.Cells(rowIndex, colIndex).Value = cellValue
                             End If
 
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ' --- Step 4: Auto-fit columns ---
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            ' --- Step 5: Save file ---
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
+    End Sub
+
+    '=============================< NoPO_Form Code >=========================
+
+    Public Sub ExportNoPO(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("No PO")
+
+            ' --- Step 1: Define the columns you want to export ---
+
+            Dim selectedCols_FinanceLog As String() = {
+            "P1_DelType",
+            "P1_Supplier",
+            "P1_Category",
+            "P1_Origin",
+            "P1_DocPO",
+            "P1_InvoiceNum",
+            "P1_DRnum",
+            "P1_PEZA",
+            "P1_AWBBL",
+            "P1_ReceiverEmail",
+            "P1_Remarks"
+        }
+            ' --- Step 2: Write column headers using DataGridView HeaderText ---
+            Dim colIndex As Integer = 1
+            For Each colName In selectedCols_FinanceLog
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(1, colIndex).Style.Font.Bold = True
+                    ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            ' --- Step 3: Write data rows ---
+            Dim rowIndex As Integer = 2
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In selectedCols_FinanceLog
+                        If dgv.Columns.Contains(colName) Then
+                            ws.Cells(rowIndex, colIndex).Value = row.Cells(colName).Value
                             colIndex += 1
                         End If
                     Next

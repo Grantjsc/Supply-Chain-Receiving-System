@@ -40,6 +40,9 @@ Public Class PhaseOne_Form
                 ElseIf cboOrigin.Text = "Local" And String.IsNullOrEmpty(txtDRnumber.Text) Then
                     PhaseOne_Check_Invoice()
 
+                ElseIf cboOrigin.Text = "Local" And Not String.IsNullOrEmpty(txtInvoiceNum.Text) And Not String.IsNullOrEmpty(txtDRnumber.Text) Then
+                    PhaseOne_Check_Invoice()
+
                 Else
                     'If cboDeliveryType.Text = "User/MRO" And cboDocStatus.Text = "Received" Then
 

@@ -29,7 +29,7 @@
     <PublisherName>Littelfuse Philippines %28TSG%29 - GCatapang</PublisherName>
     <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
     <WebPage>installer.htm</WebPage>
-    <ApplicationRevision>21</ApplicationRevision>
+    <ApplicationRevision>25</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -169,6 +169,18 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Editor.vb" />
+    <Compile Include="EditPhaseOneView_Form.Designer.vb">
+      <DependentUpon>EditPhaseOneView_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="EditPhaseOneView_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditPhaseOne_Form.Designer.vb">
+      <DependentUpon>EditPhaseOne_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="EditPhaseOne_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Form1.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -272,9 +284,7 @@
     <Compile Include="Project2_Form.Designer.vb">
       <DependentUpon>Project2_Form.vb</DependentUpon>
     </Compile>
-    <Compile Include="Project2_Form.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Project2_Form.vb" />
     <Compile Include="SQL_Query.vb" />
     <Compile Include="Summary_Form.Designer.vb">
       <DependentUpon>Summary_Form.vb</DependentUpon>
@@ -293,6 +303,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="DownloadFile_Form.resx">
       <DependentUpon>DownloadFile_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditPhaseOneView_Form.resx">
+      <DependentUpon>EditPhaseOneView_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditPhaseOne_Form.resx">
+      <DependentUpon>EditPhaseOne_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.vb</DependentUpon>

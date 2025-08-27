@@ -52,4 +52,8 @@
     Private Sub AddSupplierToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddSupplierToolStripMenuItem.Click
         Load_AddSupplierForm()
     End Sub
+
+    Private Sub DeliveryDataToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DeliveryDataToolStripMenuItem.Click
+        Load_EditPhaseOneViewFOrm()
+    End Sub
 End Class

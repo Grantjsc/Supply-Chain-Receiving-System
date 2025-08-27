@@ -20,6 +20,8 @@ Module Query_Module
 
 
     '=============================< LogIn_Form Code >=========================
+
+
     Sub Check_Account()
         Dim Username As String = LogIn_Form.txtUser.Text
 
@@ -215,10 +217,12 @@ Module Query_Module
                     Case "Admin"
                         Main_Form.AddUserToolStripMenuItem.Visible = True
                         Main_Form.AddSupplierToolStripMenuItem.Visible = True
+                        Main_Form.EditDataToolStripMenuItem.Visible = True
 
                     Case "Co-Admin"
                         Main_Form.AddUserToolStripMenuItem.Visible = False
                         Main_Form.AddSupplierToolStripMenuItem.Visible = True
+                        Main_Form.EditDataToolStripMenuItem.Visible = False
 
                 End Select
 
@@ -592,7 +596,7 @@ Module Query_Module
 
             Select Case PhaseOne_Form.cboDeliveryType.Text
                 Case "Stockable"
-                    SendEmail_SAP_DataEntry()
+                    'SendEmail_SAP_DataEntry()
                 Case "User/MRO"
                     SendEmail_Pickup()
             End Select
@@ -712,7 +716,7 @@ Module Query_Module
 
             ConClose()
 
-            SendEmail_SAP_DataEntry()
+            'SendEmail_SAP_DataEntry()
 
             If hasAttachment Then
                 PhaseOne_SaveAttacment()
@@ -5188,4 +5192,634 @@ Module Query_Module
         End Try
 
     End Sub
+
+
+
+    '=============================< EditPhaseOneView_Form Code >=========================
+
+    Public Delete_ID As String
+
+    Public Edit_ID As String
+    Public Edit_P1_DelType As String
+    Public Edit_P1_Supplier As String
+    Public Edit_P1_Category As String
+    Public Edit_P1_Origin As String
+    Public Edit_P1_DocPO As String
+    Public Edit_P1_InvoiceNum As String
+    Public Edit_P1_DRnum As String
+    Public Edit_P1_PEZA As String
+    Public Edit_P1_AWBBL As String
+    Public Edit_P1_ReceiverEmail As String
+    Public Edit_Department As String
+    Public Edit_P1_ReceivedBy As String
+    Public Edit_P1_EnteredBy As String
+    Public Edit_P1_Remarks As String
+
+    Sub Edit_Data_Show()
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+            command.CommandText = "SELECT TOP 50 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                  "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, Department, P1_ReceivedBy, P1_EnteredBy, P1_Remarks " &
+                                  "FROM ReceivingSystem_MasterList_tb " &
+                                  "ORDER BY P1_DateTime DESC"
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            With EditPhaseOneView_Form.DataGridView1
+                .DataSource = table
+
+                ' Prevent adding duplicate Edit column
+                If .Columns("EditButton") Is Nothing Then
+                    Dim editColumn As New DataGridViewButtonColumn()
+                    editColumn.Name = "EditButton"
+                    editColumn.HeaderText = "Edit"
+                    editColumn.Text = "Edit"
+                    editColumn.UseColumnTextForButtonValue = True
+                    .Columns.Add(editColumn)
+                End If
+
+                ' Prevent adding duplicate Edit column
+                If .Columns("DeleteButton") Is Nothing Then
+                    Dim deleteColumn As New DataGridViewButtonColumn()
+                    deleteColumn.Name = "DeleteButton"
+                    deleteColumn.HeaderText = "Delete"
+                    deleteColumn.Text = "Delete"
+                    deleteColumn.UseColumnTextForButtonValue = True
+                    .Columns.Add(deleteColumn)
+                End If
+
+                ' Format DataGridView
+                For Each column As DataGridViewColumn In .Columns
+                    column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                    column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                    column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                    column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+                Next
+
+                ' Rename column headers
+                .Columns("ID").Visible = False
+                .Columns("P1_DateTime").HeaderText = "Rcv. Date"
+                .Columns("P1_DelType").HeaderText = "Delivery Type"
+                .Columns("P1_Supplier").HeaderText = "Supplier"
+                .Columns("P1_Category").HeaderText = "Category"
+                .Columns("P1_Origin").HeaderText = "Origin"
+                .Columns("P1_DocPO").HeaderText = "Document P.O"
+                .Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
+                .Columns("P1_DRnum").HeaderText = "DR Number"
+                .Columns("P1_PEZA").HeaderText = "PEZA"
+                .Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
+                .Columns("Department").Visible = False
+                .Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
+                .Columns("P1_EnteredBy").HeaderText = "Entered By"
+                .Columns("P1_Remarks").HeaderText = "Remarks"
+
+                .Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_ReceiverEmail").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_ReceivedBy").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_EnteredBy").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DefaultCellStyle.SelectionForeColor = Color.White
+                .EnableHeadersVisualStyles = False
+                .ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+            End With
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Edit_Data_Show_BySupplier()
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+            command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                  "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, Department, P1_ReceivedBy, P1_EnteredBy, P1_Remarks " &
+                                  "FROM ReceivingSystem_MasterList_tb WHERE P1_Supplier LIKE @dept " &
+                                  "ORDER BY P1_DateTime DESC"
+
+            command.Parameters.AddWithValue("@dept", "%" & EditPhaseOneView_Form.cboSupplier.Text & "%")
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            With EditPhaseOneView_Form.DataGridView1
+                .DataSource = table
+
+                ' Prevent adding duplicate Edit column
+                If .Columns("EditButton") Is Nothing Then
+                    Dim editColumn As New DataGridViewButtonColumn()
+                    editColumn.Name = "EditButton"
+                    editColumn.HeaderText = "Edit"
+                    editColumn.Text = "Edit"
+                    editColumn.UseColumnTextForButtonValue = True
+                    .Columns.Add(editColumn)
+                End If
+
+                ' Prevent adding duplicate Edit column
+                If .Columns("DeleteButton") Is Nothing Then
+                    Dim deleteColumn As New DataGridViewButtonColumn()
+                    deleteColumn.Name = "DeleteButton"
+                    deleteColumn.HeaderText = "Delete"
+                    deleteColumn.Text = "Delete"
+                    deleteColumn.UseColumnTextForButtonValue = True
+                    .Columns.Add(deleteColumn)
+                End If
+
+                ' Format DataGridView
+                For Each column As DataGridViewColumn In .Columns
+                    column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                    column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                    column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                    column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+                Next
+
+                ' Rename column headers
+                .Columns("ID").Visible = False
+                .Columns("P1_DateTime").HeaderText = "Rcv. Date"
+                .Columns("P1_DelType").HeaderText = "Delivery Type"
+                .Columns("P1_Supplier").HeaderText = "Supplier"
+                .Columns("P1_Category").HeaderText = "Category"
+                .Columns("P1_Origin").HeaderText = "Origin"
+                .Columns("P1_DocPO").HeaderText = "Document P.O"
+                .Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
+                .Columns("P1_DRnum").HeaderText = "DR Number"
+                .Columns("P1_PEZA").HeaderText = "PEZA"
+                .Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
+                .Columns("Department").Visible = False
+                .Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
+                .Columns("P1_EnteredBy").HeaderText = "Entered By"
+                .Columns("P1_Remarks").HeaderText = "Remarks"
+
+                .Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_ReceiverEmail").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_ReceivedBy").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_EnteredBy").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DefaultCellStyle.SelectionForeColor = Color.White
+                .EnableHeadersVisualStyles = False
+                .ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+            End With
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Dim query_Edit_Data_Show_TextSearch As String
+
+    Sub Edit_Data_Show_TextSearch(FilterColumn As String)
+        Try
+            Dim Data As New DataTable
+            Dim adap As SqlDataAdapter
+            Dim query As String
+
+            ' Build query
+            If String.IsNullOrEmpty(EditPhaseOneView_Form.txtSearch.Text) Then
+                query = "SELECT TOP 100 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                        "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, Department, P1_ReceivedBy, P1_EnteredBy, P1_Remarks " &
+                        "FROM ReceivingSystem_MasterList_tb " &
+                        "ORDER BY P1_DateTime DESC"
+            Else
+                query = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, " &
+                        "P1_InvoiceNum, P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, Department, " &
+                        "P1_ReceivedBy, P1_EnteredBy, P1_Remarks " &
+                        "FROM ReceivingSystem_MasterList_tb " &
+                        "WHERE " & FilterColumn & " LIKE @Search " &
+                        "ORDER BY P1_DateTime DESC"
+            End If
+
+            adap = New SqlDataAdapter(query, Dbconnection)
+
+            ' Add parameter only if needed
+            If Not (EditPhaseOneView_Form.txtSearch.Text = "" OrElse EditPhaseOneView_Form.txtSearch.Text = "Type here...") Then
+                adap.SelectCommand.Parameters.AddWithValue("@Search", "%" & EditPhaseOneView_Form.txtSearch.Text & "%")
+            End If
+
+            ConOpen()
+            adap.Fill(Data)
+            ConClose()
+
+            ' Bind to DataGridView
+            With EditPhaseOneView_Form.DataGridView1
+                .DataSource = Data
+
+                ' Add Edit button column if missing
+                If Not .Columns.Contains("EditButton") Then
+                    Dim editColumn As New DataGridViewButtonColumn()
+                    editColumn.Name = "EditButton"
+                    editColumn.HeaderText = "Edit"
+                    editColumn.Text = "Edit"
+                    editColumn.UseColumnTextForButtonValue = True
+                    .Columns.Add(editColumn)
+                End If
+
+                ' Prevent adding duplicate Edit column
+                If .Columns("DeleteButton") Is Nothing Then
+                    Dim deleteColumn As New DataGridViewButtonColumn()
+                    deleteColumn.Name = "DeleteButton"
+                    deleteColumn.HeaderText = "Delete"
+                    deleteColumn.Text = "Delete"
+                    deleteColumn.UseColumnTextForButtonValue = True
+                    .Columns.Add(deleteColumn)
+                End If
+
+                ' Format headers
+                For Each column As DataGridViewColumn In .Columns
+                    column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                    column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                    column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                    column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+                Next
+
+                ' Rename column headers
+                .Columns("ID").Visible = False
+                .Columns("P1_DateTime").HeaderText = "Rcv. Date"
+                .Columns("P1_DelType").HeaderText = "Delivery Type"
+                .Columns("P1_Supplier").HeaderText = "Supplier"
+                .Columns("P1_Category").HeaderText = "Category"
+                .Columns("P1_Origin").HeaderText = "Origin"
+                .Columns("P1_DocPO").HeaderText = "Document P.O"
+                .Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
+                .Columns("P1_DRnum").HeaderText = "DR Number"
+                .Columns("P1_PEZA").HeaderText = "PEZA"
+                .Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
+                .Columns("Department").Visible = False
+                .Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
+                .Columns("P1_EnteredBy").HeaderText = "Entered By"
+                .Columns("P1_Remarks").HeaderText = "Remarks"
+
+                .Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_ReceiverEmail").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_ReceivedBy").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_EnteredBy").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating rows
+                .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DefaultCellStyle.SelectionForeColor = Color.White
+                .EnableHeadersVisualStyles = False
+                .ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+            End With
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+
+    Sub Get_Edit_P1_View_Supplier_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT SupplierName, Vendor FROM ReceivingSystem_Supplier_tb ORDER BY SupplierName ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("SupplierName").ToString() & " - " & Data.Tables(0).Rows(i)("Vendor").ToString()
+                column.Add(fullName)
+
+            Next
+
+            EditPhaseOneView_Form.cboSupplier.AutoCompleteSource = AutoCompleteSource.CustomSource
+            EditPhaseOneView_Form.cboSupplier.AutoCompleteCustomSource = column
+            EditPhaseOneView_Form.cboSupplier.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub DeletePhaseOne_DataEntry()
+        Try
+            Dim query As String = "DELETE FROM ReceivingSystem_MasterList_tb WHERE ID = @id"
+
+            Using command As New SqlCommand(query, Dbconnection)
+                command.Parameters.Add("@id", SqlDbType.Int).Value = Delete_ID
+
+                ConOpen()
+                command.ExecuteNonQuery()
+            End Using
+
+            MsgBox("The delivery data entry has been deleted successfully.", MsgBoxStyle.Information)
+
+            EditPhaseOneView_Form.btnReload.PerformClick()
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+
+    '=============================< EditPhaseOne_Form Code >=========================
+
+    Sub Get_EditData_Supplier_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT SupplierName, Vendor FROM ReceivingSystem_Supplier_tb ORDER BY SupplierName ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("SupplierName").ToString() & " - " & Data.Tables(0).Rows(i)("Vendor").ToString()
+                column.Add(fullName)
+
+            Next
+
+            EditPhaseOne_Form.cboSupplier.AutoCompleteSource = AutoCompleteSource.CustomSource
+            EditPhaseOne_Form.cboSupplier.AutoCompleteCustomSource = column
+            EditPhaseOne_Form.cboSupplier.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub Get_EditData_Email_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
+
+            Next
+
+            EditPhaseOne_Form.txtRecEmail.AutoCompleteSource = AutoCompleteSource.CustomSource
+            EditPhaseOne_Form.txtRecEmail.AutoCompleteCustomSource = column
+            EditPhaseOne_Form.txtRecEmail.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub geDept_EditPhaseOne_Form()
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+
+            ' Match where Firstname + ' ' + Lastname = textbox value
+            MyData = "SELECT * FROM ReceivingSystem_User_tb 
+                      WHERE (RTRIM(LTRIM(Firstname)) + ' ' + RTRIM(LTRIM(Lastname))) = @FullName"
+
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            cmd.Parameters.AddWithValue("@FullName", EditPhaseOne_Form.txtRecEmail.Text.Trim())
+
+            adap.SelectCommand = cmd
+            adap.Fill(Data)
+
+            If Data.Rows.Count > 0 Then
+
+                EditPhaseOne_Form.txtDepartment.Text = Data.Rows(0).Item("Department").ToString()
+
+            Else
+                MsgBox("Inbound Delivery Online System has no record of the receiver’s name." & vbNewLine &
+                   "Please contact the system administrator to register the receiver's details.", MsgBoxStyle.Critical)
+            End If
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub EditPhaseOne_Edit_done()
+        Try
+
+            Dim DelType As String = EditPhaseOne_Form.cboDeliveryType.Text
+            Dim Supplier As String = EditPhaseOne_Form.cboSupplier.Text
+            Dim Category As String = EditPhaseOne_Form.cboCategory.Text
+            Dim Origin As String = EditPhaseOne_Form.cboOrigin.Text
+            Dim DocPO As String = EditPhaseOne_Form.txtDocPO.Text
+            Dim InvoiceNum As String = EditPhaseOne_Form.txtInvoiceNum.Text
+            Dim DRnum As String = EditPhaseOne_Form.txtDRnumber.Text
+            Dim PEZA As String = EditPhaseOne_Form.txtPEZA.Text
+            Dim AWBBL As String = EditPhaseOne_Form.txtAWB.Text
+            Dim ReceiverEmail As String = EditPhaseOne_Form.txtRecEmail.Text
+            Dim Department As String = EditPhaseOne_Form.txtDepartment.Text
+            Dim ReceivedBy As String = EditPhaseOne_Form.txtReceivedBy.Text
+            Dim EnteredBy As String = EditPhaseOne_Form.txtEnteredBy.Text
+            Dim Remarks As String = EditPhaseOne_Form.txtRemarks.Text
+
+            Dim query As String = "UPDATE ReceivingSystem_MasterList_tb SET P1_DelType = @del, P1_Supplier = @supplr, 
+                                   P1_Category = @categ, P1_Origin = @orig, P1_DocPO = @ponum, P1_InvoiceNum = @inv,  " &
+                                  "P1_DRnum = @dr, P1_PEZA = @peza, P1_AWBBL = @awb,  P1_ReceiverEmail = @recEmail, " &
+                                  "Department = @dept, P1_ReceivedBy = @recBy, P1_EnteredBy = @enter,  P1_Remarks = @rem " &
+                                  "WHERE ID = @id"
+
+            Using command As New SqlCommand(query, Dbconnection)
+                command.Parameters.AddWithValue("@del", DelType)
+                command.Parameters.AddWithValue("@supplr", Supplier)
+                command.Parameters.AddWithValue("@categ", Category)
+                command.Parameters.AddWithValue("@orig", Origin)
+                command.Parameters.AddWithValue("@ponum", DocPO)
+                command.Parameters.AddWithValue("@inv", InvoiceNum)
+                command.Parameters.AddWithValue("@dr", DRnum)
+                command.Parameters.AddWithValue("@peza", PEZA)
+                command.Parameters.AddWithValue("@awb", AWBBL)
+                command.Parameters.AddWithValue("@recEmail", ReceiverEmail)
+                command.Parameters.AddWithValue("@dept", Department)
+                command.Parameters.AddWithValue("@recBy", ReceivedBy)
+                command.Parameters.AddWithValue("@enter", EnteredBy)
+                command.Parameters.AddWithValue("@rem", Remarks)
+                command.Parameters.AddWithValue("@id", Edit_ID)
+
+                ConOpen()
+                command.ExecuteNonQuery()
+            End Using
+
+            MsgBox("Update complete.", MsgBoxStyle.Information)
+
+            EditPhaseOneView_Form.btnReload.PerformClick()
+
+            EditPhaseOne_Form.btnCancel.PerformClick()
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+        End Try
+    End Sub
+
+    Sub EditPhaseOne_Check_Invoice()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+
+            MyData = "SELECT * From ReceivingSystem_MasterList_tb WHERE P1_InvoiceNum = '" & EditPhaseOne_Form.txtInvoiceNum.Text & "'"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+            adap.Fill(Data)
+
+            If Data.Rows.Count > 0 Then
+
+                Dim result As DialogResult
+                result = MessageBox.Show("Invoice entry already exists." & vbNewLine &
+                                         "Invoive: " & EditPhaseOne_Form.txtInvoiceNum.Text & vbNewLine & vbNewLine &
+                                         "Is this intended for multiple DR?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+
+                If result = DialogResult.Yes Then
+
+                    'Edit data
+
+                Else
+
+                    EditPhaseOne_Form.btnCancel.PerformClick()
+
+                End If
+
+            Else
+                'Edit data
+
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub EditPhaseOne_Check_DR()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+
+            MyData = "SELECT * From ReceivingSystem_MasterList_tb WHERE P1_DRnum = '" & EditPhaseOne_Form.txtDRnumber.Text & "'"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+            adap.Fill(Data)
+
+            If Data.Rows.Count > 0 Then
+
+                MsgBox("DR entry already exists.", MsgBoxStyle.Critical)
+
+                EditPhaseOne_Form.btnCancel.PerformClick()
+
+            Else
+                'Edit data
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub EditPhaseOne_Check_AWB()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+
+            MyData = "SELECT * From ReceivingSystem_MasterList_tb WHERE P1_AWBBL = '" & EditPhaseOne_Form.txtAWB.Text & "'"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+            adap.Fill(Data)
+
+            If Data.Rows.Count > 0 Then
+
+                MsgBox("AWB/BL entry already exists.", MsgBoxStyle.Critical)
+
+                EditPhaseOne_Form.btnCancel.PerformClick()
+
+            Else
+                'Edit data
+
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
 End Module

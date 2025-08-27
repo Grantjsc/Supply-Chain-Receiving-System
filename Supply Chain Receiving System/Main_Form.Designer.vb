@@ -44,6 +44,8 @@ Partial Class Main_Form
         Me.Guna2ContextMenuStrip1 = New Guna.UI2.WinForms.Guna2ContextMenuStrip()
         Me.AddUserToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.AddSupplierToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.EditDataToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.DeliveryDataToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Panel1.SuspendLayout()
         Me.Guna2CustomGradientPanel2.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -360,7 +362,7 @@ Partial Class Main_Form
         '
         'Guna2ContextMenuStrip1
         '
-        Me.Guna2ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddUserToolStripMenuItem, Me.AddSupplierToolStripMenuItem})
+        Me.Guna2ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddUserToolStripMenuItem, Me.AddSupplierToolStripMenuItem, Me.EditDataToolStripMenuItem})
         Me.Guna2ContextMenuStrip1.Name = "Guna2ContextMenuStrip1"
         Me.Guna2ContextMenuStrip1.RenderStyle.ArrowColor = System.Drawing.Color.FromArgb(CType(CType(151, Byte), Integer), CType(CType(143, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.Guna2ContextMenuStrip1.RenderStyle.BorderColor = System.Drawing.Color.Gainsboro
@@ -371,7 +373,7 @@ Partial Class Main_Form
         Me.Guna2ContextMenuStrip1.RenderStyle.SelectionForeColor = System.Drawing.Color.White
         Me.Guna2ContextMenuStrip1.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro
         Me.Guna2ContextMenuStrip1.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.Guna2ContextMenuStrip1.Size = New System.Drawing.Size(181, 70)
+        Me.Guna2ContextMenuStrip1.Size = New System.Drawing.Size(181, 92)
         Me.Guna2ContextMenuStrip1.Text = "Add Supplier"
         '
         'AddUserToolStripMenuItem
@@ -386,6 +388,21 @@ Partial Class Main_Form
         Me.AddSupplierToolStripMenuItem.Name = "AddSupplierToolStripMenuItem"
         Me.AddSupplierToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
         Me.AddSupplierToolStripMenuItem.Text = "Add Supplier"
+        Me.AddSupplierToolStripMenuItem.Visible = False
+        '
+        'EditDataToolStripMenuItem
+        '
+        Me.EditDataToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.DeliveryDataToolStripMenuItem})
+        Me.EditDataToolStripMenuItem.Name = "EditDataToolStripMenuItem"
+        Me.EditDataToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.EditDataToolStripMenuItem.Text = "Edit Data"
+        Me.EditDataToolStripMenuItem.Visible = False
+        '
+        'DeliveryDataToolStripMenuItem
+        '
+        Me.DeliveryDataToolStripMenuItem.Name = "DeliveryDataToolStripMenuItem"
+        Me.DeliveryDataToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.DeliveryDataToolStripMenuItem.Text = "Delivery Data Entry"
         '
         'Main_Form
         '
@@ -434,4 +451,6 @@ Partial Class Main_Form
     Friend WithEvents Guna2ContextMenuStrip1 As Guna.UI2.WinForms.Guna2ContextMenuStrip
     Friend WithEvents AddUserToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents AddSupplierToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents EditDataToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents DeliveryDataToolStripMenuItem As ToolStripMenuItem
 End Class

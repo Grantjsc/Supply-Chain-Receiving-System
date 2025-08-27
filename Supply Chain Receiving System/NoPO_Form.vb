@@ -1,4 +1,6 @@
-﻿Public Class NoPO_Form
+﻿Imports System.Threading
+
+Public Class NoPO_Form
     Private Sub NoPO_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
         Show_NoPO()
         'Highlight_MyOrder()
@@ -14,5 +16,25 @@
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
         Show_NoPO()
+    End Sub
+
+    Public ExportLocation As String
+    Private Sub btmExport_Click(sender As Object, e As EventArgs) Handles btmExport.Click
+
+        Dim year As String = Date.Now.ToString("MMM dd yyyy HH-mm")
+
+        FolderBrowserDialog1.Description = "Select download location"
+        If FolderBrowserDialog1.ShowDialog() = DialogResult.OK Then
+            ExportLocation = FolderBrowserDialog1.SelectedPath.ToString
+
+            ExportLocation &= "\" & year & " No PO.xlsx"
+
+            Thread.Sleep(500)
+
+            ExportNoPO(DataGridView1, ExportLocation)
+            MessageBox.Show("Export complete! File saved at: " & ExportLocation)
+        Else
+            MessageBox.Show("Export canceled. No folder selected.")
+        End If
     End Sub
 End Class
