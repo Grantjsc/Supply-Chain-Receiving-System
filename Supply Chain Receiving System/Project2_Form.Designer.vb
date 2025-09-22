@@ -22,10 +22,12 @@ Partial Class Project2_Form
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Project2_Form))
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.btnExport = New Guna.UI2.WinForms.Guna2Button()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.btnAll = New Guna.UI2.WinForms.Guna2Button()
         Me.btnSP = New Guna.UI2.WinForms.Guna2Button()
@@ -43,6 +45,7 @@ Partial Class Project2_Form
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
         Me.Guna2GroupBox1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -56,6 +59,7 @@ Partial Class Project2_Form
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Orange
         Me.Guna2GroupBox1.BorderRadius = 10
         Me.Guna2GroupBox1.BorderThickness = 0
+        Me.Guna2GroupBox1.Controls.Add(Me.btnExport)
         Me.Guna2GroupBox1.Controls.Add(Me.Panel1)
         Me.Guna2GroupBox1.Controls.Add(Me.cboSupplier)
         Me.Guna2GroupBox1.Controls.Add(Me.Label3)
@@ -80,6 +84,31 @@ Partial Class Project2_Form
         Me.Guna2GroupBox1.TabIndex = 11
         Me.Guna2GroupBox1.Text = "ITEM FOR PICK-UP"
         Me.Guna2GroupBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        '
+        'btnExport
+        '
+        Me.btnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnExport.BackColor = System.Drawing.Color.Transparent
+        Me.btnExport.BorderRadius = 5
+        Me.btnExport.BorderThickness = 2
+        Me.btnExport.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnExport.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnExport.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnExport.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnExport.FillColor = System.Drawing.SystemColors.Control
+        Me.btnExport.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnExport.ForeColor = System.Drawing.Color.Black
+        Me.btnExport.HoverState.ForeColor = System.Drawing.Color.Green
+        Me.btnExport.HoverState.Image = CType(resources.GetObject("resource.Image"), System.Drawing.Image)
+        Me.btnExport.Image = CType(resources.GetObject("btnExport.Image"), System.Drawing.Image)
+        Me.btnExport.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnExport.ImageSize = New System.Drawing.Size(25, 25)
+        Me.btnExport.Location = New System.Drawing.Point(933, 106)
+        Me.btnExport.Name = "btnExport"
+        Me.btnExport.Size = New System.Drawing.Size(141, 33)
+        Me.btnExport.TabIndex = 228
+        Me.btnExport.Text = "Export"
+        Me.btnExport.TextOffset = New System.Drawing.Point(5, 0)
         '
         'Panel1
         '
@@ -256,7 +285,7 @@ Partial Class Project2_Form
         Me.btnViewRcvdDocs.FillColor = System.Drawing.Color.Orange
         Me.btnViewRcvdDocs.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnViewRcvdDocs.ForeColor = System.Drawing.Color.White
-        Me.btnViewRcvdDocs.Location = New System.Drawing.Point(858, 109)
+        Me.btnViewRcvdDocs.Location = New System.Drawing.Point(855, 12)
         Me.btnViewRcvdDocs.Name = "btnViewRcvdDocs"
         Me.btnViewRcvdDocs.Size = New System.Drawing.Size(216, 30)
         Me.btnViewRcvdDocs.TabIndex = 2
@@ -307,6 +336,7 @@ Partial Class Project2_Form
         Me.btnReceive.Size = New System.Drawing.Size(131, 45)
         Me.btnReceive.TabIndex = 3
         Me.btnReceive.Text = "Received"
+        Me.btnReceive.Visible = False
         '
         'CheckBox_RecAll
         '
@@ -328,6 +358,7 @@ Partial Class Project2_Form
         Me.CheckBox_RecAll.UncheckedState.BorderThickness = 0
         Me.CheckBox_RecAll.UncheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(137, Byte), Integer), CType(CType(149, Byte), Integer))
         Me.CheckBox_RecAll.UseVisualStyleBackColor = False
+        Me.CheckBox_RecAll.Visible = False
         '
         'Label6
         '
@@ -439,4 +470,6 @@ Partial Class Project2_Form
     Friend WithEvents btnSP As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnWH As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnAll As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents btnExport As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents FolderBrowserDialog1 As FolderBrowserDialog
 End Class

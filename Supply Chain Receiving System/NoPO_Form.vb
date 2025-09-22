@@ -17,7 +17,12 @@ Public Class NoPO_Form
     End Sub
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Show_NoPO()
+
+        Loading_Form.Close()
     End Sub
 
     Public ExportLocation As String
@@ -41,14 +46,29 @@ Public Class NoPO_Form
     End Sub
 
     Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         NoPo_WH_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnSP_Click(sender As Object, e As EventArgs) Handles btnSP.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         NoPO_SP_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnAll_Click(sender As Object, e As EventArgs) Handles btnAll.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         NoPO_LoadAll_clicked()
+
+        Loading_Form.Close()
     End Sub
 End Class

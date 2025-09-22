@@ -33,18 +33,35 @@ Public Class PhaseThreeViewing_Form
     End Sub
 
     Private Sub btnDocOne_Click(sender As Object, e As EventArgs) Handles btnDocOne.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         PhaseThree_DocOne_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnDocTwo_Click(sender As Object, e As EventArgs) Handles btnDocTwo.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         PhaseThree_DocTwo_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnDocThree_Click(sender As Object, e As EventArgs) Handles btnDocThree.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         PhaseThree_DocThree_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
 
         Select Case User_Section
             Case "Warehouse"
@@ -66,6 +83,9 @@ Public Class PhaseThreeViewing_Form
             Case 3
                 PhaseThree_DocTwo_clicked()
         End Select
+
+        Loading_Form.Close()
+
     End Sub
 
     Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
@@ -234,6 +254,9 @@ Public Class PhaseThreeViewing_Form
         If e.KeyCode = Keys.Enter Then
             If Not String.IsNullOrEmpty(cboSupplier.Text) Then
 
+                Loading_Form.Show()
+                Loading_Form.Refresh()
+
                 Select Case SAP_DocumentNum_ID
                     Case 1
 
@@ -284,6 +307,7 @@ Public Class PhaseThreeViewing_Form
                         'Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_Supplier", "P3_BuyersEmail_3")
                 End Select
 
+                Loading_Form.Close()
             End If
         End If
     End Sub
@@ -316,6 +340,9 @@ Public Class PhaseThreeViewing_Form
     End Sub
 
     Private Sub btnWarehouse_Click(sender As Object, e As EventArgs) Handles btnWarehouse.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         PhaseThree_Section_Ind = 1 ' Warehouse
         Select Case SAP_DocumentNum_ID
             Case 1
@@ -325,9 +352,14 @@ Public Class PhaseThreeViewing_Form
             Case 3
                 PhaseThree_DocTwo_clicked()
         End Select
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnSpareParts_Click(sender As Object, e As EventArgs) Handles btnSpareParts.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         PhaseThree_Section_Ind = 2 'Spare Parts
         Select Case SAP_DocumentNum_ID
             Case 1
@@ -337,9 +369,14 @@ Public Class PhaseThreeViewing_Form
             Case 3
                 PhaseThree_DocTwo_clicked()
         End Select
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnLoadAll_Click(sender As Object, e As EventArgs) Handles btnLoadAll.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         PhaseThree_Section_Ind = 3 'WH and SP
         Select Case SAP_DocumentNum_ID
             Case 1
@@ -349,5 +386,7 @@ Public Class PhaseThreeViewing_Form
             Case 3
                 PhaseThree_DocTwo_clicked()
         End Select
+
+        Loading_Form.Close()
     End Sub
 End Class

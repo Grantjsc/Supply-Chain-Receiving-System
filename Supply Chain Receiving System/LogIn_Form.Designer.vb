@@ -222,9 +222,9 @@ Partial Class LogIn_Form
         Me.Label2.Location = New System.Drawing.Point(9, 837)
         Me.Label2.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(163, 12)
+        Me.Label2.Size = New System.Drawing.Size(168, 12)
         Me.Label2.TabIndex = 123
-        Me.Label2.Text = "© LF Philipines - TSG 2025 (G.Catapang)"
+        Me.Label2.Text = "© LF Philippines - TSG 2025 (G.Catapang)"
         '
         'Label4
         '

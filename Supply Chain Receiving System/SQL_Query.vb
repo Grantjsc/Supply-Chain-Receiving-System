@@ -131,7 +131,7 @@ Module Query_Module
                         Main_Form.btnBuyesRes.Visible = False
                         Main_Form.btnSummary.Visible = True
                         Main_Form.btnDownload.Visible = True
-                        Main_Form.btnFinance.Visible = False
+                        Main_Form.btnFinance.Visible = True
                         Main_Form.btnLogistics.Visible = False
                         Main_Form.btnNoPO.Visible = True
 

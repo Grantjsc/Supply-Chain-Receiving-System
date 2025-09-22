@@ -36,6 +36,9 @@ Public Class Project2ReceivedDocs_Form
         If dtpEndDate.Value < dtpStartDate.Value Then
             MsgBox("End date must not be earlier than start date!", MessageBoxIcon.Error)
         Else
+            Loading_Form.Show()
+            Loading_Form.Refresh()
+
             Select Case Project2_Trig
                 Case 1 ' 1 = Finance
                     Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
@@ -43,6 +46,8 @@ Public Class Project2ReceivedDocs_Form
                 Case 2 ' 2 = Logistics
                     Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
             End Select
+
+            Loading_Form.Close()
         End If
     End Sub
 
@@ -119,18 +124,36 @@ Public Class Project2ReceivedDocs_Form
     End Sub
 
     Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Project2_RecDocs_WH_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnSP_Click(sender As Object, e As EventArgs) Handles btnSP.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Project2_RecDocs_SP_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnAll_Click(sender As Object, e As EventArgs) Handles btnAll.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Project2_RecDocs_LoadAll_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Select Case Project2_Trig
             Case 1 ' 1 = Finance
                 Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
@@ -138,5 +161,7 @@ Public Class Project2ReceivedDocs_Form
             Case 2 ' 2 = Logistics
                 Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
         End Select
+
+        Loading_Form.Close()
     End Sub
 End Class

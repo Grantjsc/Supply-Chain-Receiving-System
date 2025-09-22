@@ -1378,6 +1378,109 @@ Module Funtion_Module
 
     End Sub
 
+    Public selectedCols_ForReceiveDocs As String()
+
+    Public Sub Export_ForReceiveDocs(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("For Receiving Documents")
+
+            ' --- Step 1: Define the columns you want to export ---
+            Select Case Project2_Trig
+                Case 1 ' Finance
+                    selectedCols_ForReceiveDocs = {
+                      "P1_DateTime",
+                      "P1_DelType",
+                      "P1_Supplier",
+                      "P1_Category",
+                      "P1_Origin",
+                      "P1_DocPO",
+                      "P1_InvoiceNum",
+                      "P1_DRnum",
+                      "P1_PEZA",
+                      "P1_AWBBL",
+                      "P1_ReceiverEmail",
+                      "P1_Remarks",
+                      "Pro2_Finance_Remarks"
+                  }
+
+                Case 2 ' Logistics
+                    selectedCols_ForReceiveDocs = {
+                      "P1_DateTime",
+                      "P1_DelType",
+                      "P1_Supplier",
+                      "P1_Category",
+                      "P1_Origin",
+                      "P1_DocPO",
+                      "P1_InvoiceNum",
+                      "P1_DRnum",
+                      "P1_PEZA",
+                      "P1_AWBBL",
+                      "P1_ReceiverEmail",
+                      "P1_Remarks",
+                      "Pro2_Logistics_Remarks"
+                  }
+            End Select
+
+            ' --- Step 2: Write column headers ---
+            Dim colIndex As Integer = 1
+            For Each colName In selectedCols_ForReceiveDocs
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(1, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(1, colIndex).Style.Font.Bold = True
+                    ws.Cells(1, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(1, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            ' --- Step 3: Write data rows ---
+            Dim rowIndex As Integer = 2
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In selectedCols_ForReceiveDocs
+                        If dgv.Columns.Contains(colName) Then
+                            Dim cellValue = row.Cells(colName).Value
+
+                            ' Check if this is a date column
+                            If colName.ToLower().Contains("datetime") AndAlso cellValue IsNot Nothing AndAlso Not IsDBNull(cellValue) Then
+                                Dim dt As DateTime
+                                If TypeOf cellValue Is DateTime Then
+                                    dt = CType(cellValue, DateTime)
+                                ElseIf IsNumeric(cellValue) Then
+                                    ' Convert from Excel serial if numeric
+                                    dt = DateTime.FromOADate(Convert.ToDouble(cellValue))
+                                Else
+                                    ' Try parse string
+                                    DateTime.TryParse(cellValue.ToString(), dt)
+                                End If
+
+                                ws.Cells(rowIndex, colIndex).Value = dt
+                                ws.Cells(rowIndex, colIndex).Style.Numberformat.Format = "MM/dd/yyyy hh:mm AM/PM"
+                            Else
+                                ' Non-date values
+                                ws.Cells(rowIndex, colIndex).Value = cellValue
+                            End If
+
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ' --- Step 4: Auto-fit columns ---
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            ' --- Step 5: Save file ---
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
+    End Sub
+
     '=============================< Project2ReceivedDocs_Form Code >=========================
 
     Public Project2_RecDocsCateg_ID As Integer ' 1 = Warehouse | 2 = Spare Parts | 3 = All

@@ -16,15 +16,30 @@ Public Class PhaseFourViewing_Form
     End Sub
 
     Private Sub btnDocOne_Click(sender As Object, e As EventArgs) Handles btnDocOne.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         DocOne_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnDocTwo_Click(sender As Object, e As EventArgs) Handles btnDocTwo.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         DocTwo_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnDocThree_Click(sender As Object, e As EventArgs) Handles btnDocThree.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         DocThree_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub DataGridView1_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
@@ -92,6 +107,10 @@ Public Class PhaseFourViewing_Form
     Private Sub cboSupplier_KeyUp(sender As Object, e As KeyEventArgs) Handles cboSupplier.KeyUp
         If e.KeyCode = Keys.Enter Then
             If Not String.IsNullOrEmpty(cboSupplier.Text) Then
+
+                Loading_Form.Show()
+                Loading_Form.Refresh()
+
                 Select Case DocumentNum_ID
                     Case 1
                         DocOne_clicked()
@@ -100,6 +119,8 @@ Public Class PhaseFourViewing_Form
                     Case 3
                         DocThree_clicked()
                 End Select
+
+                Loading_Form.Close()
             End If
         End If
     End Sub

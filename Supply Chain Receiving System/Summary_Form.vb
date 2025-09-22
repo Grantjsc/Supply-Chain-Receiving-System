@@ -16,24 +16,44 @@ Public Class Summary_Form
     End Sub
 
     Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         btnWH_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnSP_Click(sender As Object, e As EventArgs) Handles btnSP.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         btnSP_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnLoadAll_Click(sender As Object, e As EventArgs) Handles btnLoadAll.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         btnLA_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Select Case RA_Summary_byCateg
             Case 1
                 Show_Summary_byCategory("Warehouse")
             Case 2
                 Show_Summary_byCategory("Spare Parts")
         End Select
+
+        Loading_Form.Close()
     End Sub
 
     'Private Sub cboSupplier_MouseClick(sender As Object, e As MouseEventArgs)
@@ -45,6 +65,9 @@ Public Class Summary_Form
         If dtpEndDate.Value < dtpStartDate.Value Then
             MsgBox("End date must not be earlier than start date!", MessageBoxIcon.Error)
         Else
+
+            Loading_Form.Show()
+            Loading_Form.Refresh()
 
             ' Filter by Date
             If String.IsNullOrWhiteSpace(txtSearch.Text) AndAlso String.IsNullOrWhiteSpace(txtRecEmail.Text) AndAlso String.IsNullOrWhiteSpace(cboSupplier.Text) Then
@@ -140,6 +163,8 @@ Public Class Summary_Form
                 End Select
             End If
         End If
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub cboSearch_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboSearch.SelectedValueChanged

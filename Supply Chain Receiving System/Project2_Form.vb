@@ -1,4 +1,6 @@
-﻿Public Class Project2_Form
+﻿Imports System.Threading
+
+Public Class Project2_Form
     Private Sub Pro2Finance_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
 
         'Select Case Project2_Trig
@@ -12,7 +14,16 @@
 
         Project2_WH_clicked()
 
-        MsgBox("Please click the Reload button to view the complete list of to be received documents.", MsgBoxStyle.Information)
+        MsgBox("Please click the Reload All button to view the complete list of to be received documents.", MsgBoxStyle.Information)
+
+        Select Case AccLevel
+
+            Case "Project2"
+
+                btnReceive.Visible = True
+                CheckBox_RecAll.Visible = True
+
+        End Select
 
     End Sub
 
@@ -50,7 +61,12 @@
     End Sub
 
     Private Sub btnViewRcvdDocs_Click(sender As Object, e As EventArgs) Handles btnViewRcvdDocs.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Load_Project2ReceivedDocsForm()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
@@ -115,34 +131,59 @@
     Private Sub cboSupplier_KeyUp(sender As Object, e As KeyEventArgs) Handles cboSupplier.KeyUp
         If e.KeyCode = Keys.Enter Then
             If Not String.IsNullOrEmpty(cboSupplier.Text) Then
+
+                Loading_Form.Show()
+                Loading_Form.Refresh()
+
                 Select Case Project2_Trig
                     Case 1
                         Show_Project2_DeptSearch("Pro2_Finance_Indicator", "P1_Supplier", "Pro2_Finance_Remarks")
                     Case 2
                         Show_Project2_DeptSearch("Pro2_Logistics_Indicator", "P1_Supplier", "Pro2_Logistics_Remarks")
                 End Select
+
+                Loading_Form.Close()
             End If
         End If
     End Sub
 
     Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Project2_WH_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnSP_Click(sender As Object, e As EventArgs) Handles btnSP.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Project2_SP_clicked()
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Select Case Project2_Trig
             Case 1
                 Show_Project2_All("Pro2_Finance_Indicator", "Pro2_Finance_Remarks")
             Case 2
                 Show_Project2_All("Pro2_Logistics_Indicator", "Pro2_Logistics_Remarks")
         End Select
+
+        Loading_Form.Close()
     End Sub
 
     Private Sub btnAll_Click(sender As Object, e As EventArgs) Handles btnAll.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Project2_LoadAll_clicked()
 
         Select Case Project2_Trig
@@ -151,6 +192,33 @@
             Case 2
                 Show_Project2_All("Pro2_Logistics_Indicator", "Pro2_Logistics_Remarks")
         End Select
+
+        Loading_Form.Close()
+    End Sub
+
+    Public ExportLocation As String
+
+    Private Sub btnExport_Click(sender As Object, e As EventArgs) Handles btnExport.Click
+        Dim year As String = Date.Now.ToString("MMM dd yyyy HH-mm")
+
+        FolderBrowserDialog1.Description = "Select download location"
+        If FolderBrowserDialog1.ShowDialog() = DialogResult.OK Then
+            ExportLocation = FolderBrowserDialog1.SelectedPath.ToString
+
+            Select Case Project2_Trig
+                Case 1 ' Finance
+                    ExportLocation &= "\" & year & " Finance For Receiving Docs.xlsx"
+                Case 2 ' Logistics
+                    ExportLocation &= "\" & year & " Logistic For Receiving Docs.xlsx"
+            End Select
+
+            Thread.Sleep(500)
+
+            Export_ForReceiveDocs(DataGridView1, ExportLocation)
+            MessageBox.Show("Export complete! File saved at: " & ExportLocation)
+        Else
+            MessageBox.Show("Export canceled. No folder selected.")
+        End If
     End Sub
 
     'Private Sub cboSupplier_TextChanged(sender As Object, e As EventArgs) Handles cboSupplier.TextChanged
