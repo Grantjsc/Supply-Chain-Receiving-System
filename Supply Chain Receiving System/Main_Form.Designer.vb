@@ -72,9 +72,9 @@ Partial Class Main_Form
         Me.lblfooter2.Location = New System.Drawing.Point(7, 20)
         Me.lblfooter2.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblfooter2.Name = "lblfooter2"
-        Me.lblfooter2.Size = New System.Drawing.Size(163, 12)
+        Me.lblfooter2.Size = New System.Drawing.Size(168, 12)
         Me.lblfooter2.TabIndex = 119
-        Me.lblfooter2.Text = "© LF Philipines - TSG 2025 (G.Catapang)"
+        Me.lblfooter2.Text = "© LF Philippines - TSG 2025 (G.Catapang)"
         '
         'lblfooter1
         '
@@ -373,20 +373,20 @@ Partial Class Main_Form
         Me.Guna2ContextMenuStrip1.RenderStyle.SelectionForeColor = System.Drawing.Color.White
         Me.Guna2ContextMenuStrip1.RenderStyle.SeparatorColor = System.Drawing.Color.Gainsboro
         Me.Guna2ContextMenuStrip1.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault
-        Me.Guna2ContextMenuStrip1.Size = New System.Drawing.Size(181, 92)
+        Me.Guna2ContextMenuStrip1.Size = New System.Drawing.Size(143, 70)
         Me.Guna2ContextMenuStrip1.Text = "Add Supplier"
         '
         'AddUserToolStripMenuItem
         '
         Me.AddUserToolStripMenuItem.Name = "AddUserToolStripMenuItem"
-        Me.AddUserToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.AddUserToolStripMenuItem.Size = New System.Drawing.Size(142, 22)
         Me.AddUserToolStripMenuItem.Text = "Add User"
         Me.AddUserToolStripMenuItem.Visible = False
         '
         'AddSupplierToolStripMenuItem
         '
         Me.AddSupplierToolStripMenuItem.Name = "AddSupplierToolStripMenuItem"
-        Me.AddSupplierToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.AddSupplierToolStripMenuItem.Size = New System.Drawing.Size(142, 22)
         Me.AddSupplierToolStripMenuItem.Text = "Add Supplier"
         Me.AddSupplierToolStripMenuItem.Visible = False
         '
@@ -394,14 +394,14 @@ Partial Class Main_Form
         '
         Me.EditDataToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.DeliveryDataToolStripMenuItem})
         Me.EditDataToolStripMenuItem.Name = "EditDataToolStripMenuItem"
-        Me.EditDataToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.EditDataToolStripMenuItem.Size = New System.Drawing.Size(142, 22)
         Me.EditDataToolStripMenuItem.Text = "Edit Data"
         Me.EditDataToolStripMenuItem.Visible = False
         '
         'DeliveryDataToolStripMenuItem
         '
         Me.DeliveryDataToolStripMenuItem.Name = "DeliveryDataToolStripMenuItem"
-        Me.DeliveryDataToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.DeliveryDataToolStripMenuItem.Size = New System.Drawing.Size(173, 22)
         Me.DeliveryDataToolStripMenuItem.Text = "Delivery Data Entry"
         '
         'Main_Form

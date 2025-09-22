@@ -18,6 +18,9 @@
         Control.CheckForIllegalCrossThreadCalls = False
 
         btnOkay.Enabled = False
+
+        txtPOnum.Text = ForPhase3_PO
+        txtSupplierName.Text = ForPhase3_Supplier
     End Sub
 
     Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
@@ -33,13 +36,13 @@
             Select Case SendToBuyer_ID
 
                 Case 1
-                    PhaseThree_EnterSAPdata("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_DateTime_1", "P3_HoldCode_1", "P3_BuyersEmail_1", "P3_HC_Remarks_1", "P3_Status_1", "P3_SAP_Total_Hrs_1", "P4_ReceivedDate_1")
+                    PhaseThree_EnterSAPdata("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_DateTime_1", "P3_HoldCode_1", "P3_BuyersEmail_1", "P3_HC_Remarks_1", "P3_Status_1", "P3_SAP_Total_Hrs_1", "P3_CompletedBy_1", "P4_ReceivedDate_1")
 
                 Case 2
-                    PhaseThree_EnterSAPdata("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_DateTime_2", "P3_HoldCode_2", "P3_BuyersEmail_2", "P3_HC_Remarks_2", "P3_Status_2", "P3_SAP_Total_Hrs_2", "P4_ReceivedDate_2")
+                    PhaseThree_EnterSAPdata("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_DateTime_2", "P3_HoldCode_2", "P3_BuyersEmail_2", "P3_HC_Remarks_2", "P3_Status_2", "P3_SAP_Total_Hrs_2", "P3_CompletedBy_2", "P4_ReceivedDate_2")
 
                 Case 3
-                    PhaseThree_EnterSAPdata("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_DateTime_3", "P3_HoldCode_3", "P3_BuyersEmail_3", "P3_HC_Remarks_3", "P3_Status_3", "P3_SAP_Total_Hrs_3", "P4_ReceivedDate_3")
+                    PhaseThree_EnterSAPdata("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_DateTime_3", "P3_HoldCode_3", "P3_BuyersEmail_3", "P3_HC_Remarks_3", "P3_Status_3", "P3_SAP_Total_Hrs_3", "P3_CompletedBy_3", "P4_ReceivedDate_3")
             End Select
 
         End If

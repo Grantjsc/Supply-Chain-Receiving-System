@@ -2,6 +2,7 @@
     Private Sub PhaseTwoReceiving_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtPickupBy.Text = User
         Order_ID()
+        Get_PhaseTwo_EndorseBy_Suggestion()
     End Sub
 
     Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
@@ -15,5 +16,9 @@
             Order_Received()
             Highlight_MyOrder()
         End If
+    End Sub
+
+    Private Sub txtEndorseBy_Enter(sender As Object, e As EventArgs) Handles txtEndorseBy.Enter
+        Get_PhaseTwo_EndorseBy_Suggestion()
     End Sub
 End Class

@@ -11,6 +11,8 @@ Public Class PhaseFourViewing_Form
 
         DocOne_clicked()
 
+        Get_Supplier_Suggestion_Buyer()
+
     End Sub
 
     Private Sub btnDocOne_Click(sender As Object, e As EventArgs) Handles btnDocOne.Click
@@ -80,6 +82,25 @@ Public Class PhaseFourViewing_Form
             MessageBox.Show("Export complete! File saved at: " & ExportLocation)
         Else
             MessageBox.Show("Export canceled. No folder selected.")
+        End If
+    End Sub
+
+    Private Sub cboSupplier_Enter(sender As Object, e As EventArgs) Handles cboSupplier.Enter
+        Get_Supplier_Suggestion_Buyer()
+    End Sub
+
+    Private Sub cboSupplier_KeyUp(sender As Object, e As KeyEventArgs) Handles cboSupplier.KeyUp
+        If e.KeyCode = Keys.Enter Then
+            If Not String.IsNullOrEmpty(cboSupplier.Text) Then
+                Select Case DocumentNum_ID
+                    Case 1
+                        DocOne_clicked()
+                    Case 2
+                        DocTwo_clicked()
+                    Case 3
+                        DocThree_clicked()
+                End Select
+            End If
         End If
     End Sub
 End Class

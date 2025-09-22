@@ -29,7 +29,7 @@
     <PublisherName>Littelfuse Philippines %28TSG%29 - GCatapang</PublisherName>
     <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
     <WebPage>installer.htm</WebPage>
-    <ApplicationRevision>25</ApplicationRevision>
+    <ApplicationRevision>32</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -281,10 +281,18 @@
     <Compile Include="Project2Receiving_Form.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Project2RecRemarks_Form.Designer.vb">
+      <DependentUpon>Project2RecRemarks_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Project2RecRemarks_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Project2_Form.Designer.vb">
       <DependentUpon>Project2_Form.vb</DependentUpon>
     </Compile>
-    <Compile Include="Project2_Form.vb" />
+    <Compile Include="Project2_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="SQL_Query.vb" />
     <Compile Include="Summary_Form.Designer.vb">
       <DependentUpon>Summary_Form.vb</DependentUpon>
@@ -357,6 +365,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Project2Receiving_Form.resx">
       <DependentUpon>Project2Receiving_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Project2RecRemarks_Form.resx">
+      <DependentUpon>Project2RecRemarks_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Project2_Form.resx">
       <DependentUpon>Project2_Form.vb</DependentUpon>

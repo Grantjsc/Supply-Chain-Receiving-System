@@ -421,7 +421,16 @@ Module Funtion_Module
 
         SAP_DocumentNum_ID = 1
 
-        Show_dataFor_SAP("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P3_BuyersEmail_1")
+        Select Case PhaseThree_Section_Ind
+            Case 1 ' Warehouse
+                Show_dataFor_SAP_byCategory("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P3_BuyersEmail_1")
+
+            Case 2 ' Spare Parts
+                Show_dataFor_SAP_byCategory("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P3_BuyersEmail_1")
+
+            Case 3 'Load All
+                Show_dataFor_SAP("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P3_BuyersEmail_1")
+        End Select
 
         PhaseThreeViewing_Form.btnDocOne.ForeColor = Color.White
         PhaseThreeViewing_Form.btnDocOne.FillColor = SystemColors.ActiveCaption
@@ -431,6 +440,8 @@ Module Funtion_Module
 
         PhaseThreeViewing_Form.btnDocThree.ForeColor = Color.Black
         PhaseThreeViewing_Form.btnDocThree.FillColor = Color.Transparent
+
+        Count_ForResponse_PhaseThreeViewing("P4_ReceivedDate_1", "P4_DateTime_1", "P3_Status_1")
 
     End Sub
 
@@ -443,7 +454,18 @@ Module Funtion_Module
 
         SAP_DocumentNum_ID = 2
 
-        Show_dataFor_SAP("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P3_BuyersEmail_2")
+        Select Case PhaseThree_Section_Ind
+            Case 1 ' Warehouse
+                Show_dataFor_SAP_byCategory("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P3_BuyersEmail_2")
+
+            Case 2 ' Spare Parts
+                Show_dataFor_SAP_byCategory("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P3_BuyersEmail_2")
+
+            Case 3 'Load All
+                Show_dataFor_SAP("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P3_BuyersEmail_2")
+        End Select
+
+        'Show_dataFor_SAP("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P3_BuyersEmail_2")
 
         PhaseThreeViewing_Form.btnDocOne.ForeColor = Color.Black
         PhaseThreeViewing_Form.btnDocOne.FillColor = Color.Transparent
@@ -453,6 +475,8 @@ Module Funtion_Module
 
         PhaseThreeViewing_Form.btnDocThree.ForeColor = Color.Black
         PhaseThreeViewing_Form.btnDocThree.FillColor = Color.Transparent
+
+        Count_ForResponse_PhaseThreeViewing("P4_ReceivedDate_2", "P4_DateTime_2", "P3_Status_2")
 
     End Sub
 
@@ -465,7 +489,18 @@ Module Funtion_Module
 
         SAP_DocumentNum_ID = 3
 
-        Show_dataFor_SAP("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P3_BuyersEmail_3")
+        Select Case PhaseThree_Section_Ind
+            Case 1 ' Warehouse
+                Show_dataFor_SAP_byCategory("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P3_BuyersEmail_3")
+
+            Case 2 ' Spare Parts
+                Show_dataFor_SAP_byCategory("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P3_BuyersEmail_3")
+
+            Case 3 'Load All
+                Show_dataFor_SAP("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P3_BuyersEmail_3")
+        End Select
+
+        'Show_dataFor_SAP("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P3_BuyersEmail_3")
 
         PhaseThreeViewing_Form.btnDocOne.ForeColor = Color.Black
         PhaseThreeViewing_Form.btnDocOne.FillColor = Color.Transparent
@@ -475,6 +510,8 @@ Module Funtion_Module
 
         PhaseThreeViewing_Form.btnDocThree.ForeColor = Color.White
         PhaseThreeViewing_Form.btnDocThree.FillColor = SystemColors.ActiveCaption
+
+        Count_ForResponse_PhaseThreeViewing("P4_ReceivedDate_3", "P4_DateTime_3", "P3_Status_3")
 
     End Sub
 
@@ -657,6 +694,8 @@ Module Funtion_Module
         PhaseFourViewing_Form.btnDocThree.ForeColor = Color.Black
         PhaseFourViewing_Form.btnDocThree.FillColor = Color.Transparent
 
+        Count_ForResponse_Buyer("P4_ReceivedDate_1", "P4_DateTime_1", "P3_Status_1")
+
     End Sub
 
     Sub DocTwo_clicked()
@@ -675,6 +714,8 @@ Module Funtion_Module
 
         PhaseFourViewing_Form.btnDocThree.ForeColor = Color.Black
         PhaseFourViewing_Form.btnDocThree.FillColor = Color.Transparent
+
+        Count_ForResponse_Buyer("P4_ReceivedDate_2", "P4_DateTime_2", "P3_Status_2")
 
     End Sub
 
@@ -695,6 +736,8 @@ Module Funtion_Module
 
         PhaseFourViewing_Form.btnDocThree.ForeColor = Color.White
         PhaseFourViewing_Form.btnDocThree.FillColor = SystemColors.ActiveCaption
+
+        Count_ForResponse_Buyer("P4_ReceivedDate_3", "P4_DateTime_3", "P3_Status_3")
 
     End Sub
 
@@ -1142,6 +1185,7 @@ Module Funtion_Module
                         "P3_HC_Remarks_1",
                         "P3_Status_1",
                         "P3_SAP_Total_Hrs_1",
+                        "P3_CompletedBy_1",
                         "P4_DateTime_1",
                         "P4_ReceivedDate_1",
                         "P4_POnum_1",
@@ -1156,6 +1200,7 @@ Module Funtion_Module
                         "P3_HC_Remarks_2",
                         "P3_Status_2",
                         "P3_SAP_Total_Hrs_2",
+                        "P3_CompletedBy_2",
                         "P4_DateTime_2",
                         "P4_ReceivedDate_2",
                         "P4_POnum_2",
@@ -1170,6 +1215,7 @@ Module Funtion_Module
                         "P3_HC_Remarks_3",
                         "P3_Status_3",
                         "P3_SAP_Total_Hrs_3",
+                        "P3_CompletedBy_3",
                         "P4_DateTime_3",
                         "P4_ReceivedDate_3",
                         "P4_POnum_3",
@@ -1178,9 +1224,13 @@ Module Funtion_Module
                         "Pro2_Finance_RecDate",
                         "Pro2_Finance_Total_Hrs",
                         "Pro2_Finance_Status",
+                        "Pro2_Finance_Receiver",
+                        "Pro2_Finance_Remarks",
                         "Pro2_Logistics_RecDate",
                         "Pro2_Logistics_Total_Hrs",
-                        "Pro2_Logistics_Status"
+                        "Pro2_Logistics_Status",
+                        "Pro2_Logistics_Receiver",
+                        "Pro2_Logistics_Remarks"
                     }
 
             ' --- Step 2: Write column headers ---
@@ -1240,7 +1290,185 @@ Module Funtion_Module
         End Using
     End Sub
 
+    '=============================< Project2_Form Code >=========================
+
+    Public Project2_Categ_ID As Integer ' 1 = Warehouse | 2 = Spare Parts | 3 = All
+
+    Sub Project2_WH_clicked()
+
+        Project2_Categ_ID = 1 ' Warehouse
+
+        Select Case Project2_Trig
+            Case 1
+                Show_Project2("Pro2_Finance_Indicator", "Pro2_Finance_Remarks")
+            Case 2
+                Show_Project2("Pro2_Logistics_Indicator", "Pro2_Logistics_Remarks")
+        End Select
+
+        Project2_Form.cboSearch.Text = Nothing
+        Project2_Form.txtSearch.Clear()
+        Project2_Form.Search_go = True
+        Project2_Form.cboSupplier.Clear()
+
+
+        Project2_Form.btnWH.ForeColor = Color.White
+        Project2_Form.btnWH.FillColor = SystemColors.ActiveCaption
+
+        Project2_Form.btnSP.ForeColor = Color.Black
+        Project2_Form.btnSP.FillColor = Color.Transparent
+
+        Project2_Form.btnAll.ForeColor = Color.Black
+        Project2_Form.btnAll.FillColor = Color.Transparent
+
+    End Sub
+
+    Sub Project2_SP_clicked()
+
+        Project2_Categ_ID = 2 ' Spare Parts
+
+        Select Case Project2_Trig
+            Case 1
+                Show_Project2("Pro2_Finance_Indicator", "Pro2_Finance_Remarks")
+            Case 2
+                Show_Project2("Pro2_Logistics_Indicator", "Pro2_Logistics_Remarks")
+        End Select
+
+        Project2_Form.cboSearch.Text = Nothing
+        Project2_Form.txtSearch.Clear()
+        Project2_Form.Search_go = True
+        Project2_Form.cboSupplier.Clear()
+
+
+        Project2_Form.btnWH.ForeColor = Color.Black
+        Project2_Form.btnWH.FillColor = Color.Transparent
+
+        Project2_Form.btnSP.ForeColor = Color.White
+        Project2_Form.btnSP.FillColor = SystemColors.ActiveCaption
+
+        Project2_Form.btnAll.ForeColor = Color.Black
+        Project2_Form.btnAll.FillColor = Color.Transparent
+
+    End Sub
+
+    Sub Project2_LoadAll_clicked()
+
+        Project2_Categ_ID = 3 ' All
+
+        Select Case Project2_Trig
+            Case 1
+                Show_Project2("Pro2_Finance_Indicator", "Pro2_Finance_Remarks")
+            Case 2
+                Show_Project2("Pro2_Logistics_Indicator", "Pro2_Logistics_Remarks")
+        End Select
+
+        Project2_Form.cboSearch.Text = Nothing
+        Project2_Form.txtSearch.Clear()
+        Project2_Form.Search_go = True
+        Project2_Form.cboSupplier.Clear()
+
+
+        Project2_Form.btnWH.ForeColor = Color.Black
+        Project2_Form.btnWH.FillColor = Color.Transparent
+
+        Project2_Form.btnSP.ForeColor = Color.Black
+        Project2_Form.btnSP.FillColor = Color.Transparent
+
+        Project2_Form.btnAll.ForeColor = Color.White
+        Project2_Form.btnAll.FillColor = SystemColors.ActiveCaption
+
+    End Sub
+
     '=============================< Project2ReceivedDocs_Form Code >=========================
+
+    Public Project2_RecDocsCateg_ID As Integer ' 1 = Warehouse | 2 = Spare Parts | 3 = All
+
+    Sub Project2_RecDocs_WH_clicked()
+
+        Project2_RecDocsCateg_ID = 1 ' Warehouse
+
+        Select Case Project2_Trig
+            Case 1 ' 1 = Finance
+                Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
+
+            Case 2 ' 2 = Logistics
+                Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
+        End Select
+
+        Project2ReceivedDocs_Form.cboSearch.Text = Nothing
+        Project2ReceivedDocs_Form.txtSearch.Clear()
+        Project2ReceivedDocs_Form.Search_go = True
+        'Project2ReceivedDocs_Form.cboSupplier.Clear()
+
+
+        Project2ReceivedDocs_Form.btnWH.ForeColor = Color.White
+        Project2ReceivedDocs_Form.btnWH.FillColor = SystemColors.ActiveCaption
+
+        Project2ReceivedDocs_Form.btnSP.ForeColor = Color.Black
+        Project2ReceivedDocs_Form.btnSP.FillColor = Color.Transparent
+
+        Project2ReceivedDocs_Form.btnAll.ForeColor = Color.Black
+        Project2ReceivedDocs_Form.btnAll.FillColor = Color.Transparent
+
+    End Sub
+
+    Sub Project2_RecDocs_SP_clicked()
+
+        Project2_RecDocsCateg_ID = 2 ' Spare Parts
+
+        Select Case Project2_Trig
+            Case 1 ' 1 = Finance
+                Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
+
+            Case 2 ' 2 = Logistics
+                Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
+        End Select
+
+        Project2ReceivedDocs_Form.cboSearch.Text = Nothing
+        Project2ReceivedDocs_Form.txtSearch.Clear()
+        Project2ReceivedDocs_Form.Search_go = True
+        'Project2ReceivedDocs_Form.cboSupplier.Clear()
+
+
+        Project2ReceivedDocs_Form.btnWH.ForeColor = Color.Black
+        Project2ReceivedDocs_Form.btnWH.FillColor = Color.Transparent
+
+        Project2ReceivedDocs_Form.btnSP.ForeColor = Color.White
+        Project2ReceivedDocs_Form.btnSP.FillColor = SystemColors.ActiveCaption
+
+        Project2ReceivedDocs_Form.btnAll.ForeColor = Color.Black
+        Project2ReceivedDocs_Form.btnAll.FillColor = Color.Transparent
+
+    End Sub
+
+    Sub Project2_RecDocs_LoadAll_clicked()
+
+        Project2_RecDocsCateg_ID = 3 ' All
+
+        Select Case Project2_Trig
+            Case 1 ' 1 = Finance
+                Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
+
+            Case 2 ' 2 = Logistics
+                Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
+        End Select
+
+        Project2ReceivedDocs_Form.cboSearch.Text = Nothing
+        Project2ReceivedDocs_Form.txtSearch.Clear()
+        Project2ReceivedDocs_Form.Search_go = True
+        'Project2ReceivedDocs_Form.cboSupplier.Clear()
+
+
+        Project2ReceivedDocs_Form.btnWH.ForeColor = Color.Black
+        Project2ReceivedDocs_Form.btnWH.FillColor = Color.Transparent
+
+        Project2ReceivedDocs_Form.btnSP.ForeColor = Color.Black
+        Project2ReceivedDocs_Form.btnSP.FillColor = Color.Transparent
+
+        Project2ReceivedDocs_Form.btnAll.ForeColor = Color.White
+        Project2ReceivedDocs_Form.btnAll.FillColor = SystemColors.ActiveCaption
+
+    End Sub
+
     Public selectedCols_FinanceLog As String()
 
     'Public Sub ExportReceivedDocs(dgv As DataGridView, filePath As String)
@@ -1352,7 +1580,9 @@ Module Funtion_Module
                         "P1_ReceiverEmail",
                         "P1_Remarks",
                         "Pro2_Finance_Status",
-                        "Pro2_Finance_RecDate"
+                        "Pro2_Finance_RecDate",
+                        "Pro2_Finance_Receiver",
+                        "Pro2_Finance_Remarks"
                     }
 
                 Case 2 ' Logistics
@@ -1369,7 +1599,9 @@ Module Funtion_Module
                         "P1_ReceiverEmail",
                         "P1_Remarks",
                         "Pro2_Logistics_Status",
-                        "Pro2_Logistics_RecDate"
+                        "Pro2_Logistics_RecDate",
+                        "Pro2_Logistics_Receiver",
+                        "Pro2_Logistics_Remarks"
                     }
             End Select
 
@@ -1431,6 +1663,59 @@ Module Funtion_Module
     End Sub
 
     '=============================< NoPO_Form Code >=========================
+
+    Public NoPO_Categ_ID As Integer ' 1 = Warehouse | 2 = Spare Parts | 3 = All
+
+    Sub NoPo_WH_clicked()
+
+        NoPO_Categ_ID = 1 ' Warehouse
+
+        Show_NoPO_withLIM()
+
+        NoPO_Form.btnWH.ForeColor = Color.White
+        NoPO_Form.btnWH.FillColor = SystemColors.ActiveCaption
+
+        NoPO_Form.btnSP.ForeColor = Color.Black
+        NoPO_Form.btnSP.FillColor = Color.Transparent
+
+        NoPO_Form.btnAll.ForeColor = Color.Black
+        NoPO_Form.btnAll.FillColor = Color.Transparent
+
+    End Sub
+
+    Sub NoPO_SP_clicked()
+
+        NoPO_Categ_ID = 2 ' Spare Parts
+
+        Show_NoPO_withLIM()
+
+        NoPO_Form.btnWH.ForeColor = Color.Black
+        NoPO_Form.btnWH.FillColor = Color.Transparent
+
+        NoPO_Form.btnSP.ForeColor = Color.White
+        NoPO_Form.btnSP.FillColor = SystemColors.ActiveCaption
+
+        NoPO_Form.btnAll.ForeColor = Color.Black
+        NoPO_Form.btnAll.FillColor = Color.Transparent
+
+    End Sub
+
+    Sub NoPO_LoadAll_clicked()
+
+        NoPO_Categ_ID = 3 ' All
+
+        Show_NoPO()
+
+        NoPO_Form.btnWH.ForeColor = Color.Black
+        NoPO_Form.btnWH.FillColor = Color.Transparent
+
+        NoPO_Form.btnSP.ForeColor = Color.Black
+        NoPO_Form.btnSP.FillColor = Color.Transparent
+
+        NoPO_Form.btnAll.ForeColor = Color.White
+        NoPO_Form.btnAll.FillColor = SystemColors.ActiveCaption
+
+    End Sub
 
     Public Sub ExportNoPO(dgv As DataGridView, filePath As String)
 

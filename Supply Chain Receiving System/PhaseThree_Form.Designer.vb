@@ -60,6 +60,8 @@ Partial Class PhaseThree_Form
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
+        Me.txtSupplierName = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.Label15 = New System.Windows.Forms.Label()
         Me.GroupBoxTitle.SuspendLayout()
         Me.Panel1.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -112,6 +114,8 @@ Partial Class PhaseThree_Form
         '
         Me.Panel1.AutoScroll = True
         Me.Panel1.AutoScrollMargin = New System.Drawing.Size(0, 70)
+        Me.Panel1.Controls.Add(Me.txtSupplierName)
+        Me.Panel1.Controls.Add(Me.Label15)
         Me.Panel1.Controls.Add(Me.Label13)
         Me.Panel1.Controls.Add(Me.Label12)
         Me.Panel1.Controls.Add(Me.Label11)
@@ -178,7 +182,7 @@ Partial Class PhaseThree_Form
         Me.Label11.AutoSize = True
         Me.Label11.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
         Me.Label11.ForeColor = System.Drawing.Color.Red
-        Me.Label11.Location = New System.Drawing.Point(145, 331)
+        Me.Label11.Location = New System.Drawing.Point(151, 405)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(17, 21)
         Me.Label11.TabIndex = 216
@@ -189,7 +193,7 @@ Partial Class PhaseThree_Form
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
         Me.Label10.ForeColor = System.Drawing.Color.Red
-        Me.Label10.Location = New System.Drawing.Point(139, 123)
+        Me.Label10.Location = New System.Drawing.Point(145, 197)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(17, 21)
         Me.Label10.TabIndex = 215
@@ -200,7 +204,7 @@ Partial Class PhaseThree_Form
         Me.Label19.AutoSize = True
         Me.Label19.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
         Me.Label19.ForeColor = System.Drawing.Color.Red
-        Me.Label19.Location = New System.Drawing.Point(161, 37)
+        Me.Label19.Location = New System.Drawing.Point(167, 111)
         Me.Label19.Name = "Label19"
         Me.Label19.Size = New System.Drawing.Size(17, 21)
         Me.Label19.TabIndex = 214
@@ -253,7 +257,7 @@ Partial Class PhaseThree_Form
         Me.txtSAPDoc.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSAPDoc.ForeColor = System.Drawing.Color.Black
         Me.txtSAPDoc.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSAPDoc.Location = New System.Drawing.Point(35, 64)
+        Me.txtSAPDoc.Location = New System.Drawing.Point(41, 138)
         Me.txtSAPDoc.Margin = New System.Windows.Forms.Padding(6)
         Me.txtSAPDoc.Name = "txtSAPDoc"
         Me.txtSAPDoc.PlaceholderForeColor = System.Drawing.Color.Black
@@ -310,7 +314,7 @@ Partial Class PhaseThree_Form
         Me.txtPOnum.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPOnum.ForeColor = System.Drawing.Color.Black
         Me.txtPOnum.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtPOnum.Location = New System.Drawing.Point(35, 150)
+        Me.txtPOnum.Location = New System.Drawing.Point(41, 224)
         Me.txtPOnum.Margin = New System.Windows.Forms.Padding(6)
         Me.txtPOnum.Name = "txtPOnum"
         Me.txtPOnum.PlaceholderForeColor = System.Drawing.Color.Black
@@ -357,7 +361,7 @@ Partial Class PhaseThree_Form
         Me.txtSAPrem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSAPrem.ForeColor = System.Drawing.Color.Black
         Me.txtSAPrem.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSAPrem.Location = New System.Drawing.Point(35, 229)
+        Me.txtSAPrem.Location = New System.Drawing.Point(41, 303)
         Me.txtSAPrem.Margin = New System.Windows.Forms.Padding(6)
         Me.txtSAPrem.Multiline = True
         Me.txtSAPrem.Name = "txtSAPrem"
@@ -397,7 +401,7 @@ Partial Class PhaseThree_Form
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold)
         Me.Label4.ForeColor = System.Drawing.Color.Black
-        Me.Label4.Location = New System.Drawing.Point(35, 202)
+        Me.Label4.Location = New System.Drawing.Point(41, 276)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(76, 21)
         Me.Label4.TabIndex = 75
@@ -443,7 +447,7 @@ Partial Class PhaseThree_Form
         Me.btnOkay.FillColor = System.Drawing.Color.FromArgb(CType(CType(41, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(185, Byte), Integer))
         Me.btnOkay.Font = New System.Drawing.Font("Segoe UI", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnOkay.ForeColor = System.Drawing.Color.White
-        Me.btnOkay.Location = New System.Drawing.Point(412, 649)
+        Me.btnOkay.Location = New System.Drawing.Point(413, 734)
         Me.btnOkay.Name = "btnOkay"
         Me.btnOkay.Size = New System.Drawing.Size(131, 45)
         Me.btnOkay.TabIndex = 7
@@ -453,7 +457,7 @@ Partial Class PhaseThree_Form
         '
         Me.PictureBox1.BackColor = System.Drawing.Color.WhiteSmoke
         Me.PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), System.Drawing.Image)
-        Me.PictureBox1.Location = New System.Drawing.Point(5, 417)
+        Me.PictureBox1.Location = New System.Drawing.Point(11, 491)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(28, 27)
         Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
@@ -489,7 +493,7 @@ Partial Class PhaseThree_Form
         Me.Label8.BackColor = System.Drawing.Color.Transparent
         Me.Label8.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.DimGray
-        Me.Label8.Location = New System.Drawing.Point(39, 423)
+        Me.Label8.Location = New System.Drawing.Point(45, 497)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(425, 15)
         Me.Label8.TabIndex = 116
@@ -521,7 +525,7 @@ Partial Class PhaseThree_Form
         Me.txtEmailList.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEmailList.ForeColor = System.Drawing.Color.Black
         Me.txtEmailList.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtEmailList.Location = New System.Drawing.Point(59, 544)
+        Me.txtEmailList.Location = New System.Drawing.Point(65, 618)
         Me.txtEmailList.Margin = New System.Windows.Forms.Padding(6)
         Me.txtEmailList.Multiline = True
         Me.txtEmailList.Name = "txtEmailList"
@@ -551,7 +555,7 @@ Partial Class PhaseThree_Form
         Me.txtBuyersEmail.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtBuyersEmail.ForeColor = System.Drawing.Color.Black
         Me.txtBuyersEmail.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtBuyersEmail.Location = New System.Drawing.Point(35, 358)
+        Me.txtBuyersEmail.Location = New System.Drawing.Point(41, 432)
         Me.txtBuyersEmail.Margin = New System.Windows.Forms.Padding(6)
         Me.txtBuyersEmail.Name = "txtBuyersEmail"
         Me.txtBuyersEmail.PlaceholderForeColor = System.Drawing.Color.Black
@@ -574,7 +578,7 @@ Partial Class PhaseThree_Form
         Me.radEmailIndividual.CheckedState.InnerOffset = -4
         Me.radEmailIndividual.Font = New System.Drawing.Font("Segoe UI", 14.0!, System.Drawing.FontStyle.Bold)
         Me.radEmailIndividual.ForeColor = System.Drawing.Color.Black
-        Me.radEmailIndividual.Location = New System.Drawing.Point(153, 444)
+        Me.radEmailIndividual.Location = New System.Drawing.Point(159, 518)
         Me.radEmailIndividual.Name = "radEmailIndividual"
         Me.radEmailIndividual.Size = New System.Drawing.Size(119, 29)
         Me.radEmailIndividual.TabIndex = 90
@@ -589,7 +593,7 @@ Partial Class PhaseThree_Form
         Me.Guna2VSeparator1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Guna2VSeparator1.Location = New System.Drawing.Point(462, 33)
         Me.Guna2VSeparator1.Name = "Guna2VSeparator1"
-        Me.Guna2VSeparator1.Size = New System.Drawing.Size(31, 591)
+        Me.Guna2VSeparator1.Size = New System.Drawing.Size(31, 665)
         Me.Guna2VSeparator1.TabIndex = 79
         '
         'radEmailGroup
@@ -602,7 +606,7 @@ Partial Class PhaseThree_Form
         Me.radEmailGroup.CheckedState.InnerOffset = -4
         Me.radEmailGroup.Font = New System.Drawing.Font("Segoe UI", 14.0!, System.Drawing.FontStyle.Bold)
         Me.radEmailGroup.ForeColor = System.Drawing.Color.Black
-        Me.radEmailGroup.Location = New System.Drawing.Point(59, 444)
+        Me.radEmailGroup.Location = New System.Drawing.Point(65, 518)
         Me.radEmailGroup.Name = "radEmailGroup"
         Me.radEmailGroup.Size = New System.Drawing.Size(88, 29)
         Me.radEmailGroup.TabIndex = 89
@@ -655,7 +659,7 @@ Partial Class PhaseThree_Form
         Me.txtAddEmail.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtAddEmail.ForeColor = System.Drawing.Color.Black
         Me.txtAddEmail.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtAddEmail.Location = New System.Drawing.Point(59, 482)
+        Me.txtAddEmail.Location = New System.Drawing.Point(65, 556)
         Me.txtAddEmail.Margin = New System.Windows.Forms.Padding(6)
         Me.txtAddEmail.Name = "txtAddEmail"
         Me.txtAddEmail.PlaceholderForeColor = System.Drawing.Color.Black
@@ -684,7 +688,7 @@ Partial Class PhaseThree_Form
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.Black
-        Me.Label6.Location = New System.Drawing.Point(35, 331)
+        Me.Label6.Location = New System.Drawing.Point(41, 405)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(112, 21)
         Me.Label6.TabIndex = 87
@@ -719,7 +723,7 @@ Partial Class PhaseThree_Form
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.Black
-        Me.Label5.Location = New System.Drawing.Point(35, 123)
+        Me.Label5.Location = New System.Drawing.Point(41, 197)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(106, 21)
         Me.Label5.TabIndex = 86
@@ -741,11 +745,50 @@ Partial Class PhaseThree_Form
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.Black
-        Me.Label7.Location = New System.Drawing.Point(35, 37)
+        Me.Label7.Location = New System.Drawing.Point(41, 111)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(128, 21)
         Me.Label7.TabIndex = 85
         Me.Label7.Text = "SAP Document:"
+        '
+        'txtSupplierName
+        '
+        Me.txtSupplierName.BackColor = System.Drawing.Color.Transparent
+        Me.txtSupplierName.BorderColor = System.Drawing.Color.Black
+        Me.txtSupplierName.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtSupplierName.DefaultText = ""
+        Me.txtSupplierName.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtSupplierName.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtSupplierName.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtSupplierName.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtSupplierName.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtSupplierName.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSupplierName.ForeColor = System.Drawing.Color.Black
+        Me.txtSupplierName.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtSupplierName.Location = New System.Drawing.Point(41, 61)
+        Me.txtSupplierName.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
+        Me.txtSupplierName.Name = "txtSupplierName"
+        Me.txtSupplierName.PlaceholderForeColor = System.Drawing.Color.Black
+        Me.txtSupplierName.PlaceholderText = ""
+        Me.txtSupplierName.ReadOnly = True
+        Me.txtSupplierName.SelectedText = ""
+        Me.txtSupplierName.ShadowDecoration.BorderRadius = 0
+        Me.txtSupplierName.ShadowDecoration.Depth = 15
+        Me.txtSupplierName.ShadowDecoration.Enabled = True
+        Me.txtSupplierName.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.txtSupplierName.Size = New System.Drawing.Size(393, 36)
+        Me.txtSupplierName.TabIndex = 219
+        '
+        'Label15
+        '
+        Me.Label15.AutoSize = True
+        Me.Label15.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.ForeColor = System.Drawing.Color.Black
+        Me.Label15.Location = New System.Drawing.Point(37, 37)
+        Me.Label15.Name = "Label15"
+        Me.Label15.Size = New System.Drawing.Size(128, 21)
+        Me.Label15.TabIndex = 220
+        Me.Label15.Text = "Supplier Name:"
         '
         'PhaseThree_Form
         '
@@ -803,4 +846,6 @@ Partial Class PhaseThree_Form
     Friend WithEvents Label12 As Label
     Friend WithEvents Label11 As Label
     Friend WithEvents Label13 As Label
+    Friend WithEvents txtSupplierName As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents Label15 As Label
 End Class

@@ -2,11 +2,13 @@
 
 Public Class NoPO_Form
     Private Sub NoPO_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Show_NoPO()
+        NoPo_WH_clicked()
         'Highlight_MyOrder()
         For Each col As DataGridViewColumn In DataGridView1.Columns
             col.SortMode = DataGridViewColumnSortMode.NotSortable
         Next
+
+        MsgBox("Please click the Reload All button to view the complete list of no PO documents.", MsgBoxStyle.Information)
     End Sub
 
 
@@ -36,5 +38,17 @@ Public Class NoPO_Form
         Else
             MessageBox.Show("Export canceled. No folder selected.")
         End If
+    End Sub
+
+    Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
+        NoPo_WH_clicked()
+    End Sub
+
+    Private Sub btnSP_Click(sender As Object, e As EventArgs) Handles btnSP.Click
+        NoPO_SP_clicked()
+    End Sub
+
+    Private Sub btnAll_Click(sender As Object, e As EventArgs) Handles btnAll.Click
+        NoPO_LoadAll_clicked()
     End Sub
 End Class

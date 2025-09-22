@@ -10,9 +10,18 @@ Public Class PhaseOne_Form
         Get_PhaseOne_Additional_Email_Suggestion()
         Get_PhaseOne_PickUp_Suggestion()
 
+        Get_PhaseOne_RvdBy_Suggestion()
+
         Get_PhaseOne_Supplier_Suggestion()
 
         txtEnteredBy.Text = User
+
+        Select Case User_Section
+            Case "Warehouse"
+                cboCategory.SelectedItem = "Warehouse"
+            Case "Spare Parts"
+                cboCategory.SelectedItem = "Spare Parts"
+        End Select
     End Sub
 
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
@@ -240,5 +249,9 @@ Public Class PhaseOne_Form
         If e.KeyCode = Keys.Enter Then
             cboSupplier.ReadOnly = True
         End If
+    End Sub
+
+    Private Sub txtReceivedBy_Enter(sender As Object, e As EventArgs) Handles txtReceivedBy.Enter
+        Get_PhaseOne_RvdBy_Suggestion()
     End Sub
 End Class

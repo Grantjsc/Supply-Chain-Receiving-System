@@ -10,16 +10,12 @@ Public Class Project2ReceivedDocs_Form
         '        Show_Project2_RcvdDocs("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
         'End Select
 
-        Select Case Project2_Trig
-            Case 1 ' 1 = Finance
-                Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate")
-
-            Case 2 ' 2 = Logistics
-                Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
-        End Select
 
         dtpStartDate.Value = Date.Now
         dtpEndDate.Value = Date.Now
+
+        Project2_RecDocs_WH_clicked()
+
     End Sub
 
     Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
@@ -42,10 +38,10 @@ Public Class Project2ReceivedDocs_Form
         Else
             Select Case Project2_Trig
                 Case 1 ' 1 = Finance
-                    Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate")
+                    Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
 
                 Case 2 ' 2 = Logistics
-                    Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate")
+                    Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
             End Select
         End If
     End Sub
@@ -62,13 +58,13 @@ Public Class Project2ReceivedDocs_Form
                     Select Case cboSearch.Text
 
                         Case "Invoice #"
-                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_InvoiceNum")
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_InvoiceNum", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
 
                         Case "DR #"
-                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_DRnum")
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_DRnum", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
 
                         Case "AWB/BL"
-                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_AWBBL")
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "P1_AWBBL", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
 
                     End Select
 
@@ -77,13 +73,13 @@ Public Class Project2ReceivedDocs_Form
                     Select Case cboSearch.Text
 
                         Case "Invoice #"
-                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_InvoiceNum")
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_InvoiceNum", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
 
                         Case "DR #"
-                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_DRnum")
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_DRnum", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
 
                         Case "AWB/BL"
-                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_AWBBL")
+                            Show_Project2_RcvdDocs_TextSearch("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "P1_AWBBL", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
 
                     End Select
 
@@ -120,5 +116,27 @@ Public Class Project2ReceivedDocs_Form
         Else
             MessageBox.Show("Export canceled. No folder selected.")
         End If
+    End Sub
+
+    Private Sub btnWH_Click(sender As Object, e As EventArgs) Handles btnWH.Click
+        Project2_RecDocs_WH_clicked()
+    End Sub
+
+    Private Sub btnSP_Click(sender As Object, e As EventArgs) Handles btnSP.Click
+        Project2_RecDocs_SP_clicked()
+    End Sub
+
+    Private Sub btnAll_Click(sender As Object, e As EventArgs) Handles btnAll.Click
+        Project2_RecDocs_LoadAll_clicked()
+    End Sub
+
+    Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+        Select Case Project2_Trig
+            Case 1 ' 1 = Finance
+                Show_Project2_RcvdDocs_ByDate("Pro2_Finance_Indicator", "Pro2_Finance_Status", "Pro2_Finance_RecDate", "Pro2_Finance_Receiver", "Pro2_Finance_Remarks")
+
+            Case 2 ' 2 = Logistics
+                Show_Project2_RcvdDocs_ByDate("Pro2_Logistics_Indicator", "Pro2_Logistics_Status", "Pro2_Logistics_RecDate", "Pro2_Logistics_Receiver", "Pro2_Logistics_Remarks")
+        End Select
     End Sub
 End Class

@@ -769,6 +769,42 @@ Module Query_Module
         End Try
     End Sub
 
+    Sub Get_PhaseOne_RvdBy_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
+
+            Next
+
+            PhaseOne_Form.txtReceivedBy.AutoCompleteSource = AutoCompleteSource.CustomSource
+            PhaseOne_Form.txtReceivedBy.AutoCompleteCustomSource = column
+            PhaseOne_Form.txtReceivedBy.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
     Sub Get_PhaseOne_Additional_Email_Suggestion()
 
         Try
@@ -1183,6 +1219,42 @@ Module Query_Module
 
     '=============================< PhaseTwoReceiving_Form Code >=========================
 
+    Sub Get_PhaseTwo_EndorseBy_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Firstname, Lastname FROM ReceivingSystem_User_tb ORDER BY Firstname ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Firstname").ToString() & " " & Data.Tables(0).Rows(i)("Lastname").ToString()
+                column.Add(fullName)
+
+            Next
+
+            PhaseTwoReceiving_Form.txtEndorseBy.AutoCompleteSource = AutoCompleteSource.CustomSource
+            PhaseTwoReceiving_Form.txtEndorseBy.AutoCompleteCustomSource = column
+            PhaseTwoReceiving_Form.txtEndorseBy.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
     Sub Order_Received()
         Try
             ' Safely parse the starting date
@@ -1235,6 +1307,146 @@ Module Query_Module
 
 
     '=============================< PhaseThreeViewing_Form Code >=========================
+
+    Public PhaseThree_Section_Ind As Integer '1 = Warehouse | 2 = Spare Parts | 3 = Spare Parts
+    Dim PhaseThree_Section_Val As String
+
+    Sub Show_dataFor_SAP_byCategory(P3_SAPDocNum As String, P3_POnum As String, P3_Remarks As String, P3_HoldCode As String, P3_HC_Remarks As String, P3_Status As String, P4_DateTime As String, P4_ReceivedDate As String, P4_POnum As String, P4_Response As String, P3_BuyersEmail As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            'Show All
+            Select Case SAP_DocumentNum_ID
+                Case 1
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                   P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                  " & P4_DateTime & ", " & P4_ReceivedDate & ",  " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb 
+                                WHERE P1_DocPO IS NOT NULL AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+                               ORDER BY P1_DateTime DESC"
+
+                Case 2, 3
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                   P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                  " & P4_DateTime & ", " & P4_ReceivedDate & ",  " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb  WHERE " & P3_SAPDocNum & " IS NOT NULL AND P1_DocPO IS NOT NULL AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+
+                               ORDER BY P1_DateTime DESC"
+
+            End Select
+
+            Select Case PhaseThree_Section_Ind
+                Case 1 ' Warehouse
+
+                    PhaseThree_Section_Val = "Warehouse"
+                Case 2 ' Spare Parts
+                    PhaseThree_Section_Val = "Spare Parts"
+            End Select
+
+            command.Parameters.AddWithValue("@section", PhaseThree_Section_Val)
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            PhaseThreeViewing_Form.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In PhaseThreeViewing_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With PhaseThreeViewing_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery Type"
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR Number"
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
+                .DataGridView1.Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
+                .DataGridView1.Columns("P1_EnteredBy").HeaderText = "Entered By"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+                .DataGridView1.Columns("P2_Status").HeaderText = " Pick-up Status"
+
+                .DataGridView1.Columns(P3_SAPDocNum).HeaderText = "SAP Doc #"
+                .DataGridView1.Columns(P3_POnum).HeaderText = "P.O-SAP"
+                .DataGridView1.Columns(P3_Remarks).HeaderText = "Remarks"
+                .DataGridView1.Columns(P3_HoldCode).HeaderText = "Hold Code"
+                .DataGridView1.Columns(P3_HC_Remarks).HeaderText = "HC Remarks"
+                .DataGridView1.Columns(P3_Status).HeaderText = "Status"
+
+                '===============< Buyer's Response >==============
+
+                .DataGridView1.Columns(P4_DateTime).HeaderText = "Date And time"
+                .DataGridView1.Columns(P4_ReceivedDate).HeaderText = "Received Date"
+                .DataGridView1.Columns(P4_POnum).HeaderText = "PO #"
+                .DataGridView1.Columns(P4_Response).HeaderText = "Buyer's Response"
+                .DataGridView1.Columns(P3_BuyersEmail).HeaderText = "Buyer's Name"
+
+                .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_HoldCode).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_HC_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P4_Response).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                .DataGridView1.Columns(P3_SAPDocNum).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_POnum).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_Remarks).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_HoldCode).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_HC_Remarks).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_Status).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+
+                .DataGridView1.Columns(P4_DateTime).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_ReceivedDate).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P3_BuyersEmail).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_POnum).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_Response).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
     Sub Show_dataFor_SAP(P3_SAPDocNum As String, P3_POnum As String, P3_Remarks As String, P3_HoldCode As String, P3_HC_Remarks As String, P3_Status As String, P4_DateTime As String, P4_ReceivedDate As String, P4_POnum As String, P4_Response As String, P3_BuyersEmail As String)
         Dim command As New SqlCommand("", Dbconnection)
         Dim table As New DataTable
@@ -1571,6 +1783,178 @@ Module Query_Module
         End Try
     End Sub
 
+
+    Sub Show_dataFor_SAP_TextSearch_byCategory(P3_SAPDocNum As String, P3_POnum As String, P3_Remarks As String, P3_HoldCode As String, P3_HC_Remarks As String, P3_Status As String, P4_DateTime As String, P4_ReceivedDate As String, P4_POnum As String, P4_Response As String, FilterColumn As String, P3_BuyersEmail As String)
+
+
+        Try
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+
+            If PhaseThreeViewing_Form.txtSearch.Text = "" Or PhaseThreeViewing_Form.txtSearch.Text = "Type here..." Then
+                Select Case SAP_DocumentNum_ID
+                    Case 1
+                        dataFor_SAPSAP_query = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                 P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                 P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                 " & P4_DateTime & ", " & P4_ReceivedDate & ", " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb 
+                                WHERE P1_DocPO IS NOT NULL AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+                               ORDER BY P1_DateTime DESC"
+
+                    Case 2, 3
+                        dataFor_SAPSAP_query = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                 P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                 P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                 " & P4_DateTime & ", " & P4_ReceivedDate & ", " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb  WHERE " & P3_SAPDocNum & " IS NOT NULL AND P1_DocPO IS NOT NULL AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+
+                               ORDER BY P1_DateTime DESC"
+                End Select
+            Else
+
+                Select Case SAP_DocumentNum_ID
+                    Case 1
+                        dataFor_SAPSAP_query = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                 P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                 P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                 " & P4_DateTime & ", " & P4_ReceivedDate & ", " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb 
+                                WHERE P1_DocPO IS NOT NULL AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') AND " & FilterColumn & " LIKE @Search
+                               ORDER BY P1_DateTime DESC"
+
+                    Case 2, 3
+                        dataFor_SAPSAP_query = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                 P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                 P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                 " & P4_DateTime & ", " & P4_ReceivedDate & ", " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb  WHERE " & P3_SAPDocNum & " IS NOT NULL AND P1_DocPO IS NOT NULL AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') AND " & FilterColumn & " LIKE @Search
+
+                               ORDER BY P1_DateTime DESC"
+                End Select
+
+            End If
+
+            adap = New SqlDataAdapter(dataFor_SAPSAP_query, Dbconnection)
+
+            If PhaseThreeViewing_Form.txtSearch.Text <> "" Then
+                adap.SelectCommand.Parameters.AddWithValue("@Search", "%" & PhaseThreeViewing_Form.txtSearch.Text & "%")
+            End If
+
+            Select Case PhaseThree_Section_Ind
+                Case 1 ' Warehouse
+
+                    PhaseThree_Section_Val = "Warehouse"
+                Case 2 ' Spare Parts
+                    PhaseThree_Section_Val = "Spare Parts"
+            End Select
+
+            adap.SelectCommand.Parameters.AddWithValue("@section", PhaseThree_Section_Val)
+
+            ConOpen()
+            adap.Fill(Data)
+            ConClose()
+
+            PhaseThreeViewing_Form.DataGridView1.DataSource = Data
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In PhaseThreeViewing_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With PhaseThreeViewing_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery Type"
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR Number"
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
+                .DataGridView1.Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
+                .DataGridView1.Columns("P1_EnteredBy").HeaderText = "Entered By"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+                .DataGridView1.Columns("P2_Status").HeaderText = " Pick-up Status"
+
+                .DataGridView1.Columns(P3_SAPDocNum).HeaderText = "SAP Doc #"
+                .DataGridView1.Columns(P3_POnum).HeaderText = "P.O-SAP"
+                .DataGridView1.Columns(P3_Remarks).HeaderText = "Remarks"
+                .DataGridView1.Columns(P3_HoldCode).HeaderText = "Hold Code"
+                .DataGridView1.Columns(P3_HC_Remarks).HeaderText = "HC Remarks"
+                .DataGridView1.Columns(P3_Status).HeaderText = "Status"
+
+                '===============< Buyer's Response >==============
+
+                .DataGridView1.Columns(P4_DateTime).HeaderText = "Date And time"
+                .DataGridView1.Columns(P4_ReceivedDate).HeaderText = "Received Date"
+                .DataGridView1.Columns(P4_POnum).HeaderText = "PO #"
+                .DataGridView1.Columns(P4_Response).HeaderText = "Buyer's Response"
+                .DataGridView1.Columns(P3_BuyersEmail).HeaderText = "Buyer's Name"
+
+                .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_HoldCode).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_HC_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P4_Response).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                .DataGridView1.Columns(P3_SAPDocNum).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_POnum).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_Remarks).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_HoldCode).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_HC_Remarks).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_Status).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+
+                .DataGridView1.Columns(P4_DateTime).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_ReceivedDate).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P3_BuyersEmail).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_POnum).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_Response).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+
+        Catch ex As Exception
+            'MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
     'Sub PhaseThree_Get_Supplie()
     '    Try
     '        'ConOpen()
@@ -1773,6 +2157,230 @@ Module Query_Module
         ' Close connection
         ConClose()
     End Sub
+
+    Sub Show_dataFor_SAP_DeptSearch_byCategory(P3_SAPDocNum As String, P3_POnum As String, P3_Remarks As String, P3_HoldCode As String, P3_HC_Remarks As String, P3_Status As String, P4_DateTime As String, P4_ReceivedDate As String, P4_POnum As String, P4_Response As String, Suppl As String, P3_BuyersEmail As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            Select Case SAP_DocumentNum_ID
+                Case 1
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                   P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                  " & P4_DateTime & ", " & P4_ReceivedDate & ", " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb 
+                                WHERE P1_DocPO IS NOT NULL AND " & Suppl & " LIKE @dept AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+                               ORDER BY P1_DateTime DESC"
+
+                Case 2, 3
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
+                                   P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                  " & P4_DateTime & ", " & P4_ReceivedDate & ", " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                             "FROM ReceivingSystem_MasterList_tb  WHERE " & P3_SAPDocNum & " IS NOT NULL AND P1_DocPO IS NOT NULL AND 
+                               " & Suppl & " LIKE @dept AND 
+                               (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND P1_Category = @section AND 
+                               (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                               (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+
+                               ORDER BY P1_DateTime DESC"
+
+            End Select
+
+            Select Case PhaseThree_Section_Ind
+                Case 1 ' Warehouse
+
+                    PhaseThree_Section_Val = "Warehouse"
+                Case 2 ' Spare Parts
+                    PhaseThree_Section_Val = "Spare Parts"
+            End Select
+
+            command.Parameters.AddWithValue("@section", PhaseThree_Section_Val)
+
+            command.Parameters.AddWithValue("@dept", "%" & PhaseThreeViewing_Form.cboSupplier.Text & "%")
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            PhaseThreeViewing_Form.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In PhaseThreeViewing_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With PhaseThreeViewing_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery Type"
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR Number"
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
+                .DataGridView1.Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
+                .DataGridView1.Columns("P1_EnteredBy").HeaderText = "Entered By"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+                .DataGridView1.Columns("P2_Status").HeaderText = " Pick-up Status"
+
+                .DataGridView1.Columns(P3_SAPDocNum).HeaderText = "SAP Doc #"
+                .DataGridView1.Columns(P3_POnum).HeaderText = "P.O-SAP"
+                .DataGridView1.Columns(P3_Remarks).HeaderText = "Remarks"
+                .DataGridView1.Columns(P3_HoldCode).HeaderText = "Hold Code"
+                .DataGridView1.Columns(P3_HC_Remarks).HeaderText = "HC Remarks"
+                .DataGridView1.Columns(P3_Status).HeaderText = "Status"
+
+                '===============< Buyer's Response >==============
+
+                .DataGridView1.Columns(P4_DateTime).HeaderText = "Date And time"
+                .DataGridView1.Columns(P4_ReceivedDate).HeaderText = "Received Date"
+                .DataGridView1.Columns(P4_POnum).HeaderText = "PO #"
+                .DataGridView1.Columns(P4_Response).HeaderText = "Buyer's Response"
+                .DataGridView1.Columns(P3_BuyersEmail).HeaderText = "Buyer's Name"
+
+                .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_HoldCode).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P3_HC_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(P4_Response).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                .DataGridView1.Columns(P3_SAPDocNum).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_POnum).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_Remarks).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_HoldCode).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_HC_Remarks).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+                .DataGridView1.Columns(P3_Status).HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+
+                .DataGridView1.Columns(P4_DateTime).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_ReceivedDate).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P3_BuyersEmail).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_POnum).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P4_Response).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Count_ForResponse_PhaseThreeViewing(P4_ReceivedDate As String, P4_DateTime As String, P3_Status As String)
+
+        Dim statusQuery As String = ""
+
+        Dim totalQuery As String = "SELECT COUNT(*) FROM ReceivingSystem_MasterList_tb 
+                                    WHERE " & P3_Status & " IS NOT NULL AND 
+                                   (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                   (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                   (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') "
+
+        'Dim statusQuery As String =
+        '"SELECT " &
+        '"SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND " & P4_DateTime & " IS NOT NULL AND
+        '                           (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+        '                           (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+        '                           (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS WithRes, " &
+        '"SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND 
+        '                           (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+        '                           (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+        '                           (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS NoRes " &
+        '"FROM ReceivingSystem_MasterList_tb"
+
+        Select Case PhaseThree_Section_Ind
+            Case 1 ' Warehouse
+                statusQuery = "SELECT " &
+                            "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND " & P4_DateTime & " IS NOT NULL AND
+                                                        (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                                        (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                                        (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS WithRes, " &
+                            "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND 
+                                                        (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                                        (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                                        (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS NoRes " &
+                            "FROM ReceivingSystem_MasterList_tb WHERE P1_Category LIKE 'Warehouse'"
+            Case 2 ' Spare Parts
+                statusQuery = "SELECT " &
+                           "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND " & P4_DateTime & " IS NOT NULL AND
+                                                        (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                                        (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                                        (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS WithRes, " &
+                           "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND 
+                                                        (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                                        (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                                        (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS NoRes " &
+                           "FROM ReceivingSystem_MasterList_tb WHERE P1_Category LIKE 'Spare Parts'"
+
+            Case 3 'Load All
+                statusQuery = "SELECT " &
+                           "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND " & P4_DateTime & " IS NOT NULL AND
+                                                        (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                                        (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                                        (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS WithRes, " &
+                           "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND 
+                                                        (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                                        (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                                        (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS NoRes " &
+                           "FROM ReceivingSystem_MasterList_tb"
+        End Select
+
+        ConOpen()
+
+        'Optional total count (uncomment if needed)
+        'Using command As New SqlCommand(totalQuery, Dbconnection)
+        '    Dim rowCount As Integer = CInt(command.ExecuteScalar())
+        '    PhaseThreeViewing_Form.lblTotal.Text = rowCount.ToString()
+        'End Using
+
+        Using command As New SqlCommand(statusQuery, Dbconnection)
+            Using reader As SqlDataReader = command.ExecuteReader()
+                If reader.Read() Then
+                    Dim WithResCount As Integer = reader("WithRes")
+                    Dim NoResCount As Integer = reader("NoRes")
+                    Console.WriteLine("With response: " & WithResCount & vbNewLine &
+                                      "No Response: " & NoResCount)
+
+                    WithResCount = NoResCount - WithResCount
+                    PhaseThreeViewing_Form.lblTotal.Text = WithResCount '& " out of " & NoResCount
+                End If
+            End Using
+        End Using
+
+        ConClose()
+
+    End Sub
+
     '=============================< PhaseThree_Form Code >=========================
     Public DataWithIssue_ID As Integer
 
@@ -1781,6 +2389,8 @@ Module Query_Module
     Public Phase4_BuyerRes_Doc3 As String
 
     Public Phase3_RecDate As String
+    Public ForPhase3_Supplier As String
+    Public ForPhase3_PO As String
 
     Public SendToBuyer_ID As Integer
     Sub PhaseThree_ID()
@@ -1824,6 +2434,9 @@ Module Query_Module
 
                             Phase3_RecDate = data.Rows(0).Item("P1_DateTime")
 
+                            ForPhase3_PO = data.Rows(0).Item("P1_DocPO")
+                            ForPhase3_Supplier = data.Rows(0).Item("P1_Supplier")
+
                             Dim PO As String = data.Rows(0).Item("P1_DocPO").ToString
 
                             Phase4_BuyerRes_Doc1 = data.Rows(0).Item("P4_SAPDocNum_1").ToString
@@ -1861,7 +2474,7 @@ Module Query_Module
         End Try
     End Sub
 
-    Sub PhaseThree_EnterSAPdata(P3_SAPDocNum As String, P3_POnum As String, P3_Remarks As String, P3_DateTime As String, P3_HoldCode As String, P3_BuyersEmail As String, P3_HC_Remarks As String, P3_Status As String, P3_SAP_Total_Hrs As String, P4_ReceivedDate As String)
+    Sub PhaseThree_EnterSAPdata(P3_SAPDocNum As String, P3_POnum As String, P3_Remarks As String, P3_DateTime As String, P3_HoldCode As String, P3_BuyersEmail As String, P3_HC_Remarks As String, P3_Status As String, P3_SAP_Total_Hrs As String, P3_CompletedBy As String, P4_ReceivedDate As String)
         Try
 
             ' Safely parse the starting date
@@ -1896,7 +2509,8 @@ Module Query_Module
                P3_BuyersEmail & " = @email, " &
                P3_HC_Remarks & " = @hcRem, " &
                P3_Status & " = @status, " &
-               P3_SAP_Total_Hrs & " = @total " &
+               P3_SAP_Total_Hrs & " = @total, " &
+               P3_CompletedBy & " = @compby " &
                "WHERE ID = @id"
 
             Else
@@ -1938,6 +2552,7 @@ Module Query_Module
                 command.Parameters.AddWithValue("@hcRem", HCrem)
                 command.Parameters.AddWithValue("@status", stat)
                 command.Parameters.AddWithValue("@total", TotalHrs)
+                command.Parameters.AddWithValue("@compby", User)
                 command.Parameters.AddWithValue("@id", DataWithIssue_ID)
 
                 ConOpen()
@@ -2376,9 +2991,10 @@ Module Query_Module
             '                      "FROM ReceivingSystem_MasterList_tb WHERE " & P3_SAPDocNum & " IS NOT NULL " &
             '                      "ORDER BY P1_DateTime DESC"
 
-            command.CommandText = "SELECT ID, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
-                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
-                                   P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+            If String.IsNullOrEmpty(PhaseFourViewing_Form.cboSupplier.Text) And PhaseFourViewing_Form.cboBuyer.Text = "All" Then
+                command.CommandText = "SELECT ID, P1_DateTime, P1_Supplier, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_AWBBL, P1_ReceiverEmail,  
+                                   P1_Remarks, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
                                   P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
                                   " & P4_DateTime & ", " & P4_ReceivedDate & ",  " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
                                   "FROM ReceivingSystem_MasterList_tb WHERE " & P3_SAPDocNum & " IS NOT NULL " &
@@ -2387,6 +3003,24 @@ Module Query_Module
                                    (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
                                    (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
                                    ORDER BY P1_DateTime DESC"
+
+            Else
+
+                command.CommandText = "SELECT ID, P1_DateTime, P1_Supplier, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_AWBBL, P1_ReceiverEmail,  
+                                   P1_Remarks, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                  " & P4_DateTime & ", " & P4_ReceivedDate & ",  " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                                 "FROM ReceivingSystem_MasterList_tb WHERE " & P3_SAPDocNum & " IS NOT NULL " &
+                                 "AND P1_Supplier LIKE @supplier AND
+                                   (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                   (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                   (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+                                   ORDER BY P1_DateTime DESC"
+            End If
+
+            Dim supl As String = PhaseFourViewing_Form.cboSupplier.Text
+            command.Parameters.AddWithValue("@supplier", supl)
 
             Dim rdr As SqlDataReader = command.ExecuteReader()
             table.Load(rdr)
@@ -2407,20 +3041,19 @@ Module Query_Module
                 ' Rename column headers
                 .DataGridView1.Columns("ID").Visible = False
                 '.DataGridView1.Columns("P2_Status").Visible = False
-                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery Type"
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
                 .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
-                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
-                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
                 .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
                 .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
                 .DataGridView1.Columns("P1_DRnum").HeaderText = "DR Number"
-                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
                 .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
                 .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
-                .DataGridView1.Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
-                .DataGridView1.Columns("P1_EnteredBy").HeaderText = "Entered By"
                 .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
-                .DataGridView1.Columns("P2_Status").HeaderText = " Pick-up Status"
+
+                '.DataGridView1.Columns("ID").Frozen = True
+                '.DataGridView1.Columns("P1_DateTime").Frozen = True
+                '.DataGridView1.Columns("P1_Supplier").Frozen = True
+                '.DataGridView1.Columns("P1_DocPO").Frozen = True
 
                 .DataGridView1.Columns(P3_SAPDocNum).HeaderText = "SAP Doc #"
                 .DataGridView1.Columns(P3_POnum).HeaderText = "P.O-SAP"
@@ -2440,6 +3073,7 @@ Module Query_Module
                 .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
 
                 .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_DocPO").DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns(P3_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns(P3_HoldCode).DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns(P3_HC_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
@@ -2487,17 +3121,38 @@ Module Query_Module
             '                      "FROM ReceivingSystem_MasterList_tb WHERE " & P3_SAPDocNum & " IS NOT NULL " &
             '                      "ORDER BY P1_DateTime DESC"
 
-            command.CommandText = "SELECT ID, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
-                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, 
-                                   P1_Remarks, P2_Status, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
-                                  P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+            If String.IsNullOrEmpty(PhaseFourViewing_Form.cboSupplier.Text) Then
+                command.CommandText = "SELECT ID, P1_DateTime, P1_Supplier, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_AWBBL, P1_ReceiverEmail,  
+                                   P1_Remarks, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
                                   " & P4_DateTime & ", " & P4_ReceivedDate & ",  " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
-                                  "FROM ReceivingSystem_MasterList_tb WHERE " & P3_SAPDocNum & " IS NOT NULL " &
-                                  "AND " & P3_BuyersEmail & " LIKE @Bemail AND
+                                 "FROM ReceivingSystem_MasterList_tb WHERE " & P3_SAPDocNum & " IS NOT NULL " &
+                                 "AND " & P3_BuyersEmail & " LIKE @Bemail AND
                                    (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
                                    (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
                                    (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
                                    ORDER BY P1_DateTime DESC"
+            Else
+
+                command.CommandText = "SELECT ID, P1_DateTime, P1_Supplier, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_AWBBL, P1_ReceiverEmail,  
+                                   P1_Remarks, " & P3_SAPDocNum & ", " & P3_POnum & ", " & P3_Remarks & ", " &
+                                 P3_HoldCode & ", " & P3_HC_Remarks & ", " & P3_Status & ", 
+                                  " & P4_DateTime & ", " & P4_ReceivedDate & ",  " & P3_BuyersEmail & ", " & P4_POnum & ",  " & P4_Response & " " &
+                                 "FROM ReceivingSystem_MasterList_tb WHERE " & P3_SAPDocNum & " IS NOT NULL " &
+                                 "AND " & P3_BuyersEmail & " LIKE @Bemail AND P1_Supplier LIKE @supplier AND
+                                   (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                   (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                   (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') 
+                                   ORDER BY P1_DateTime DESC"
+
+            End If
+
+            If Not String.IsNullOrEmpty(PhaseFourViewing_Form.cboSupplier.Text) Then
+                Dim supl As String = PhaseFourViewing_Form.cboSupplier.Text
+                command.Parameters.AddWithValue("@supplier", supl)
+            End If
 
             Dim emails As String = PhaseFourViewing_Form.cboBuyer.Text
             command.Parameters.AddWithValue("@Bemail", emails)
@@ -2521,20 +3176,19 @@ Module Query_Module
                 ' Rename column headers
                 .DataGridView1.Columns("ID").Visible = False
                 '.DataGridView1.Columns("P2_Status").Visible = False
-                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery Type"
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
                 .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
-                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
-                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
                 .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
                 .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice Number"
                 .DataGridView1.Columns("P1_DRnum").HeaderText = "DR Number"
-                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
                 .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
                 .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver or User"
-                .DataGridView1.Columns("P1_ReceivedBy").HeaderText = "WHS-Rcvd By"
-                .DataGridView1.Columns("P1_EnteredBy").HeaderText = "Entered By"
                 .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
-                .DataGridView1.Columns("P2_Status").HeaderText = " Pick-up Status"
+
+                '.DataGridView1.Columns("ID").Frozen = True
+                '.DataGridView1.Columns("P1_DateTime").Frozen = True
+                '.DataGridView1.Columns("P1_Supplier").Frozen = True
+                '.DataGridView1.Columns("P1_DocPO").Frozen = True
 
                 .DataGridView1.Columns(P3_SAPDocNum).HeaderText = "SAP Doc #"
                 .DataGridView1.Columns(P3_POnum).HeaderText = "P.O-SAP"
@@ -2554,6 +3208,7 @@ Module Query_Module
                 .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
 
                 .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_DocPO").DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns(P3_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns(P3_HoldCode).DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns(P3_HC_Remarks).DefaultCellStyle.WrapMode = DataGridViewTriState.True
@@ -2570,6 +3225,7 @@ Module Query_Module
                 .DataGridView1.Columns(P4_ReceivedDate).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
                 .DataGridView1.Columns(P4_POnum).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
                 .DataGridView1.Columns(P4_Response).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
+                .DataGridView1.Columns(P3_BuyersEmail).HeaderCell.Style.BackColor = Color.FromArgb(225, 112, 85)
 
                 ' Style alternating row colors
                 .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
@@ -2674,6 +3330,89 @@ Module Query_Module
 
         End Try
     End Sub
+
+    Sub Get_Supplier_Suggestion_Buyer()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT SupplierName, Vendor FROM ReceivingSystem_Supplier_tb ORDER BY SupplierName ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("SupplierName").ToString() & " - " & Data.Tables(0).Rows(i)("Vendor").ToString()
+                column.Add(fullName)
+
+            Next
+
+            PhaseFourViewing_Form.cboSupplier.AutoCompleteSource = AutoCompleteSource.CustomSource
+            PhaseFourViewing_Form.cboSupplier.AutoCompleteCustomSource = column
+            PhaseFourViewing_Form.cboSupplier.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub Count_ForResponse_Buyer(P4_ReceivedDate As String, P4_DateTime As String, P3_Status As String)
+
+        Dim totalQuery As String = "SELECT COUNT(*) FROM ReceivingSystem_MasterList_tb 
+                                    WHERE " & P3_Status & " IS NOT NULL AND 
+                                   (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                   (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                   (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') "
+
+        Dim statusQuery As String =
+        "SELECT " &
+        "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND " & P4_DateTime & " IS NOT NULL AND
+                                   (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                   (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                   (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS WithRes, " &
+        "SUM(CASE WHEN " & P4_ReceivedDate & " IS NOT NULL AND 
+                                   (P3_Status_1 IS NULL OR P3_Status_1 <> 'Complete') AND 
+                                   (P3_Status_2 IS NULL OR P3_Status_2 <> 'Complete') AND 
+                                   (P3_Status_3 IS NULL OR P3_Status_3 <> 'Complete') THEN 1 ELSE 0 END) AS NoRes " &
+        "FROM ReceivingSystem_MasterList_tb"
+
+        ConOpen()
+
+        'Optional total count (uncomment if needed)
+        'Using command As New SqlCommand(totalQuery, Dbconnection)
+        '    Dim rowCount As Integer = CInt(command.ExecuteScalar())
+        '    PhaseFourViewing_Form.lblTotal.Text = rowCount.ToString()
+        'End Using
+
+        Using command As New SqlCommand(statusQuery, Dbconnection)
+            Using reader As SqlDataReader = command.ExecuteReader()
+                If reader.Read() Then
+                    Dim WithResCount As Integer = reader("WithRes")
+                    Dim NoResCount As Integer = reader("NoRes")
+                    Console.WriteLine("With response: " & WithResCount & vbNewLine &
+                                      "No Response: " & NoResCount)
+
+                    WithResCount = NoResCount - WithResCount
+                    PhaseFourViewing_Form.lblTotal.Text = WithResCount '& " out of " & NoResCount
+                End If
+            End Using
+        End Using
+
+        ConClose()
+
+    End Sub
+
 
     '=============================< PhaseFour_Form Code >=========================
 
@@ -2968,6 +3707,7 @@ Module Query_Module
             .DataGridView1.Columns("P3_HC_Remarks_1").HeaderText = "HC Remarks"
             .DataGridView1.Columns("P3_Status_1").HeaderText = "Status"
             .DataGridView1.Columns("P3_SAP_Total_Hrs_1").HeaderText = "Received-to-SAP Entry Duration(hrs)"
+            .DataGridView1.Columns("P3_CompletedBy_1").HeaderText = "Completed By"
 
             '===============< Buyer's Response 1 >==============
 
@@ -2988,6 +3728,7 @@ Module Query_Module
             .DataGridView1.Columns("P3_HC_Remarks_2").HeaderText = "HC Remarks"
             .DataGridView1.Columns("P3_Status_2").HeaderText = "Status"
             .DataGridView1.Columns("P3_SAP_Total_Hrs_2").HeaderText = "Received-to-SAP Entry Duration(hrs)"
+            .DataGridView1.Columns("P3_CompletedBy_2").HeaderText = "Completed By"
 
             '===============< Buyer's Response 2 >==============
 
@@ -3009,6 +3750,7 @@ Module Query_Module
             .DataGridView1.Columns("P3_HC_Remarks_3").HeaderText = "HC Remarks"
             .DataGridView1.Columns("P3_Status_3").HeaderText = "Status"
             .DataGridView1.Columns("P3_SAP_Total_Hrs_3").HeaderText = "Received-to-SAP Entry Duration(hrs)"
+            .DataGridView1.Columns("P3_CompletedBy_3").HeaderText = "Completed By"
 
             '===============< Buyer's Response 3 >==============
 
@@ -3023,10 +3765,14 @@ Module Query_Module
             .DataGridView1.Columns("Pro2_Finance_RecDate").HeaderText = "Finance Receive Date"
             .DataGridView1.Columns("Pro2_Finance_Total_Hrs").HeaderText = "Received-to-Finance Duration(hrs)"
             .DataGridView1.Columns("Pro2_Finance_Status").HeaderText = "Status"
+            .DataGridView1.Columns("Pro2_Finance_Receiver").HeaderText = "Received By"
+            .DataGridView1.Columns("Pro2_Finance_Remarks").HeaderText = "Receiving Remarks"
 
             .DataGridView1.Columns("Pro2_Logistics_RecDate").HeaderText = "Logistic Receive Date"
             .DataGridView1.Columns("Pro2_Logistics_Total_Hrs").HeaderText = "Received-to-Logistic Duration(hrs)"
             .DataGridView1.Columns("Pro2_Logistics_Status").HeaderText = "Status"
+            .DataGridView1.Columns("Pro2_Logistics_Receiver").HeaderText = "Received By"
+            .DataGridView1.Columns("Pro2_Logistics_Remarks").HeaderText = "Receiving Remarks"
 
             .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
 
@@ -3076,6 +3822,7 @@ Module Query_Module
             .DataGridView1.Columns("P3_HC_Remarks_1").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
             .DataGridView1.Columns("P3_Status_1").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
             .DataGridView1.Columns("P3_SAP_Total_Hrs_1").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+            .DataGridView1.Columns("P3_CompletedBy_1").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
 
             .DataGridView1.Columns("P4_DateTime_1").HeaderCell.Style.BackColor = Color.FromArgb(211, 84, 0)
             .DataGridView1.Columns("P4_ReceivedDate_1").HeaderCell.Style.BackColor = Color.FromArgb(211, 84, 0)
@@ -3092,6 +3839,7 @@ Module Query_Module
             .DataGridView1.Columns("P3_HC_Remarks_2").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
             .DataGridView1.Columns("P3_Status_2").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
             .DataGridView1.Columns("P3_SAP_Total_Hrs_2").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+            .DataGridView1.Columns("P3_CompletedBy_2").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
 
             .DataGridView1.Columns("P4_DateTime_2").HeaderCell.Style.BackColor = Color.FromArgb(211, 84, 0)
             .DataGridView1.Columns("P4_ReceivedDate_2").HeaderCell.Style.BackColor = Color.FromArgb(211, 84, 0)
@@ -3108,6 +3856,7 @@ Module Query_Module
             .DataGridView1.Columns("P3_HC_Remarks_3").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
             .DataGridView1.Columns("P3_Status_3").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
             .DataGridView1.Columns("P3_SAP_Total_Hrs_3").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
+            .DataGridView1.Columns("P3_CompletedBy_3").HeaderCell.Style.BackColor = Color.FromArgb(9, 132, 227)
 
             .DataGridView1.Columns("P4_DateTime_3").HeaderCell.Style.BackColor = Color.FromArgb(211, 84, 0)
             .DataGridView1.Columns("P4_ReceivedDate_3").HeaderCell.Style.BackColor = Color.FromArgb(211, 84, 0)
@@ -3119,10 +3868,14 @@ Module Query_Module
             .DataGridView1.Columns("Pro2_Finance_RecDate").HeaderCell.Style.BackColor = Color.FromArgb(142, 68, 173)
             .DataGridView1.Columns("Pro2_Finance_Total_Hrs").HeaderCell.Style.BackColor = Color.FromArgb(142, 68, 173)
             .DataGridView1.Columns("Pro2_Finance_Status").HeaderCell.Style.BackColor = Color.FromArgb(142, 68, 173)
+            .DataGridView1.Columns("Pro2_Finance_Receiver").HeaderCell.Style.BackColor = Color.FromArgb(142, 68, 173)
+            .DataGridView1.Columns("Pro2_Finance_Remarks").HeaderCell.Style.BackColor = Color.FromArgb(142, 68, 173)
 
             .DataGridView1.Columns("Pro2_Logistics_RecDate").HeaderCell.Style.BackColor = Color.FromArgb(44, 62, 80)
             .DataGridView1.Columns("Pro2_Logistics_Total_Hrs").HeaderCell.Style.BackColor = Color.FromArgb(44, 62, 80)
             .DataGridView1.Columns("Pro2_Logistics_Status").HeaderCell.Style.BackColor = Color.FromArgb(44, 62, 80)
+            .DataGridView1.Columns("Pro2_Logistics_Receiver").HeaderCell.Style.BackColor = Color.FromArgb(44, 62, 80)
+            .DataGridView1.Columns("Pro2_Logistics_Remarks").HeaderCell.Style.BackColor = Color.FromArgb(44, 62, 80)
 
             ' Style alternating row colors
             .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
@@ -3178,17 +3931,17 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         ORDER BY P1_DateTime DESC"
 
                 'P4_DateTime_1, P4_ReceivedDate_1, P4_SAPDocNum_1, P4_POnum_1, P4_Remarks_1, P4_Supplier_1, P4_AWBBL_1, P4_Response_1 
@@ -3342,25 +4095,73 @@ Module Query_Module
             If Dbconnection.State = ConnectionState.Open Then
                 command.Connection = Dbconnection
 
-                command.CommandText = "SELECT 
+                Select Case RA_Summary_byCateg
+                    Case 1
+
+                        command.CommandText = "SELECT 
                                             ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, 
                                             P1_DocPO, P1_InvoiceNum, P1_DRnum, P1_PEZA, P1_AWBBL,
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status  
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
+                                        WHERE P1_DateTime BETWEEN @StartDate AND @EndDate AND P1_Category LIKE 'Warehouse'
+                                        ORDER BY P1_DateTime DESC"
+
+                    Case 2
+
+                        command.CommandText = "SELECT 
+                                            ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, 
+                                            P1_DocPO, P1_InvoiceNum, P1_DRnum, P1_PEZA, P1_AWBBL,
+                                            P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
+                                            P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
+                                            P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
+                                            P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
+                                            P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
+                                            P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
+                                            P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
+                                            P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
+                                        WHERE P1_DateTime BETWEEN @StartDate AND @EndDate AND P1_Category LIKE 'Spare Parts'
+                                        ORDER BY P1_DateTime DESC"
+
+                    Case 3
+                        command.CommandText = "SELECT 
+                                            ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, 
+                                            P1_DocPO, P1_InvoiceNum, P1_DRnum, P1_PEZA, P1_AWBBL,
+                                            P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
+                                            P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
+                                            P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
+                                            P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
+                                            P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
+                                            P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
+                                            P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
+                                            P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
                                         FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         ORDER BY P1_DateTime DESC"
+
+                End Select
 
                 Dim startDate As DateTime = Summary_Form.dtpStartDate.Value.Date
                 Dim endDate As DateTime = Summary_Form.dtpEndDate.Value.Date.AddDays(1)
@@ -3410,16 +4211,16 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status  
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
                                         FROM ReceivingSystem_MasterList_tb WHERE P1_Category LIKE '" & Category & "' 
                                         ORDER BY P1_DateTime DESC"
 
@@ -3460,22 +4261,22 @@ Module Query_Module
             If Dbconnection.State = ConnectionState.Open Then
                 command.Connection = Dbconnection
 
-                command.CommandText = "SELECT TOP 100
+                command.CommandText = "SELECT TOP 15
                                             ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, 
                                             P1_DocPO, P1_InvoiceNum, P1_DRnum, P1_PEZA, P1_AWBBL,
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status  
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
                                         FROM ReceivingSystem_MasterList_tb WHERE P1_Category LIKE '" & Category & "' 
                                         ORDER BY P1_DateTime DESC"
 
@@ -3524,17 +4325,17 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @Controls  AND P1_Category = 'Warehouse' 
                                         ORDER BY P1_DateTime DESC"
@@ -3546,17 +4347,17 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @Controls  AND P1_Category = 'Spare Parts' 
                                         ORDER BY P1_DateTime ASC"
@@ -3568,16 +4369,16 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
                                         FROM ReceivingSystem_MasterList_tb
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @Controls 
@@ -3636,17 +4437,17 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @Controls  AND P1_Category = 'Warehouse' 
                                         AND " & DocNumColumn2 & " LIKE @Controls2 
@@ -3659,17 +4460,17 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @Controls  AND P1_Category = 'Spare Parts' 
                                         AND " & DocNumColumn2 & " LIKE @Controls2 
@@ -3682,17 +4483,17 @@ Module Query_Module
                                             P1_ReceiverEmail, P1_ReceivedBy, P1_EnteredBy, P1_Remarks, P2_DateTime,
                                             P2_TotalTime, P2_PickupBy, P2_EndorseBy, P2_Status, P2_Remarks,
                                             P3_SAPDocNum_1, P3_POnum_1, P3_Remarks_1, P3_DateTime_1, P3_HoldCode_1,
-                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, 
+                                            P3_BuyersEmail_1, P3_HC_Remarks_1, P3_Status_1, P3_SAP_Total_Hrs_1, P3_CompletedBy_1, 
                                             P4_DateTime_1, P4_ReceivedDate_1, P4_POnum_1, P4_Response_1, P4_Response_Total_Hrs_1, 
                                             P3_SAPDocNum_2, P3_POnum_2, P3_Remarks_2, P3_DateTime_2,
-                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2,
+                                            P3_HoldCode_2, P3_BuyersEmail_2, P3_HC_Remarks_2, P3_Status_2, P3_SAP_Total_Hrs_2, P3_CompletedBy_2, 
                                             P4_DateTime_2, P4_ReceivedDate_2, P4_POnum_2, P4_Response_2, P4_Response_Total_Hrs_2, 
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
-                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
+                                            P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3, P3_CompletedBy_3, 
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @Controls 
                                         AND " & DocNumColumn2 & " LIKE @Controls2 
@@ -3761,9 +4562,9 @@ Module Query_Module
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
                                             P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @TextForSearch 
                                         AND P1_ReceiverEmail LIKE @Receiver 
@@ -3786,9 +4587,9 @@ Module Query_Module
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
                                             P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @TextForSearch 
                                         AND P1_ReceiverEmail LIKE @Receiver 
@@ -3810,9 +4611,9 @@ Module Query_Module
                                             P3_SAPDocNum_3, P3_POnum_3, P3_Remarks_3,
                                             P3_DateTime_3, P3_HoldCode_3, P3_BuyersEmail_3, P3_HC_Remarks_3, P3_Status_3, P3_SAP_Total_Hrs_3,
                                             P4_DateTime_3, P4_ReceivedDate_3, P4_POnum_3, P4_Response_3, P4_Response_Total_Hrs_3, 
-                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, 
-                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status 
-                                        FROM ReceivingSystem_MasterList_tb
+                                            Pro2_Finance_RecDate, Pro2_Finance_Total_Hrs, Pro2_Finance_Status, Pro2_Finance_Receiver, Pro2_Finance_Remarks,
+                                            Pro2_Logistics_RecDate, Pro2_Logistics_Total_Hrs, Pro2_Logistics_Status, Pro2_Logistics_Receiver, Pro2_Logistics_Remarks 
+                                        FROM ReceivingSystem_MasterList_tb 
                                         WHERE P1_DateTime BETWEEN @StartDate AND @EndDate 
                                         AND " & DocNumColumn & " LIKE @TextForSearch 
                                         AND P1_ReceiverEmail LIKE @Receiver 
@@ -4033,7 +4834,7 @@ Module Query_Module
 
     '=============================< Project2_Form Code >=========================
 
-    Sub Show_Project2(StatusColumn As String)
+    Sub Show_Project2_All(StatusColumn As String, RemarksColumn As String)
         Dim command As New SqlCommand("", Dbconnection)
         Dim table As New DataTable
 
@@ -4052,12 +4853,42 @@ Module Query_Module
             '                       (P3_Status_3 = 'Complete') 
             '                   ORDER BY P1_DateTime DESC"
 
-            command.CommandText = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
-                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
-                                    "FROM ReceivingSystem_MasterList_tb " &
-                                    "WHERE " & StatusColumn & " = 0 AND " &
-                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
-                                    "ORDER BY P1_DateTime DESC"
+            Dim SectionName As String = ""
+
+            Select Case Project2_Categ_ID
+                Case 1 ' Warehouse
+
+                    SectionName = "Warehouse"
+
+                    command.CommandText = "SELECT ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & " " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND P1_Category = @section AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+
+                Case 2 ' Spare Parts
+
+                    SectionName = "Spare Parts"
+
+                    command.CommandText = "SELECT ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & " " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND P1_Category = @section AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+
+                Case 3 'All
+                    command.CommandText = "SELECT ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & " " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+
+            End Select
+
+            command.Parameters.AddWithValue("@section", SectionName)
 
             Dim rdr As SqlDataReader = command.ExecuteReader()
             table.Load(rdr)
@@ -4077,11 +4908,15 @@ Module Query_Module
 
                 ' Rename column headers
                 .DataGridView1.Columns("ID").Visible = False
-                .DataGridView1.Columns("P1_DateTime").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
                 .DataGridView1.Columns(StatusColumn).HeaderText = "Receive"
                 .DataGridView1.Columns(StatusColumn).AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
                 '.DataGridView1.Columns("P1_DelType").Visible = False
                 '.DataGridView1.Columns("P2_Status").Visible = False
+
+                .DataGridView1.Columns("P1_DateTime").ReadOnly = True
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+
                 .DataGridView1.Columns("P1_DelType").ReadOnly = True
                 .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
 
@@ -4113,12 +4948,296 @@ Module Query_Module
                 .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
 
                 .DataGridView1.Columns("P1_Remarks").ReadOnly = True
-                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
+
+                .DataGridView1.Columns(RemarksColumn).ReadOnly = True
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
 
                 .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
 
                 .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Show_Project2(StatusColumn As String, RemarksColumn As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            'command.CommandText = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_DocPO, P1_InvoiceNum, 
+            '                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
+            '                  "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 0 
+            '                   AND 
+            '                       (P3_Status_1 = 'Complete') OR 
+            '                       (P3_Status_2 = 'Complete') OR 
+            '                       (P3_Status_3 = 'Complete') 
+            '                   ORDER BY P1_DateTime DESC"
+
+            Dim SectionName As String = ""
+
+            Select Case Project2_Categ_ID
+                Case 1 ' Warehouse
+
+                    SectionName = "Warehouse"
+
+                    command.CommandText = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                    "FROM ReceivingSystem_MasterList_tb " &
+                                    "WHERE " & StatusColumn & " = 0 AND P1_Category = @section AND " &
+                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                    "ORDER BY P1_DateTime DESC"
+
+                Case 2 ' Spare Parts
+                    SectionName = "Spare Parts"
+
+                    command.CommandText = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                    "FROM ReceivingSystem_MasterList_tb " &
+                                    "WHERE " & StatusColumn & " = 0 AND P1_Category = @section AND " &
+                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                    "ORDER BY P1_DateTime DESC"
+
+                Case 3 ' all
+
+                    command.CommandText = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+
+            End Select
+
+            command.Parameters.AddWithValue("@section", SectionName)
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            Project2_Form.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In Project2_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With Project2_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
+                .DataGridView1.Columns(StatusColumn).HeaderText = "Receive"
+                .DataGridView1.Columns(StatusColumn).AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+                '.DataGridView1.Columns("P1_DelType").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+
+                .DataGridView1.Columns("P1_DateTime").ReadOnly = True
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+
+                .DataGridView1.Columns("P1_DelType").ReadOnly = True
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
+
+                .DataGridView1.Columns("P1_Supplier").ReadOnly = True
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+
+                .DataGridView1.Columns("P1_Category").ReadOnly = True
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+
+                .DataGridView1.Columns("P1_Origin").ReadOnly = True
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+
+                .DataGridView1.Columns("P1_DocPO").ReadOnly = True
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+
+                .DataGridView1.Columns("P1_InvoiceNum").ReadOnly = True
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice #"
+
+                .DataGridView1.Columns("P1_DRnum").ReadOnly = True
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR #"
+
+                .DataGridView1.Columns("P1_PEZA").ReadOnly = True
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+
+                .DataGridView1.Columns("P1_AWBBL").ReadOnly = True
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+
+                .DataGridView1.Columns("P1_ReceiverEmail").ReadOnly = True
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
+
+                .DataGridView1.Columns("P1_Remarks").ReadOnly = True
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
+
+                .DataGridView1.Columns(RemarksColumn).ReadOnly = True
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
+
+                .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Show_Project2_DeptSearch(StatusColumn As String, Suppl As String, RemarksColumn As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            'command.CommandText = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_DocPO, P1_InvoiceNum, 
+            '                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
+            '                  "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 0 
+            '                   AND 
+            '                       (P3_Status_1 = 'Complete') OR 
+            '                       (P3_Status_2 = 'Complete') OR 
+            '                       (P3_Status_3 = 'Complete') 
+            '                   ORDER BY P1_DateTime DESC"
+
+            Dim SectionName As String = ""
+
+            Select Case Project2_Categ_ID
+                Case 1 ' Warehouse
+
+                    SectionName = "Warehouse"
+
+                    command.CommandText = "SELECT ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND " & Suppl & " LIKE @dept AND P1_Category = @section AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+
+                Case 2 ' Spare Parts
+                    SectionName = "Spare Parts"
+
+                    command.CommandText = "SELECT ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND " & Suppl & " LIKE @dept AND P1_Category = @section AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+
+                Case 3 'All
+                    command.CommandText = "SELECT ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND " & Suppl & " LIKE @dept AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+            End Select
+
+
+            command.Parameters.AddWithValue("@section", SectionName)
+            command.Parameters.AddWithValue("@dept", "%" & Project2_Form.cboSupplier.Text & "%")
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            Project2_Form.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In Project2_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With Project2_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
+                .DataGridView1.Columns(StatusColumn).HeaderText = "Receive"
+                .DataGridView1.Columns(StatusColumn).AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+                '.DataGridView1.Columns("P1_DelType").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+
+                .DataGridView1.Columns("P1_DateTime").ReadOnly = True
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+
+                .DataGridView1.Columns("P1_DelType").ReadOnly = True
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
+
+                .DataGridView1.Columns("P1_Supplier").ReadOnly = True
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+
+                .DataGridView1.Columns("P1_Category").ReadOnly = True
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+
+                .DataGridView1.Columns("P1_Origin").ReadOnly = True
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+
+                .DataGridView1.Columns("P1_DocPO").ReadOnly = True
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+
+                .DataGridView1.Columns("P1_InvoiceNum").ReadOnly = True
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice #"
+
+                .DataGridView1.Columns("P1_DRnum").ReadOnly = True
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR #"
+
+                .DataGridView1.Columns("P1_PEZA").ReadOnly = True
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+
+                .DataGridView1.Columns("P1_AWBBL").ReadOnly = True
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+
+                .DataGridView1.Columns("P1_ReceiverEmail").ReadOnly = True
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
+
+                .DataGridView1.Columns("P1_Remarks").ReadOnly = True
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
+
+                .DataGridView1.Columns(RemarksColumn).ReadOnly = True
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
+
+                .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
 
                 ' Style alternating row colors
                 .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
@@ -4180,7 +5299,7 @@ Module Query_Module
     '    End Try
     'End Sub
 
-    Sub UpdateCheckedRows(Pro2_Status As String, Pro2_Indicator As String, Pro2_Total_Hrs As String, Pro2_RecDate As String)
+    Sub UpdateCheckedRows(Pro2_Status As String, Pro2_Indicator As String, Pro2_Total_Hrs As String, Pro2_RecDate As String, Pro2_Receiver As String)
         Try
             Dim anyRowUpdated As Boolean = False
 
@@ -4213,12 +5332,14 @@ Module Query_Module
                                     Pro2_Indicator & " = 1, " &
                                     Pro2_Status & " = 'Received', " &
                                     Pro2_Total_Hrs & " = @total, " &
-                                    Pro2_RecDate & " = @dt " &
+                                    Pro2_RecDate & " = @dt, " &
+                                    Pro2_Receiver & " = @rec " &
                                     "WHERE ID = @id"
 
                     Using cmd As New SqlCommand(sql, Dbconnection)
                         cmd.Parameters.AddWithValue("@total", TotalHrs)
                         cmd.Parameters.AddWithValue("@dt", dt)
+                        cmd.Parameters.AddWithValue("@rec", User)
                         cmd.Parameters.AddWithValue("@id", rowId)
 
                         cmd.ExecuteNonQuery()
@@ -4239,9 +5360,9 @@ Module Query_Module
             ' Refresh based on trigger
             Select Case Project2_Trig
                 Case 1
-                    Show_Project2("Pro2_Finance_Indicator")
+                    Show_Project2("Pro2_Finance_Indicator", "Pro2_Finance_Remarks")
                 Case 2
-                    Show_Project2("Pro2_Logistics_Indicator")
+                    Show_Project2("Pro2_Logistics_Indicator", "Pro2_Logistics_Remarks")
             End Select
 
         Catch ex As Exception
@@ -4250,13 +5371,16 @@ Module Query_Module
         End Try
     End Sub
 
-    Sub Show_Project2_TextSearch(StatusColumn As String, FilterColumn As String)
+    Dim Project2_TextQuery As String
 
+    Sub Show_Project2_TextSearch(StatusColumn As String, FilterColumn As String, RemarksColumn As String)
+
+        Dim SectionName As String = ""
 
         Try
             Dim Data As New DataTable
             Dim adap As New SqlDataAdapter
-            Dim query As String
+            'Dim query As String
 
             If Project2_Form.txtSearch.Text = "" Or Project2_Form.txtSearch.Text = "Type here..." Then
                 '    query = "SELECT NMR, ProductionLotNumber, EQPDescription, TrackOutTime, ReedType, FORMAT(Qty, 'N0') as Qty, Description, LotCode 
@@ -4266,23 +5390,80 @@ Module Query_Module
                 '           FROM WIPM_Data_tb 
                 '           WHERE EQPDescription LIKE '%ANNEAL%' AND ProductionLotNumber LIKE @Search Order by TrackOutTime ASC"
 
-                query = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
-                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
+                Select Case Project2_Categ_ID
+                    Case 1 ' Warehouse
+
+                        SectionName = "Warehouse"
+
+                        Project2_TextQuery = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND P1_Category = @section AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+
+                    Case 2 ' Spare Parts
+                        SectionName = "Spare Parts"
+
+                        Project2_TextQuery = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
                                     "FROM ReceivingSystem_MasterList_tb " &
-                                    "WHERE " & StatusColumn & " = 0 AND " &
+                                    "WHERE " & StatusColumn & " = 0 AND P1_Category = @section AND " &
                                     "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
                                     "ORDER BY P1_DateTime DESC"
+
+                    Case 3 'All
+                        Project2_TextQuery = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                   "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                   "FROM ReceivingSystem_MasterList_tb " &
+                                   "WHERE " & StatusColumn & " = 0 AND " &
+                                   "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                   "ORDER BY P1_DateTime DESC"
+                End Select
+
             Else
 
-                query = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
-                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
-                                    "FROM ReceivingSystem_MasterList_tb " &
-                                    "WHERE " & StatusColumn & " = 0 AND " & FilterColumn & " LIKE @Search AND " &
-                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
-                                    "ORDER BY P1_DateTime DESC"
+                Select Case Project2_Categ_ID
+                    Case 1 ' Warehouse
+
+                        SectionName = "Warehouse"
+
+
+                        Project2_TextQuery = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                            "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                            "FROM ReceivingSystem_MasterList_tb " &
+                                            "WHERE " & StatusColumn & " = 0 AND " & FilterColumn & " LIKE @Search AND P1_Category = @section AND " &
+                                            "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                            "ORDER BY P1_DateTime DESC"
+
+                    Case 2 ' Spare Parts
+
+                        SectionName = "Spare Parts"
+
+
+                        Project2_TextQuery = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                            "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                            "FROM ReceivingSystem_MasterList_tb " &
+                                            "WHERE " & StatusColumn & " = 0 AND " & FilterColumn & " LIKE @Search AND P1_Category = @section AND " &
+                                            "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                            "ORDER BY P1_DateTime DESC"
+
+                    Case 3 'All
+
+                        Project2_TextQuery = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                            "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                            "FROM ReceivingSystem_MasterList_tb " &
+                                            "WHERE " & StatusColumn & " = 0 AND " & FilterColumn & " LIKE @Search AND " &
+                                            "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                            "ORDER BY P1_DateTime DESC"
+
+                End Select
+
             End If
 
-            adap = New SqlDataAdapter(query, Dbconnection)
+            adap = New SqlDataAdapter(Project2_TextQuery, Dbconnection)
+
+            adap.SelectCommand.Parameters.AddWithValue("@section", SectionName)
 
             If Project2_Form.txtSearch.Text <> "" Then
                 adap.SelectCommand.Parameters.AddWithValue("@Search", "%" & Project2_Form.txtSearch.Text & "%")
@@ -4307,11 +5488,15 @@ Module Query_Module
 
                 ' Rename column headers
                 .DataGridView1.Columns("ID").Visible = False
-                .DataGridView1.Columns("P1_DateTime").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
                 .DataGridView1.Columns(StatusColumn).HeaderText = "Receive"
                 .DataGridView1.Columns(StatusColumn).AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
                 '.DataGridView1.Columns("P1_DelType").Visible = False
                 '.DataGridView1.Columns("P2_Status").Visible = False
+
+                .DataGridView1.Columns("P1_DateTime").ReadOnly = True
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+
                 .DataGridView1.Columns("P1_DelType").ReadOnly = True
                 .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
 
@@ -4343,12 +5528,16 @@ Module Query_Module
                 .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
 
                 .DataGridView1.Columns("P1_Remarks").ReadOnly = True
-                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
+
+                .DataGridView1.Columns(RemarksColumn).ReadOnly = True
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
 
                 .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
 
                 .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
 
                 ' Style alternating row colors
                 .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
@@ -4366,6 +5555,267 @@ Module Query_Module
             ConClose()
         End Try
     End Sub
+
+    Sub Get_Project2_Supplier_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT SupplierName, Vendor FROM ReceivingSystem_Supplier_tb ORDER BY SupplierName ASC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("SupplierName").ToString() & " - " & Data.Tables(0).Rows(i)("Vendor").ToString()
+                column.Add(fullName)
+
+            Next
+
+            Project2_Form.cboSupplier.AutoCompleteSource = AutoCompleteSource.CustomSource
+            Project2_Form.cboSupplier.AutoCompleteCustomSource = column
+            Project2_Form.cboSupplier.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    '-- by category
+
+    Sub Show_Project2_byCategory(StatusColumn As String, RemarksColumn As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            'command.CommandText = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_DocPO, P1_InvoiceNum, 
+            '                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
+            '                  "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 0 
+            '                   AND 
+            '                       (P3_Status_1 = 'Complete') OR 
+            '                       (P3_Status_2 = 'Complete') OR 
+            '                       (P3_Status_3 = 'Complete') 
+            '                   ORDER BY P1_DateTime DESC"
+
+            command.CommandText = "SELECT TOP 20 ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                    "FROM ReceivingSystem_MasterList_tb " &
+                                    "WHERE " & StatusColumn & " = 0 AND " &
+                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                    "ORDER BY P1_DateTime DESC"
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            Project2_Form.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In Project2_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With Project2_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
+                .DataGridView1.Columns(StatusColumn).HeaderText = "Receive"
+                .DataGridView1.Columns(StatusColumn).AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+                '.DataGridView1.Columns("P1_DelType").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+
+                .DataGridView1.Columns("P1_DateTime").ReadOnly = True
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+
+                .DataGridView1.Columns("P1_DelType").ReadOnly = True
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
+
+                .DataGridView1.Columns("P1_Supplier").ReadOnly = True
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+
+                .DataGridView1.Columns("P1_Category").ReadOnly = True
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+
+                .DataGridView1.Columns("P1_Origin").ReadOnly = True
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+
+                .DataGridView1.Columns("P1_DocPO").ReadOnly = True
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+
+                .DataGridView1.Columns("P1_InvoiceNum").ReadOnly = True
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice #"
+
+                .DataGridView1.Columns("P1_DRnum").ReadOnly = True
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR #"
+
+                .DataGridView1.Columns("P1_PEZA").ReadOnly = True
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+
+                .DataGridView1.Columns("P1_AWBBL").ReadOnly = True
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+
+                .DataGridView1.Columns("P1_ReceiverEmail").ReadOnly = True
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
+
+                .DataGridView1.Columns("P1_Remarks").ReadOnly = True
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
+
+                .DataGridView1.Columns(RemarksColumn).ReadOnly = True
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
+
+                .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Show_Project2_DeptSearch_byCategory(StatusColumn As String, Suppl As String, RemarksColumn As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            'command.CommandText = "SELECT ID, P1_DateTime, " & StatusColumn & ", P1_DelType, P1_Supplier, P1_Category, P1_DocPO, P1_InvoiceNum, 
+            '                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks " &
+            '                  "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 0 
+            '                   AND 
+            '                       (P3_Status_1 = 'Complete') OR 
+            '                       (P3_Status_2 = 'Complete') OR 
+            '                       (P3_Status_3 = 'Complete') 
+            '                   ORDER BY P1_DateTime DESC"
+
+            command.CommandText = "SELECT ID, " & StatusColumn & ", P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, " &
+                                    "P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " & RemarksColumn & "  " &
+                                    "FROM ReceivingSystem_MasterList_tb " &
+                                    "WHERE " & StatusColumn & " = 0 AND " & Suppl & " LIKE @dept AND " &
+                                    "(P3_Status_1 = 'Complete' OR P3_Status_2 = 'Complete' OR P3_Status_3 = 'Complete') " &
+                                    "ORDER BY P1_DateTime DESC"
+
+            command.Parameters.AddWithValue("@dept", "%" & Project2_Form.cboSupplier.Text & "%")
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            Project2_Form.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In Project2_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With Project2_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
+                .DataGridView1.Columns(StatusColumn).HeaderText = "Receive"
+                .DataGridView1.Columns(StatusColumn).AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+                '.DataGridView1.Columns("P1_DelType").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+
+                .DataGridView1.Columns("P1_DateTime").ReadOnly = True
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+
+                .DataGridView1.Columns("P1_DelType").ReadOnly = True
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
+
+                .DataGridView1.Columns("P1_Supplier").ReadOnly = True
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+
+                .DataGridView1.Columns("P1_Category").ReadOnly = True
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+
+                .DataGridView1.Columns("P1_Origin").ReadOnly = True
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+
+                .DataGridView1.Columns("P1_DocPO").ReadOnly = True
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+
+                .DataGridView1.Columns("P1_InvoiceNum").ReadOnly = True
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice #"
+
+                .DataGridView1.Columns("P1_DRnum").ReadOnly = True
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR #"
+
+                .DataGridView1.Columns("P1_PEZA").ReadOnly = True
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+
+                .DataGridView1.Columns("P1_AWBBL").ReadOnly = True
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+
+                .DataGridView1.Columns("P1_ReceiverEmail").ReadOnly = True
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
+
+                .DataGridView1.Columns("P1_Remarks").ReadOnly = True
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
+
+                .DataGridView1.Columns(RemarksColumn).ReadOnly = True
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
+
+                .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
 
     '=============================< Project2Receiving_Form Code >=========================
     Public Project2_ID As Integer
@@ -4459,9 +5909,9 @@ Module Query_Module
 
             Select Case Project2_Trig
                 Case 1
-                    Show_Project2("Pro2_Finance_Status")
+                    Show_Project2("Pro2_Finance_Status", "Pro2_Finance_Remarks")
                 Case 2
-                    Show_Project2("Pro2_Logistics_Status")
+                    Show_Project2("Pro2_Logistics_Status", "Pro2_Logistics_Remarks")
             End Select
 
             Project2Receiving_Form.txtPO.Clear()
@@ -4475,6 +5925,82 @@ Module Query_Module
         End Try
     End Sub
 
+    '=============================< Project2RecRemarks_Form Code >=========================
+
+    Sub Project2_AddRemarks(Pro2_Remarks As String)
+        Try
+
+            Dim Remrks As String = Project2RecRemarks_Form.txtRemarks.Text
+
+            Dim query As String = "UPDATE ReceivingSystem_MasterList_tb SET  " & Pro2_Remarks & " = @remarks " &
+                              "WHERE ID = @id"
+
+            Using command As New SqlCommand(query, Dbconnection)
+                command.Parameters.AddWithValue("@remarks", Remrks)
+                command.Parameters.AddWithValue("@id", Project2_ID)
+
+                ConOpen()
+                command.ExecuteNonQuery()
+            End Using
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+        Finally
+
+            If Not String.IsNullOrEmpty(Project2_Form.cboSupplier.Text) And String.IsNullOrEmpty(Project2_Form.txtSearch.Text) Then
+                Select Case Project2_Trig
+                    Case 1
+                        Show_Project2_DeptSearch("Pro2_Finance_Indicator", "P1_Supplier", "Pro2_Finance_Remarks")
+                    Case 2
+                        Show_Project2_DeptSearch("Pro2_Logistics_Indicator", "P1_Supplier", "Pro2_Finance_Remarks")
+                End Select
+
+            ElseIf String.IsNullOrEmpty(Project2_Form.cboSupplier.Text) And Not String.IsNullOrEmpty(Project2_Form.txtSearch.Text) Then
+
+                Select Case Project2_Trig
+                    Case 1 ' 1 = Finance
+
+                        Select Case Project2_Form.cboSearch.Text
+
+                            Case "Invoice #"
+                                Show_Project2_TextSearch("Pro2_Finance_Indicator", "P1_InvoiceNum", "Pro2_Finance_Remarks")
+                            Case "DR #"
+                                Show_Project2_TextSearch("Pro2_Finance_Indicator", "P1_DRnum", "Pro2_Finance_Remarks")
+                            Case "AWB/BL"
+                                Show_Project2_TextSearch("Pro2_Finance_Indicator", "P1_AWBBL", "Pro2_Finance_Remarks")
+
+                        End Select
+
+                    Case 2 ' 2 = Logistics
+
+                        Select Case Project2_Form.cboSearch.Text
+
+                            Case "Invoice #"
+                                Show_Project2_TextSearch("Pro2_Logistics_Indicator", "P1_InvoiceNum", "Pro2_Logistics_Remarks")
+                            Case "DR #"
+                                Show_Project2_TextSearch("Pro2_Logistics_Indicator", "P1_DRnum", "Pro2_Logistics_Remarks")
+                            Case "AWB/BL"
+                                Show_Project2_TextSearch("Pro2_Logistics_Indicator", "P1_AWBBL", "Pro2_Logistics_Remarks")
+
+                        End Select
+
+                End Select
+
+            Else
+                Select Case Project2_Trig
+                    Case 1
+                        Show_Project2("Pro2_Finance_Indicator", "Pro2_Finance_Remarks")
+                    Case 2
+                        Show_Project2("Pro2_Logistics_Indicator", "Pro2_Logistics_Remarks")
+                End Select
+            End If
+
+            Project2RecRemarks_Form.txtRemarks.Clear()
+
+            Project2RecRemarks_Form.Close()
+
+        End Try
+    End Sub
 
     '=============================< Project2ReceivedDocs_Form Code >=========================
 
@@ -4550,7 +6076,7 @@ Module Query_Module
         ConClose()
     End Sub
 
-    Sub Show_Project2_RcvdDocs_ByDate(StatusColumn As String, DocsStatus As String, RcvdDate As String)
+    Sub Show_Project2_RcvdDocs_ByDate(StatusColumn As String, DocsStatus As String, RcvdDate As String, Receiver As String, RemarksColumn As String)
         Dim command As New SqlCommand("", Dbconnection)
         Dim table As New DataTable
 
@@ -4560,17 +6086,48 @@ Module Query_Module
         If Dbconnection.State = ConnectionState.Open Then
             command.Connection = Dbconnection
 
-            command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+            Dim SectionName As String = ""
+
+            Select Case Project2_RecDocsCateg_ID
+                Case 1 ' Warehouse
+
+                    SectionName = "Warehouse"
+
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
                                P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
-                               "" & DocsStatus & ", " & RcvdDate & " " &
-                              "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 1 
+                              "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & ", " & RemarksColumn & "  " &
+                             "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 1 AND P1_Category = @section 
                                AND " & RcvdDate & "  BETWEEN @StartDate AND @EndDate 
                                ORDER BY " & RcvdDate & " DESC"
+
+                Case 2 ' Spare Parts
+                    SectionName = "Spare Parts"
+
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                                "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & ", " & RemarksColumn & "  " &
+                               "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 1 AND P1_Category = @section 
+                               AND " & RcvdDate & "  BETWEEN @StartDate AND @EndDate 
+                               ORDER BY " & RcvdDate & " DESC"
+
+
+                Case 3 ' all
+
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                              "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & ", " & RemarksColumn & "  " &
+                             "FROM ReceivingSystem_MasterList_tb WHERE " & StatusColumn & " = 1 
+                               AND " & RcvdDate & "  BETWEEN @StartDate AND @EndDate 
+                               ORDER BY " & RcvdDate & " DESC"
+
+            End Select
 
             Dim startDate As DateTime = Project2ReceivedDocs_Form.dtpStartDate.Value.Date
             Dim endDate As DateTime = Project2ReceivedDocs_Form.dtpEndDate.Value.Date.AddDays(1)
             command.Parameters.AddWithValue("@StartDate", startDate)
             command.Parameters.AddWithValue("@EndDate", endDate)
+            command.Parameters.AddWithValue("@section", SectionName)
+
 
             Dim rdr As SqlDataReader = command.ExecuteReader()
             table.Load(rdr)
@@ -4601,17 +6158,20 @@ Module Query_Module
                 .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
                 .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
                 .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
-                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
 
                 .DataGridView1.Columns(DocsStatus).HeaderText = "Document Status"
                 .DataGridView1.Columns(RcvdDate).HeaderText = "Received Date"
-
+                .DataGridView1.Columns(Receiver).HeaderText = "Received By"
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
 
 
                 .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
 
                 .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(Receiver).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
 
                 ' Style alternating row colors
                 .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
@@ -4628,32 +6188,90 @@ Module Query_Module
         ConClose()
     End Sub
 
-    Sub Show_Project2_RcvdDocs_TextSearch(StatusColumn As String, DocsStatus As String, RcvdDate As String, FilterColumn As String)
+    Sub Show_Project2_RcvdDocs_TextSearch(StatusColumn As String, DocsStatus As String, RcvdDate As String, FilterColumn As String, Receiver As String, RemarksColumn As String)
 
+        Dim SectionName As String = ""
 
         Try
             Dim Data As New DataTable
             Dim adap As New SqlDataAdapter
-            Dim query As String
+            Dim query As String = ""
 
             If Project2ReceivedDocs_Form.txtSearch.Text = "" Or Project2ReceivedDocs_Form.txtSearch.Text = "Type here..." Then
 
-                query = "SELECT TOP 100 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+
+                Select Case Project2_RecDocsCateg_ID
+                    Case 1 ' Warehouse
+
+                        SectionName = "Warehouse"
+
+                        query = "SELECT TOP 20 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
                                P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
-                               "" & DocsStatus & ", " & RcvdDate & " " &
+                               "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & "," & RemarksColumn & "  " &
+                               "FROM ReceivingSystem_MasterList_tb " &
+                               "WHERE " & StatusColumn & " = 1 AND P1_Category = @section ORDER BY " & RcvdDate & "  DESC"
+
+                    Case 2 ' Spare Parts
+                        SectionName = "Spare Parts"
+
+                        query = "SELECT TOP 20 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                               "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & "," & RemarksColumn & "  " &
+                               "FROM ReceivingSystem_MasterList_tb " &
+                               "WHERE " & StatusColumn & " = 1 AND P1_Category = @section ORDER BY " & RcvdDate & "  DESC"
+
+
+                    Case 3 ' all
+
+                        query = "SELECT TOP 20 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                               "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & "," & RemarksColumn & "  " &
                                "FROM ReceivingSystem_MasterList_tb " &
                                "WHERE " & StatusColumn & " = 1 ORDER BY " & RcvdDate & "  DESC"
+
+                End Select
+
             Else
 
-                query = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                Select Case Project2_Categ_ID
+                    Case 1 ' Warehouse
+
+                        SectionName = "Warehouse"
+
+                        query = "SELECT TOP 20 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
                                P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
-                               "" & DocsStatus & ", " & RcvdDate & " " &
+                               "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & "," & RemarksColumn & "  " &
+                              "FROM ReceivingSystem_MasterList_tb 
+                              WHERE " & StatusColumn & " = 1 AND " & FilterColumn & " LIKE @Search AND P1_Category = @section 
+                              ORDER BY " & RcvdDate & " DESC"
+
+                    Case 2 ' Spare Parts
+                        SectionName = "Spare Parts"
+
+                        query = "SELECT TOP 20 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                               "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & "," & RemarksColumn & "  " &
+                              "FROM ReceivingSystem_MasterList_tb 
+                              WHERE " & StatusColumn & " = 1 AND " & FilterColumn & " LIKE @Search AND P1_Category = @section 
+                              ORDER BY " & RcvdDate & " DESC"
+
+                    Case 3 ' all
+
+                        query = "SELECT TOP 20 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                               P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks, " &
+                               "" & DocsStatus & ", " & RcvdDate & ", " & Receiver & "," & RemarksColumn & "  " &
                               "FROM ReceivingSystem_MasterList_tb 
                               WHERE " & StatusColumn & " = 1 AND " & FilterColumn & " LIKE @Search 
                               ORDER BY " & RcvdDate & " DESC"
+
+                End Select
+
+
             End If
 
             adap = New SqlDataAdapter(query, Dbconnection)
+
+            adap.SelectCommand.Parameters.AddWithValue("@section", SectionName)
 
             If Project2ReceivedDocs_Form.txtSearch.Text <> "" Then
                 adap.SelectCommand.Parameters.AddWithValue("@Search", "%" & Project2ReceivedDocs_Form.txtSearch.Text & "%")
@@ -4689,10 +6307,12 @@ Module Query_Module
                 .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
                 .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
                 .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
-                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Delivery Remarks"
 
                 .DataGridView1.Columns(DocsStatus).HeaderText = "Document Status"
                 .DataGridView1.Columns(RcvdDate).HeaderText = "Received Date"
+                .DataGridView1.Columns(Receiver).HeaderText = "Received By"
+                .DataGridView1.Columns(RemarksColumn).HeaderText = "Receiving Remarks"
 
 
 
@@ -4700,6 +6320,8 @@ Module Query_Module
 
                 .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(Receiver).DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns(RemarksColumn).DefaultCellStyle.WrapMode = DataGridViewTriState.True
 
                 ' Style alternating row colors
                 .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
@@ -4730,10 +6352,36 @@ Module Query_Module
             command.Connection = Dbconnection
 
 
-            command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+            Dim SectionName As String = ""
+
+            Select Case NoPO_Categ_ID
+                Case 1 ' Warehouse
+
+                    SectionName = "Warehouse"
+
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                         P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks 
+                         FROM ReceivingSystem_MasterList_tb 
+                         WHERE P1_DocPO IS NULL OR LTRIM(RTRIM(P1_DocPO)) = '' AND P1_Category = @section"
+
+                Case 2 ' Spare Parts
+                    SectionName = "Spare Parts"
+
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks 
+                                   FROM ReceivingSystem_MasterList_tb 
+                                   WHERE P1_DocPO IS NULL OR LTRIM(RTRIM(P1_DocPO)) = '' AND P1_Category = @section"
+
+                Case 3 ' all
+
+                    command.CommandText = "SELECT ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
                                    P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks 
                                    FROM ReceivingSystem_MasterList_tb 
                                    WHERE P1_DocPO IS NULL OR LTRIM(RTRIM(P1_DocPO)) = ''"
+
+            End Select
+
+            command.Parameters.AddWithValue("@section", SectionName)
 
             Dim rdr As SqlDataReader = command.ExecuteReader()
             table.Load(rdr)
@@ -4753,9 +6401,106 @@ Module Query_Module
 
                 ' Rename column headers
                 .DataGridView1.Columns("ID").Visible = False
-                .DataGridView1.Columns("P1_DateTime").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
                 '.DataGridView1.Columns("P1_DelType").Visible = False
                 '.DataGridView1.Columns("P2_Status").Visible = False
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
+                .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
+                .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
+                .DataGridView1.Columns("P1_Category").HeaderText = "Category"
+                .DataGridView1.Columns("P1_Origin").HeaderText = "Origin"
+                .DataGridView1.Columns("P1_DocPO").HeaderText = "Document P.O"
+                .DataGridView1.Columns("P1_InvoiceNum").HeaderText = "Invoice #"
+                .DataGridView1.Columns("P1_DRnum").HeaderText = "DR #"
+                .DataGridView1.Columns("P1_PEZA").HeaderText = "PEZA"
+                .DataGridView1.Columns("P1_AWBBL").HeaderText = "AWB/BL"
+                .DataGridView1.Columns("P1_ReceiverEmail").HeaderText = "Receiver"
+                .DataGridView1.Columns("P1_Remarks").HeaderText = "Remarks"
+
+                .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+                .DataGridView1.Columns("P1_Remarks").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .DataGridView1.Columns("P1_Supplier").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+                ' Style alternating row colors
+                .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+                .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.MediumSeaGreen
+                .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+                .DataGridView1.EnableHeadersVisualStyles = False
+                .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.DarkGreen
+
+            End With
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Show_NoPO_withLIM()
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+
+            Dim SectionName As String = ""
+
+            Select Case NoPO_Categ_ID
+                Case 1 ' Warehouse
+
+                    SectionName = "Warehouse"
+
+                    command.CommandText = "SELECT TOP 50 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                         P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks 
+                         FROM ReceivingSystem_MasterList_tb 
+                         WHERE P1_DocPO IS NULL OR LTRIM(RTRIM(P1_DocPO)) = '' AND P1_Category = @section"
+
+                Case 2 ' Spare Parts
+                    SectionName = "Spare Parts"
+
+                    command.CommandText = "SELECT TOP 50 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks 
+                                   FROM ReceivingSystem_MasterList_tb 
+                                   WHERE P1_DocPO IS NULL OR LTRIM(RTRIM(P1_DocPO)) = '' AND P1_Category = @section"
+
+                Case 3 ' all
+
+                    command.CommandText = "SELECT TOP 50 ID, P1_DateTime, P1_DelType, P1_Supplier, P1_Category, P1_Origin, P1_DocPO, P1_InvoiceNum, 
+                                   P1_DRnum, P1_PEZA, P1_AWBBL, P1_ReceiverEmail, P1_Remarks 
+                                   FROM ReceivingSystem_MasterList_tb 
+                                   WHERE P1_DocPO IS NULL OR LTRIM(RTRIM(P1_DocPO)) = ''"
+
+            End Select
+
+            command.Parameters.AddWithValue("@section", SectionName)
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            NoPO_Form.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In NoPO_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 9)
+            Next
+
+            With NoPO_Form
+
+                ' Rename column headers
+                .DataGridView1.Columns("ID").Visible = False
+                '.DataGridView1.Columns("P1_DateTime").Visible = False
+                '.DataGridView1.Columns("P1_DelType").Visible = False
+                '.DataGridView1.Columns("P2_Status").Visible = False
+                .DataGridView1.Columns("P1_DateTime").HeaderText = "Rcv. Date"
                 .DataGridView1.Columns("P1_DelType").HeaderText = "Delivery type"
                 .DataGridView1.Columns("P1_Supplier").HeaderText = "Supplier"
                 .DataGridView1.Columns("P1_Category").HeaderText = "Category"

@@ -2,12 +2,30 @@
 
 Public Class PhaseThreeViewing_Form
     Private Sub PhaseThreeViewing_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+        Select Case User_Section
+            Case "Warehouse"
+                PhaseThree_Section_Ind = 1
+
+            Case "Spare Parts"
+                PhaseThree_Section_Ind = 2
+
+            Case Else
+                PhaseThree_Section_Ind = 3
+
+        End Select
+
         PhaseThree_DocOne_clicked()
         'Highlight_MyOrder()
         For Each col As DataGridViewColumn In DataGridView1.Columns
             col.SortMode = DataGridViewColumnSortMode.NotSortable
         Next
         Get_PhaseThree_Supplier_Suggestion()
+
+        Select Case AccLevel
+            Case "Admin"
+                GroupBoxFilter.Visible = True
+        End Select
     End Sub
 
     Private Sub DataGridView1_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
@@ -27,6 +45,19 @@ Public Class PhaseThreeViewing_Form
     End Sub
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+
+        Select Case User_Section
+            Case "Warehouse"
+                PhaseThree_Section_Ind = 1
+
+            Case "Spare Parts"
+                PhaseThree_Section_Ind = 2
+
+            Case Else
+                PhaseThree_Section_Ind = 3
+
+        End Select
+
         Select Case SAP_DocumentNum_ID
             Case 1
                 PhaseThree_DocOne_clicked()
@@ -49,13 +80,38 @@ Public Class PhaseThreeViewing_Form
                     Select Case cboSearch.Text
 
                         Case "Invoice #"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_InvoiceNum", "P3_BuyersEmail_1")
+
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_InvoiceNum", "P3_BuyersEmail_1")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_InvoiceNum", "P3_BuyersEmail_1")
+                            End Select
 
                         Case "DR #"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_DRnum", "P3_BuyersEmail_1")
+
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_DRnum", "P3_BuyersEmail_1")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_DRnum", "P3_BuyersEmail_1")
+                            End Select
+
+                            'Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_DRnum", "P3_BuyersEmail_1")
 
                         Case "AWB/BL"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_AWBBL", "P3_BuyersEmail_1")
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_AWBBL", "P3_BuyersEmail_1")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_AWBBL", "P3_BuyersEmail_1")
+
+                            End Select
+
+                            'Show_dataFor_SAP_TextSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_AWBBL", "P3_BuyersEmail_1")
 
                     End Select
 
@@ -64,13 +120,38 @@ Public Class PhaseThreeViewing_Form
                     Select Case cboSearch.Text
 
                         Case "Invoice #"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_InvoiceNum", "P3_BuyersEmail_2")
+
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_InvoiceNum", "P3_BuyersEmail_2")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_InvoiceNum", "P3_BuyersEmail_2")
+                            End Select
 
                         Case "DR #"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_DRnum", "P3_BuyersEmail_2")
+
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_DRnum", "P3_BuyersEmail_2")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_DRnum", "P3_BuyersEmail_2")
+                            End Select
+
+                            'Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_DRnum", "P3_BuyersEmail_2")
 
                         Case "AWB/BL"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_AWBBL", "P3_BuyersEmail_2")
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_AWBBL", "P3_BuyersEmail_2")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_AWBBL", "P3_BuyersEmail_2")
+
+                            End Select
+
+                            'Show_dataFor_SAP_TextSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_AWBBL", "P3_BuyersEmail_2")
 
                     End Select
 
@@ -79,13 +160,38 @@ Public Class PhaseThreeViewing_Form
                     Select Case cboSearch.Text
 
                         Case "Invoice #"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_InvoiceNum", "P3_BuyersEmail_3")
+
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_InvoiceNum", "P3_BuyersEmail_3")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_InvoiceNum", "P3_BuyersEmail_3")
+                            End Select
 
                         Case "DR #"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_DRnum", "P3_BuyersEmail_3")
+
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_DRnum", "P3_BuyersEmail_3")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_DRnum", "P3_BuyersEmail_3")
+                            End Select
+
+                            'Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_DRnum", "P3_BuyersEmail_3")
 
                         Case "AWB/BL"
-                            Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_AWBBL", "P3_BuyersEmail_3")
+                            Select Case PhaseThree_Section_Ind
+                                Case 1, 2 '1 = Warehouse | 2 = Spare Parts
+                                    Show_dataFor_SAP_TextSearch_byCategory("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_AWBBL", "P3_BuyersEmail_3")
+
+                                Case 3 'Load All
+                                    Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_AWBBL", "P3_BuyersEmail_3")
+
+                            End Select
+
+                            'Show_dataFor_SAP_TextSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_AWBBL", "P3_BuyersEmail_3")
 
                     End Select
 
@@ -130,11 +236,52 @@ Public Class PhaseThreeViewing_Form
 
                 Select Case SAP_DocumentNum_ID
                     Case 1
-                        Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_Supplier", "P3_BuyersEmail_1")
+
+                        Select Case PhaseThree_Section_Ind
+                            Case 1 ' Warehouse
+                                Show_dataFor_SAP_DeptSearch_byCategory("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_Supplier", "P3_BuyersEmail_1")
+
+                            Case 2 ' Spare Parts
+                                Show_dataFor_SAP_DeptSearch_byCategory("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_Supplier", "P3_BuyersEmail_1")
+
+                            Case 3 'Load All
+
+                                Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_Supplier", "P3_BuyersEmail_1")
+                        End Select
+
+                        'Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_1", "P3_POnum_1", "P3_Remarks_1", "P3_HoldCode_1", "P3_HC_Remarks_1", "P3_Status_1", "P4_DateTime_1", "P4_ReceivedDate_1", "P4_POnum_1", "P4_Response_1", "P1_Supplier", "P3_BuyersEmail_1")
+
                     Case 2
-                        Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_Supplier", "P3_BuyersEmail_2")
+
+                        Select Case PhaseThree_Section_Ind
+                            Case 1 ' Warehouse
+                                Show_dataFor_SAP_DeptSearch_byCategory("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_Supplier", "P3_BuyersEmail_2")
+
+                            Case 2 ' Spare Parts
+                                Show_dataFor_SAP_DeptSearch_byCategory("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_Supplier", "P3_BuyersEmail_2")
+
+                            Case 3 'Load All
+                                Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_Supplier", "P3_BuyersEmail_2")
+
+                        End Select
+
+                        'Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_2", "P3_POnum_2", "P3_Remarks_2", "P3_HoldCode_2", "P3_HC_Remarks_2", "P3_Status_2", "P4_DateTime_2", "P4_ReceivedDate_2", "P4_POnum_2", "P4_Response_2", "P1_Supplier", "P3_BuyersEmail_2")
+
                     Case 3
-                        Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_Supplier", "P3_BuyersEmail_3")
+
+                        Select Case PhaseThree_Section_Ind
+                            Case 1 ' Warehouse
+                                Show_dataFor_SAP_DeptSearch_byCategory("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_Supplier", "P3_BuyersEmail_3")
+
+                            Case 2 ' Spare Parts
+                                Show_dataFor_SAP_DeptSearch_byCategory("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_Supplier", "P3_BuyersEmail_3")
+
+                            Case 3 'Load All
+                                Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_Supplier", "P3_BuyersEmail_3")
+
+                        End Select
+
+                        'Show_dataFor_SAP_DeptSearch("P3_SAPDocNum_3", "P3_POnum_3", "P3_Remarks_3", "P3_HoldCode_3", "P3_HC_Remarks_3", "P3_Status_3", "P4_DateTime_3", "P4_ReceivedDate_3", "P4_POnum_3", "P4_Response_3", "P1_Supplier", "P3_BuyersEmail_3")
                 End Select
 
             End If
@@ -168,4 +315,39 @@ Public Class PhaseThreeViewing_Form
         End If
     End Sub
 
+    Private Sub btnWarehouse_Click(sender As Object, e As EventArgs) Handles btnWarehouse.Click
+        PhaseThree_Section_Ind = 1 ' Warehouse
+        Select Case SAP_DocumentNum_ID
+            Case 1
+                PhaseThree_DocOne_clicked()
+            Case 2
+                PhaseThree_DocTwo_clicked()
+            Case 3
+                PhaseThree_DocTwo_clicked()
+        End Select
+    End Sub
+
+    Private Sub btnSpareParts_Click(sender As Object, e As EventArgs) Handles btnSpareParts.Click
+        PhaseThree_Section_Ind = 2 'Spare Parts
+        Select Case SAP_DocumentNum_ID
+            Case 1
+                PhaseThree_DocOne_clicked()
+            Case 2
+                PhaseThree_DocTwo_clicked()
+            Case 3
+                PhaseThree_DocTwo_clicked()
+        End Select
+    End Sub
+
+    Private Sub btnLoadAll_Click(sender As Object, e As EventArgs) Handles btnLoadAll.Click
+        PhaseThree_Section_Ind = 3 'WH and SP
+        Select Case SAP_DocumentNum_ID
+            Case 1
+                PhaseThree_DocOne_clicked()
+            Case 2
+                PhaseThree_DocTwo_clicked()
+            Case 3
+                PhaseThree_DocTwo_clicked()
+        End Select
+    End Sub
 End Class
