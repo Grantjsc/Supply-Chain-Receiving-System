@@ -20,6 +20,7 @@ Public Class Project2_Form
 
             Case "Project2"
 
+                lblNote.Visible = True
                 btnReceive.Visible = True
                 CheckBox_RecAll.Visible = True
 
@@ -28,8 +29,15 @@ Public Class Project2_Form
     End Sub
 
     Private Sub DataGridView1_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
-        'Project2Receiving_Form.ShowDialog()
-        Project2RecRemarks_Form.ShowDialog()
+        'Project2RecRemarks_Form.ShowDialog()
+
+        Select Case AccLevel
+
+            Case "Project2"
+
+                Project2RecRemarks_Form.ShowDialog()
+
+        End Select
     End Sub
 
     Private Sub CheckBox_RecAll_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox_RecAll.CheckedChanged

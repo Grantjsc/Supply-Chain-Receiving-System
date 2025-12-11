@@ -156,7 +156,7 @@ Module Query_Module
                         Load_PhaseFour()
 
                         Main_Form.btnDelivery.Visible = False
-                        Main_Form.btnPickUp.Visible = False
+                        Main_Form.btnPickUp.Visible = True
                         Main_Form.btnSAP.Visible = False
                         Main_Form.btnBuyesRes.Visible = True
                         Main_Form.btnSummary.Visible = True

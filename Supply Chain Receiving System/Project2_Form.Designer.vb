@@ -41,7 +41,7 @@ Partial Class Project2_Form
         Me.txtSearch = New Guna.UI2.WinForms.Guna2TextBox()
         Me.btnReceive = New Guna.UI2.WinForms.Guna2Button()
         Me.CheckBox_RecAll = New Guna.UI2.WinForms.Guna2CheckBox()
-        Me.Label6 = New System.Windows.Forms.Label()
+        Me.lblNote = New System.Windows.Forms.Label()
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
@@ -69,7 +69,7 @@ Partial Class Project2_Form
         Me.Guna2GroupBox1.Controls.Add(Me.txtSearch)
         Me.Guna2GroupBox1.Controls.Add(Me.btnReceive)
         Me.Guna2GroupBox1.Controls.Add(Me.CheckBox_RecAll)
-        Me.Guna2GroupBox1.Controls.Add(Me.Label6)
+        Me.Guna2GroupBox1.Controls.Add(Me.lblNote)
         Me.Guna2GroupBox1.Controls.Add(Me.lblTitle)
         Me.Guna2GroupBox1.Controls.Add(Me.Panel2)
         Me.Guna2GroupBox1.CustomBorderColor = System.Drawing.Color.SeaGreen
@@ -360,17 +360,18 @@ Partial Class Project2_Form
         Me.CheckBox_RecAll.UseVisualStyleBackColor = False
         Me.CheckBox_RecAll.Visible = False
         '
-        'Label6
+        'lblNote
         '
-        Me.Label6.AutoSize = True
-        Me.Label6.BackColor = System.Drawing.Color.Transparent
-        Me.Label6.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Italic)
-        Me.Label6.ForeColor = System.Drawing.Color.DimGray
-        Me.Label6.Location = New System.Drawing.Point(190, 20)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(338, 19)
-        Me.Label6.TabIndex = 115
-        Me.Label6.Text = "Note: Double-click the row to add receiving remarks." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.lblNote.AutoSize = True
+        Me.lblNote.BackColor = System.Drawing.Color.Transparent
+        Me.lblNote.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Italic)
+        Me.lblNote.ForeColor = System.Drawing.Color.DimGray
+        Me.lblNote.Location = New System.Drawing.Point(190, 20)
+        Me.lblNote.Name = "lblNote"
+        Me.lblNote.Size = New System.Drawing.Size(338, 19)
+        Me.lblNote.TabIndex = 115
+        Me.lblNote.Text = "Note: Double-click the row to add receiving remarks." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.lblNote.Visible = False
         '
         'lblTitle
         '
@@ -454,7 +455,7 @@ Partial Class Project2_Form
 
     Friend WithEvents Guna2GroupBox1 As Guna.UI2.WinForms.Guna2GroupBox
     Friend WithEvents btnReload As Button
-    Friend WithEvents Label6 As Label
+    Friend WithEvents lblNote As Label
     Friend WithEvents lblTitle As Label
     Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents CheckBox_RecAll As Guna.UI2.WinForms.Guna2CheckBox

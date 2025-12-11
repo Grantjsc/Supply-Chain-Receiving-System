@@ -2,11 +2,18 @@
 
 Public Class PhaseTwo_Form
     Private Sub PhaseTwo_Form_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Show_MyOrder()
         'Highlight_MyOrder()
         For Each col As DataGridViewColumn In DataGridView1.Columns
             col.SortMode = DataGridViewColumnSortMode.NotSortable
         Next
+
+        Loading_Form.Close()
+
     End Sub
     Private Sub PhaseTwo_Form_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         Highlight_MyOrder()
@@ -17,7 +24,12 @@ Public Class PhaseTwo_Form
     End Sub
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
+        Loading_Form.Show()
+        Loading_Form.Refresh()
+
         Show_MyOrder()
+
+        Loading_Form.Close()
     End Sub
 
     Public ExportLocation As String

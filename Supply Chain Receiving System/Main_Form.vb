@@ -4,7 +4,9 @@
     End Sub
 
     Private Sub btnPickUp_Click(sender As Object, e As EventArgs) Handles btnPickUp.Click
+
         Load_PhaseTwo()
+
     End Sub
 
     Private Sub btnSAP_Click(sender As Object, e As EventArgs) Handles btnSAP.Click
